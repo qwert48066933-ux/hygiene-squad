@@ -156,329 +156,258 @@
   .btn-xl:active { transform: translateY(5px); }
   .btn[disabled] { opacity: .5; cursor: not-allowed; }
 
-  /* ============ Start screen — 위생수사대 네온 누아르 히어로 ============ */
+  /* ============ Start screen — 따뜻한 카페 카운터 + 꼬마 요원 (시안 2) ============ */
+  #screen-start {
+    --hsc-cream: #FFF6DC;
+    --hsc-cream-2: #FFFBF0;
+    --hsc-paper: #FFFDF6;
+    --hsc-wood: #C98B58;
+    --hsc-wood-dk: #9E6639;
+    --hsc-wood-lt: #EAB27C;
+    --hsc-brown: #4B2E1A;
+    --hsc-brown-soft: #7A5537;
+    --hsc-yellow: #FFD400;
+    --hsc-yellow-hi: #FFE066;
+    --hsc-yellow-deep: #C98E00;
+    --hsc-green: #6FA95B;
+  }
   #screen-start.active {
-    display: flex; position: fixed; inset: 0; z-index: 80; overflow-y: auto;
-    background: #050B18 radial-gradient(125% 66% at 50% -6%, #2C6CAE 0%, #15406F 28%, #0A1E3C 55%, #050B18 100%) no-repeat;
+    display: flex; position: fixed; inset: 0; z-index: 80; overflow-y: auto; overflow-x: hidden;
+    background: #FFEFC4;
     animation: fadeIn .35s ease both;
   }
   #screen-start .hs-scene {
-    position: relative; flex: 1 0 auto; width: 100%; min-height: 100%;
-    display: flex; flex-direction: column; align-items: center;
-    padding: calc(10px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
-    color: #EAF7FF;
+    position: relative; flex: 1 0 auto; width: 100%; max-width: 430px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: radial-gradient(circle at 50% 30%, #FFF9E9 0%, #FFF6DC 46%, #FFEFC4 100%);
   }
-  .hs-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-  .hs-aurora { position: absolute; border-radius: 50%; filter: blur(18px); }
-  .hs-aurora-a {
-    width: 480px; height: 480px; left: 50%; top: -210px; margin-left: -240px;
-    background: radial-gradient(circle, rgba(110,205,255,.5) 0%, rgba(64,146,232,.22) 40%, transparent 70%);
-    animation: hsAura 6.4s ease-in-out infinite alternate;
+  #screen-start .hs-scene::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(rgba(224,170,90,.28) 1.8px, transparent 2px);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 26%, #000 48%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 26%, #000 48%, #000 100%);
+    opacity: .55;
   }
-  .hs-aurora-b {
-    width: 460px; height: 340px; left: 50%; bottom: -220px; margin-left: -230px;
-    background: radial-gradient(circle, rgba(255,225,0,.34) 0%, rgba(255,186,0,.12) 42%, transparent 72%);
-    animation: hsAura 7.8s ease-in-out -2.4s infinite alternate;
-  }
-  @keyframes hsAura { from { opacity: .72; transform: scale(.95); } to { opacity: 1; transform: scale(1.07); } }
-  .hs-ray {
-    position: absolute; top: -25%; left: -25%; width: 70%; height: 150%;
-    background: linear-gradient(105deg, transparent 0%, rgba(160,230,255,.10) 42%, rgba(160,230,255,.02) 52%, transparent 64%);
-    transform: rotate(10deg); filter: blur(2px);
-  }
-  .hs-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(140,215,255,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(140,215,255,.06) 1px, transparent 1px);
-    background-size: 34px 34px;
-    -webkit-mask-image: radial-gradient(72% 58% at 50% 42%, #000 0%, rgba(0,0,0,.35) 56%, transparent 100%);
-    mask-image: radial-gradient(72% 58% at 50% 42%, #000 0%, rgba(0,0,0,.35) 56%, transparent 100%);
-  }
-  .hs-vignette { position: absolute; inset: 0; background: radial-gradient(115% 85% at 50% 42%, transparent 52%, rgba(2,6,14,.58) 100%); }
-  .hs-mark { position: absolute; pointer-events: none; color: rgba(158,228,255,.08); }
-  .hs-mark-a { width: 280px; height: 280px; top: -74px; right: -96px; animation: hsSpin 90s linear infinite; }
-  .hs-mark-b { width: 220px; height: 220px; bottom: -62px; left: -76px; color: rgba(255,225,0,.07); animation: hsSpin 120s linear infinite reverse; }
-  @keyframes hsSpin { to { transform: rotate(360deg); } }
-  .hs-dust {
-    position: absolute; top: -14px; left: var(--x, 50%);
-    width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
-    background: #FFE98A; box-shadow: 0 0 9px rgba(255,225,0,.9);
-    opacity: 0;
-    animation: hsDustFall var(--d, 11s) linear var(--dl, 0s) infinite;
-  }
-  @keyframes hsDustFall {
-    0% { transform: translate3d(0, -10px, 0) scale(.5); opacity: 0; }
-    10% { opacity: .85; }
-    82% { opacity: .6; }
-    100% { transform: translate3d(var(--dx, 14px), 108vh, 0) scale(1); opacity: 0; }
-  }
-
-  #screen-start .hs-inner {
-    position: relative; z-index: 1; width: 100%; max-width: 404px; margin: auto;
-    display: flex; flex-direction: column; align-items: center;
+  @media (min-width: 480px) and (min-height: 700px) {
+    #screen-start .hs-scene { box-shadow: 0 0 70px rgba(75,46,26,.16); }
   }
 
   /* 브랜드 줄 */
-  .hs-brand { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; animation: hsRise .5s cubic-bezier(.2,.7,.2,1) both; }
-  .hs-brand-logo {
-    font-family: 'Pretendard', -apple-system, sans-serif; font-weight: 900; font-size: 11.5px; line-height: 1; letter-spacing: .08em;
-    color: #0B1220; background: #FFE100; padding: 6px 11px 5px; border-radius: 8px;
-    transform: skewX(-6deg);
-    box-shadow: 0 0 20px rgba(255,225,0,.35), inset 0 -2px 0 rgba(160,110,0,.35);
+  #screen-start .hs-brand {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 12px 14px 8px;
   }
-  .hs-brand-tag { font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: #9FD9FF; }
+  #screen-start .hs-brand-logo {
+    font-family: 'Pretendard', -apple-system, sans-serif; font-weight: 900; font-size: 11px; line-height: 1;
+    letter-spacing: .08em; color: var(--hsc-brown);
+    background: var(--hsc-yellow); padding: 6px 11px 5px; border-radius: 9px;
+    transform: skewX(-6deg); border: 2.2px solid var(--hsc-brown);
+    box-shadow: 0 2.5px 0 var(--hsc-brown);
+  }
+  #screen-start .hs-brand-tag {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12px; line-height: 1;
+    color: var(--hsc-brown); background: var(--hsc-paper);
+    border: 2.2px solid var(--hsc-brown); border-radius: 999px; padding: 5px 10px 4px;
+    box-shadow: 0 2.5px 0 var(--hsc-brown);
+  }
 
-  /* 돋보기 & 위생수사대 배지 마스코트 */
-  .hs-mascot {
-    position: relative; width: 176px; height: 158px; margin: 2px auto 0;
-    display: grid; place-items: center;
-    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .05s both;
-  }
-  .hs-mascot-halo {
-    position: absolute; width: 154px; height: 154px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,225,0,.5) 0%, rgba(110,205,255,.22) 46%, transparent 70%);
-    animation: hsHalo 3.2s ease-in-out infinite alternate;
-  }
-  @keyframes hsHalo { from { transform: scale(.92); opacity: .72; } to { transform: scale(1.08); opacity: 1; } }
-  .hs-mascot-bob { position: relative; width: 172px; height: 154px; animation: hsBob 3.6s ease-in-out infinite alternate; }
-  @keyframes hsBob { from { transform: translateY(4px) rotate(-1.5deg); } to { transform: translateY(-6px) rotate(1.5deg); } }
-  .hs-mascot-bob svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
-  .hs-mascot-shadow {
-    position: absolute; left: 50%; bottom: -2px; width: 96px; height: 14px; margin-left: -48px;
-    border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%);
-    filter: blur(2px); animation: hsShadow 3.6s ease-in-out infinite alternate;
-  }
-  @keyframes hsShadow { from { transform: scale(.9); opacity: .5; } to { transform: scale(1.06); opacity: .75; } }
-  .hs-spark {
-    position: absolute; width: 15px; height: 15px; background: #FFFFFF;
-    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
-    filter: drop-shadow(0 0 6px #9FE6FF);
-    animation: hsTwinkle 2.4s ease-in-out infinite;
-    pointer-events: none;
-  }
-  .hs-spark.s1 { top: 4px; right: 8px; }
-  .hs-spark.s2 { left: 4px; top: 44px; width: 10px; height: 10px; animation-delay: 1.1s; }
-  .hs-spark.s3 { bottom: 16px; right: 2px; width: 12px; height: 12px; background: #FFE100; filter: drop-shadow(0 0 7px #FFE100); animation-delay: 1.8s; }
-  @keyframes hsTwinkle { 0%, 100% { transform: scale(.35) rotate(0deg); opacity: .2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+  /* 카페 카운터 히어로 */
+  #screen-start .hs-hero { position: relative; z-index: 2; width: 100%; }
+  #screen-start .hs-hero svg { display: block; width: 100%; height: auto; }
+  #screen-start .hs-hero-shadow { position: relative; z-index: 2; height: 4px; background: var(--hsc-brown); }
 
-  /* 타이틀 */
-  .hs-eyebrow {
-    display: flex; align-items: center; gap: 10px; margin-top: 2px;
-    font-family: 'Barlow Condensed', 'Pretendard', -apple-system, sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase;
-    color: #8FD9FF;
-    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .1s both;
+  #screen-start .hs-bubble {
+    position: absolute; top: 36px; right: 8px; width: 164px;
+    padding: 9px 11px 8px; text-align: center;
+    background: var(--hsc-paper); border: 3px solid var(--hsc-brown); border-radius: 18px;
+    box-shadow: 0 3.5px 0 rgba(75,46,26,.22);
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; line-height: 1.32;
+    color: var(--hsc-brown); word-break: keep-all;
+    animation: hscBubbleFloat 2.8s ease-in-out infinite alternate;
   }
-  .hs-eyebrow::before, .hs-eyebrow::after { content: ''; width: 24px; height: 1px; }
-  .hs-eyebrow::before { background: linear-gradient(90deg, transparent, rgba(143,217,255,.75)); }
-  .hs-eyebrow::after { background: linear-gradient(90deg, rgba(143,217,255,.75), transparent); }
-  .hs-title { margin: 6px 0 0; font-weight: 400; text-align: center; line-height: 1; animation: hsRise .6s cubic-bezier(.2,.7,.2,1) .14s both; }
-  .hs-title-main {
-    position: relative; display: block; isolation: isolate;
-    font-family: 'Black Han Sans', 'Jua', 'Pretendard', sans-serif; font-weight: 900;
-    font-size: clamp(52px, 16.5vw, 76px); letter-spacing: .02em;
-    color: #FFE100;
-    text-shadow: 0 -1px 0 rgba(255,255,255,.35), 0 0 24px rgba(255,225,0,.35);
+  #screen-start .hs-bubble b { font-weight: 400; color: #D6481F; }
+  #screen-start .hs-bubble::after {
+    content: ''; position: absolute; left: 26px; bottom: -10px; width: 16px; height: 16px;
+    background: var(--hsc-paper); border-right: 3px solid var(--hsc-brown); border-bottom: 3px solid var(--hsc-brown);
+    transform: rotate(45deg) skew(-4deg, -4deg); border-bottom-right-radius: 4px;
   }
-  .hs-title-main::before {
-    content: attr(data-text);
-    position: absolute; inset: 0; z-index: -1;
-    color: #0B1526;
-    -webkit-text-stroke: 5px #0B1526;
-    text-shadow:
-      0 4px 0 #0B1526,
-      0 6px 0 #0B1526,
-      0 8px 0 #081120,
-      0 11px 0 #050B14,
-      0 16px 18px rgba(0,0,0,.55),
-      0 0 38px rgba(255,225,0,.45),
-      0 0 76px rgba(110,205,255,.35);
-    pointer-events: none;
-  }
-  .hs-title-main::after {
-    content: attr(data-text);
-    position: absolute; inset: 0;
-    color: transparent; -webkit-text-stroke: 0; text-shadow: none;
-    background: linear-gradient(108deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.92) 49%, rgba(255,255,255,.92) 51%, rgba(255,255,255,0) 62%);
-    background-size: 250% 100%; background-position: 150% 0;
-    -webkit-background-clip: text; background-clip: text;
-    animation: hsTitleShine 4.8s cubic-bezier(.5,0,.3,1) infinite;
-    pointer-events: none;
-  }
-  @keyframes hsTitleShine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -70% 0; } }
-  .hs-sub {
-    margin: 10px 0 0; text-align: center;
-    font-family: 'Jua', 'Pretendard', -apple-system, sans-serif;
-    font-size: clamp(16px, 4.6vw, 20px); line-height: 1.3;
-    color: #F4FBFF; text-shadow: 0 2px 0 rgba(6,16,25,.9); word-break: keep-all;
-    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .2s both;
-  }
-  .hs-sub b { color: #FFE100; font-weight: 400; text-shadow: 0 0 14px rgba(255,225,0,.55); }
+  @keyframes hscBubbleFloat { from { transform: translateY(2px) rotate(-1deg); } to { transform: translateY(-4px) rotate(1.2deg); } }
 
-  /* 4개 구역 프로스트 글래스 칩 */
-  .hs-zones {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 11px;
-    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .24s both;
+  /* 본문 */
+  #screen-start .hs-content {
+    position: relative; z-index: 2; width: 100%; flex: 1;
+    padding: 10px 14px 14px;
+    display: flex; flex-direction: column; align-items: center;
   }
-  .hs-zones span {
-    display: inline-flex; align-items: center; gap: 5px;
+  #screen-start .hs-title {
+    margin: 0; text-align: center; line-height: 1;
     font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
-    font-size: 12.5px; line-height: 1; color: #DDF3FF;
-    background: rgba(12,32,60,.72);
-    border: 1.5px solid rgba(126,214,255,.42);
-    border-radius: 999px; padding: 6px 11px 6px 8px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 8px rgba(0,0,0,.25);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    white-space: nowrap;
+    font-size: 58px; letter-spacing: .01em; color: var(--hsc-brown);
+    text-shadow: 0 4px 0 var(--hsc-yellow), 0 7px 0 rgba(75,46,26,.14);
   }
-  .hs-zones span b { font-size: 14px; line-height: 1; }
-  @media (max-width: 420px) {
-    .hs-zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 330px; }
-    .hs-zones span { justify-content: center; }
+  #screen-start .hs-title .dot { color: var(--hsc-yellow-deep); }
+  #screen-start .hs-sub {
+    margin: 9px 0 0; text-align: center; line-height: 1.3;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18.5px; font-weight: 400; color: var(--hsc-brown);
+    word-break: keep-all;
   }
+  #screen-start .hs-sub .hs-mark {
+    font-weight: 400; padding: 0 3px;
+    background: linear-gradient(transparent 42%, #FFDD55 42%, #FFDD55 92%, transparent 92%);
+  }
+  #screen-start .hs-sub .hs-mark b { color: #D6481F; font-weight: 400; }
 
-  /* 핵심 룰 (프로스트 글래스) */
-  .hs-howto {
-    width: 100%; margin: 11px 0 0; padding: 10px 14px; list-style: none;
-    display: flex; flex-direction: column; gap: 5px;
-    counter-reset: hsh;
-    background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(120,190,255,.05));
-    border: 1px solid rgba(160,224,255,.28);
-    border-radius: 16px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 24px rgba(0,0,0,.28);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .3s both;
+  #screen-start .hs-zones {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    width: 100%; max-width: 322px; margin-top: 11px;
   }
-  .hs-howto li {
-    counter-increment: hsh;
-    display: flex; align-items: center; gap: 8px;
+  #screen-start .hs-zones span {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px; line-height: 1;
+    color: var(--hsc-brown); background: var(--hsc-cream-2);
+    border: 2.5px solid var(--hsc-brown); border-radius: 999px; padding: 7px 8px 6px;
+    box-shadow: 0 3px 0 #DDAE7E; white-space: nowrap;
+  }
+  #screen-start .hs-zones span i { font-style: normal; font-size: 14px; line-height: 1; }
+
+  #screen-start .hs-howto {
+    width: 100%; margin: 10px 0 0; padding: 5px 13px; list-style: none;
+    display: flex; flex-direction: column; counter-reset: hsh;
+    background: var(--hsc-cream-2); border: 2.5px solid var(--hsc-brown); border-radius: 20px;
+    box-shadow: 0 4px 0 #D9A26F;
+  }
+  #screen-start .hs-howto li {
+    counter-increment: hsh; display: flex; align-items: center; gap: 8px;
+    padding: 6px 0; border-bottom: 1.6px dashed #D9B890;
     font-family: 'Pretendard', -apple-system, sans-serif;
-    font-size: 12.5px; line-height: 1.4; font-weight: 600; color: #D3ECFF; word-break: keep-all;
+    font-size: 12.2px; line-height: 1.38; font-weight: 800; color: var(--hsc-brown); word-break: keep-all;
   }
-  .hs-howto li::before {
-    content: counter(hsh);
-    flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%;
+  #screen-start .hs-howto li:last-child { border-bottom: none; }
+  #screen-start .hs-howto li::before {
+    content: counter(hsh); flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%;
     display: inline-grid; place-items: center;
-    background: rgba(126,214,255,.16); border: 1px solid rgba(126,214,255,.48);
-    color: #9FE3FF; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; line-height: 1;
+    background: var(--hsc-yellow); border: 2.2px solid var(--hsc-brown);
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12px; line-height: 1; color: var(--hsc-brown);
   }
-  .hs-howto b { color: #FFE100; font-weight: 800; }
-
-  .hs-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 9px; animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .33s both; }
-  .hs-meta span {
-    font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11px; font-weight: 700;
-    color: #BFE4FF; background: rgba(255,225,0,.08); border: 1px solid rgba(255,225,0,.32);
-    border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+  #screen-start .hs-howto li span { min-width: 0; }
+  #screen-start .hs-howto b {
+    font-weight: 900; padding: 0 2px;
+    background: linear-gradient(transparent 55%, #FFE066 55%, #FFE066 96%, transparent 96%);
   }
 
-  /* 주인공 — 입체 '수사 시작' 버튼 */
-  .hs-cta-wrap { position: relative; width: 100%; margin-top: 14px; animation: hsRise .6s cubic-bezier(.2,.7,.2,1) .36s both; }
-  .hs-cta-halo {
-    position: absolute; left: 4%; right: 4%; top: 8px; bottom: -10px;
-    border-radius: 34px;
-    background: radial-gradient(55% 70% at 50% 55%, rgba(255,225,0,.55) 0%, rgba(255,190,0,.22) 52%, transparent 78%);
-    filter: blur(18px);
-    animation: hsCtaPulse 2.8s ease-in-out infinite alternate;
-    pointer-events: none;
+  #screen-start .hs-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 8px; }
+  #screen-start .hs-meta span {
+    font-family: 'Pretendard', -apple-system, sans-serif; font-size: 10px; font-weight: 800; line-height: 1;
+    color: var(--hsc-brown); background: var(--hsc-paper); border: 2px solid var(--hsc-brown);
+    border-radius: 999px; padding: 5px 8px 4px; white-space: nowrap;
+    box-shadow: 0 2px 0 #DDAE7E;
   }
-  @keyframes hsCtaPulse { from { opacity: .65; transform: scale(.97); } to { opacity: 1; transform: scale(1.03); } }
-  .hs-cta {
-    position: relative; z-index: 1;
-    display: flex; align-items: center; justify-content: center; gap: 15px;
-    width: 100%; min-height: 90px; padding: 12px 20px;
-    border: 3px solid #12100A; border-radius: 26px;
-    overflow: hidden;
-    background: linear-gradient(180deg, #FFF472 0%, #FFE100 46%, #FFC800 100%);
+
+  /* 젤리/쿠션 '수사 시작' 버튼 */
+  #screen-start .hs-cta-wrap { position: relative; width: 100%; margin-top: 12px; }
+  #screen-start .hs-cta-wrap::after {
+    content: ''; position: absolute; left: 16px; right: 16px; bottom: -15px; height: 12px;
+    border-radius: 999px; background: rgba(75,46,26,.22); filter: blur(6px);
+    z-index: 0; pointer-events: none;
+  }
+  #screen-start .hs-cta {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; height: 78px; padding: 10px 18px;
+    border: 3.5px solid var(--hsc-brown); border-radius: 42px;
+    background: linear-gradient(180deg, #FFF068 0%, #FFD400 52%, #FFBA00 100%);
     box-shadow:
-      inset 0 3px 0 rgba(255,255,255,.85),
-      inset 0 -6px 0 rgba(186,128,0,.55),
-      0 8px 0 #8A5600,
-      0 11px 0 #12100A,
-      0 18px 26px rgba(0,0,0,.55),
-      0 0 0 1px rgba(255,255,255,.15);
-    transition: transform .1s cubic-bezier(.34,1.56,.64,1), box-shadow .1s ease, filter .15s ease;
-    isolation: isolate;
-    cursor: pointer;
+      0 9px 0 var(--hsc-brown), 0 9px 0 0 var(--hsc-brown),
+      0 14px 0 rgba(75,46,26,.18),
+      inset 0 5px 0 rgba(255,255,255,.8),
+      inset 0 -9px 14px rgba(206,138,0,.42);
+    overflow: hidden; cursor: pointer; isolation: isolate;
+    transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s ease, filter .15s ease;
   }
-  @media (hover: hover) {
-    .hs-cta:hover { filter: brightness(1.04) saturate(1.05); transform: translateY(-1px); }
-  }
-  .hs-cta:active {
-    transform: translateY(8px) scale(.988);
-    box-shadow:
-      inset 0 2px 0 rgba(255,255,255,.75),
-      inset 0 -3px 0 rgba(186,128,0,.5),
-      0 1px 0 #8A5600,
-      0 3px 0 #12100A,
-      0 6px 12px rgba(0,0,0,.5);
+  @media (hover: hover) { #screen-start .hs-cta:hover { filter: brightness(1.03); transform: translateY(-1px); } }
+  #screen-start .hs-cta:active {
+    transform: translateY(6px) scale(.99);
+    box-shadow: 0 3px 0 var(--hsc-brown), 0 6px 0 rgba(75,46,26,.18),
+      inset 0 3px 0 rgba(255,255,255,.7), inset 0 -4px 8px rgba(206,138,0,.4);
     transition-duration: .04s;
   }
-  .hs-cta:focus-visible { outline: 3px solid #8FE3FF; outline-offset: 4px; }
-  .hs-cta-icon {
-    position: relative; flex: 0 0 auto;
-    width: 54px; height: 54px; border-radius: 50%;
+  #screen-start .hs-cta::before {
+    content: ''; position: absolute; left: 26px; right: 26px; top: 6px; height: 15px;
+    border-radius: 999px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.12));
+    filter: blur(.6px); z-index: 0;
+  }
+  #screen-start .hs-cta-icon {
+    position: relative; z-index: 1; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
     display: grid; place-items: center;
-    background: radial-gradient(circle at 35% 28%, #223A5C 0%, #0C1B32 55%, #060D1A 100%);
-    border: 2px solid #12100A; color: #FFE100;
-    box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.45), 0 3px 0 #12100A, 0 0 18px rgba(255,225,0,.35);
+    background: var(--hsc-paper); border: 3px solid var(--hsc-brown); color: var(--hsc-brown);
+    box-shadow: inset 0 -3px 0 rgba(75,46,26,.12), 0 2px 0 rgba(75,46,26,.25);
   }
-  .hs-cta-icon svg { width: 28px; height: 28px; filter: drop-shadow(0 0 6px rgba(255,225,0,.6)); }
-  .hs-cta-icon::after {
-    content: ''; position: absolute; inset: -2px; border-radius: 50%;
-    border: 2px solid rgba(255,225,0,.55);
-    animation: hsRing 2.2s ease-out infinite;
+  #screen-start .hs-cta-icon svg { width: 25px; height: 25px; }
+  #screen-start .hs-cta-txt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
+  #screen-start .hs-cta-main {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
+    font-size: 31px; line-height: .92; letter-spacing: .01em; color: var(--hsc-brown);
+    text-shadow: 0 1.5px 0 rgba(255,255,255,.55);
   }
-  @keyframes hsRing { 0% { transform: scale(.92); opacity: .8; } 70%, 100% { transform: scale(1.42); opacity: 0; } }
-  .hs-cta-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; }
-  .hs-cta-main {
-    font-family: 'Black Han Sans', 'Jua', 'Pretendard', sans-serif; font-weight: 900;
-    font-size: 31px; line-height: 1; letter-spacing: .02em;
-    color: #14110A; text-shadow: 0 1px 0 rgba(255,255,255,.55);
-  }
-  .hs-cta-sub {
+  #screen-start .hs-cta-sub {
     display: inline-flex; align-items: center; gap: 4px;
-    font-family: 'Jua', 'Pretendard', sans-serif;
-    font-size: 13px; font-weight: 400; line-height: 1; color: rgba(20,17,10,.82);
-    letter-spacing: .01em;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px; line-height: 1; color: rgba(75,46,26,.82);
   }
-  .hs-cta-sub i { font-style: normal; font-size: 10px; display: inline-block; animation: hsArrow 1.4s ease-in-out infinite; }
-  @keyframes hsArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
-  .hs-cta-shine {
-    position: absolute; top: -30%; bottom: -30%; left: 0; width: 64px;
-    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.88) 50%, rgba(255,255,255,0) 100%);
-    transform: translateX(-160px) skewX(-24deg);
-    animation: hsShimmer 3.6s cubic-bezier(.4,0,.2,1) infinite;
-    pointer-events: none; mix-blend-mode: screen;
+  #screen-start .hs-cta-sub i { font-style: normal; font-size: 10px; animation: hscArrow 1.3s ease-in-out infinite; }
+  @keyframes hscArrow { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  #screen-start .hs-cta-shine {
+    position: absolute; top: -20%; bottom: -20%; left: 0; width: 56px;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-140px) skewX(-24deg);
+    animation: hscShimmer 3.8s cubic-bezier(.4,0,.2,1) -1.4s infinite;
+    pointer-events: none; mix-blend-mode: screen; border-radius: 42px;
   }
-  @keyframes hsShimmer {
-    0%, 58% { transform: translateX(-160px) skewX(-24deg); }
-    100% { transform: translateX(470px) skewX(-24deg); }
-  }
+  @keyframes hscShimmer { 0%, 58% { transform: translateX(-140px) skewX(-24deg); } 100% { transform: translateX(420px) skewX(-24deg); } }
 
-  .hs-foot { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .42s both; }
-  .hs-admin-link {
-    display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 7px 12px;
-    border: 1px dashed rgba(160,224,255,.34); border-radius: 999px;
-    background: rgba(12,32,60,.5); color: #BFE4FF;
-    font-family: 'Pretendard', -apple-system, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  #screen-start .hs-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 18px; }
+  #screen-start .hs-admin-link {
+    position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 5px 12px;
+    border: 2.2px solid var(--hsc-brown); border-radius: 999px;
+    background: var(--hsc-paper); color: var(--hsc-brown);
+    font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 2.5px 0 #DDAE7E;
   }
-  .hs-admin-link:hover, .hs-admin-link:active { background: rgba(255,225,0,.14); border-color: rgba(255,225,0,.5); color: #FFE100; }
-  .hs-note { margin: 0; text-align: center; font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11px; line-height: 1.5; color: rgba(173,208,235,.72); word-break: keep-all; }
-  .hs-howto li span { min-width: 0; }
-  .hs-note b { color: #FFE100; font-weight: 800; }
-  @keyframes hsRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  #screen-start .hs-admin-link::before { content: ''; position: absolute; inset: -7px; border-radius: 999px; }
+  #screen-start .hs-admin-link:hover, #screen-start .hs-admin-link:active { filter: brightness(.98); }
+  #screen-start .hs-note {
+    margin: 0; text-align: center; font-size: 10.2px; line-height: 1.5; font-weight: 500;
+    color: rgba(75,46,26,.72); word-break: keep-all;
+  }
+  #screen-start .hs-note b { color: var(--hsc-brown); font-weight: 900; background: #FFE066; padding: 0 3px; border-radius: 4px; }
 
-  @media (max-height: 740px) {
-    .hs-mascot { width: 140px; height: 126px; }
-    .hs-mascot-bob { width: 136px; height: 122px; }
-    .hs-mascot-halo { width: 124px; height: 124px; }
-    .hs-title-main { font-size: clamp(46px, 14.5vw, 62px); }
-    .hs-cta { min-height: 84px; }
-    .hs-howto { padding: 8px 12px; gap: 3px; }
-    .hs-cta-wrap { margin-top: 11px; }
+  /* 짧은 화면 보정 (데스크톱 창 높이가 낮을 때 포함) */
+  @media (max-height: 740px), (min-width: 480px) and (max-height: 820px) {
+    #screen-start .hs-brand { padding: 6px 14px 4px; }
+    #screen-start .hs-title { font-size: 46px; }
+    #screen-start .hs-sub { margin-top: 6px; font-size: 16px; }
+    #screen-start .hs-zones { margin-top: 7px; }
+    #screen-start .hs-howto { margin-top: 6px; padding: 3px 12px; }
+    #screen-start .hs-howto li { padding: 3px 0; font-size: 11.4px; }
+    #screen-start .hs-meta { margin-top: 5px; }
+    #screen-start .hs-cta-wrap { margin-top: 6px; }
+    #screen-start .hs-cta { height: 66px; }
+    #screen-start .hs-cta-main { font-size: 26px; }
+    #screen-start .hs-cta-icon { width: 40px; height: 40px; }
+    #screen-start .hs-cta-icon svg { width: 21px; height: 21px; }
+    #screen-start .hs-foot { margin-top: 8px; }
+    #screen-start .hs-note { font-size: 9.6px; }
+  }
+  @media (max-width: 340px) {
+    #screen-start .hs-bubble { width: 144px; top: 28px; right: 6px; padding: 7px 9px 6px; font-size: 12px; }
+    #screen-start .hs-title { font-size: 46px; }
+    #screen-start .hs-sub { font-size: 16px; }
+    #screen-start .hs-howto { padding-left: 10px; padding-right: 10px; }
+    #screen-start .hs-howto li { font-size: 11.2px; }
+    #screen-start .hs-meta span { font-size: 9.2px; }
   }
 
   /* ============ Overview map ============ */
@@ -1150,103 +1079,153 @@
     <!-- ============ START ============ -->
     <section id="screen-start" class="screen active" aria-label="시작 화면">
       <div class="hs-scene">
-        <div class="hs-bg" aria-hidden="true">
-          <i class="hs-aurora hs-aurora-a"></i>
-          <i class="hs-aurora hs-aurora-b"></i>
-          <i class="hs-ray"></i>
-          <i class="hs-grid"></i>
-          <svg class="hs-mark hs-mark-a" viewBox="-100 -100 200 200" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-              <circle cx="-8" cy="-10" r="54"/>
-              <path d="M32 30 L82 80"/>
-              <circle cx="-8" cy="-10" r="39" stroke-width="2" stroke-dasharray="9 11"/>
-            </g>
-          </svg>
-          <svg class="hs-mark hs-mark-b" viewBox="-100 -100 200 200" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-              <circle cx="-8" cy="-10" r="54"/>
-              <path d="M32 30 L82 80"/>
-              <circle cx="-8" cy="-10" r="39" stroke-width="2" stroke-dasharray="9 11"/>
-            </g>
-          </svg>
-          <i class="hs-dust" style="--x:6%;--d:10s;--s:4px;--dl:-1s;--dx:16px"></i>
-          <i class="hs-dust" style="--x:15%;--d:13s;--s:3px;--dl:-6s;--dx:-12px"></i>
-          <i class="hs-dust" style="--x:26%;--d:9s;--s:5px;--dl:-3s;--dx:10px"></i>
-          <i class="hs-dust" style="--x:37%;--d:12s;--s:3px;--dl:-8s;--dx:-16px"></i>
-          <i class="hs-dust" style="--x:49%;--d:11s;--s:4px;--dl:-5s;--dx:8px"></i>
-          <i class="hs-dust" style="--x:58%;--d:14s;--s:3px;--dl:-9s;--dx:-10px"></i>
-          <i class="hs-dust" style="--x:68%;--d:10s;--s:5px;--dl:-2s;--dx:14px"></i>
-          <i class="hs-dust" style="--x:78%;--d:12s;--s:3px;--dl:-7s;--dx:-8px"></i>
-          <i class="hs-dust" style="--x:88%;--d:9s;--s:4px;--dl:-4s;--dx:12px"></i>
-          <i class="hs-dust" style="--x:95%;--d:13s;--s:3px;--dl:-10s;--dx:-14px"></i>
-          <i class="hs-vignette"></i>
+        <header class="hs-brand">
+          <span class="hs-brand-logo">MEGA MGC COFFEE</span>
+          <span class="hs-brand-tag">위생 교육 게임</span>
+        </header>
+
+        <div class="hs-hero" aria-hidden="true">
+      <svg viewBox="0 0 390 240" xmlns="http://www.w3.org/2000/svg">
+      <!-- 벽면 -->
+      <rect x="0" y="34" width="390" height="200" fill="#FFF3D2"/>
+
+      <!-- 어닝 (카페 차양) -->
+      <g stroke="#4B2E1A" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M0 0 H65 V16 C65 28 52 34 32.5 34 C13 34 0 28 0 16 Z" fill="#FFE066"/>
+      <path d="M65 0 H130 V16 C130 28 117 34 97.5 34 C78 34 65 28 65 16 Z" fill="#FFF9E8"/>
+      <path d="M130 0 H195 V16 C195 28 182 34 162.5 34 C143 34 130 28 130 16 Z" fill="#FFE066"/>
+      <path d="M195 0 H260 V16 C260 28 247 34 227.5 34 C208 34 195 28 195 16 Z" fill="#FFF9E8"/>
+      <path d="M260 0 H325 V16 C325 28 312 34 292.5 34 C273 34 260 28 260 16 Z" fill="#FFE066"/>
+      <path d="M325 0 H390 V16 C390 28 377 34 357.5 34 C338 34 325 28 325 16 Z" fill="#FFF9E8"/>
+      </g>
+
+      <!-- 벽면 장식 : 작은 별 -->
+      <g fill="#FFD966" stroke="#4B2E1A" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M120 62 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z"/>
+      <path d="M262 118 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 z"/>
+      </g>
+
+      <!-- 왼쪽 벽 선반 -->
+      <g stroke="#4B2E1A" stroke-width="3.5" stroke-linejoin="round">
+      <rect x="4" y="94" width="122" height="10" rx="5" fill="#DDA26B"/>
+      <path d="M18 104 L18 116 L30 104 Z" fill="#C98B58"/>
+      <path d="M96 104 L96 116 L108 104 Z" fill="#C98B58"/>
+      <!-- 원두 자 -->
+      <rect x="20" y="60" width="30" height="34" rx="7" fill="#FFF7E0"/>
+      <rect x="24" y="52" width="22" height="10" rx="4" fill="#9A653C"/>
+      <!-- 노란 컵 -->
+      <path d="M62 68 H86 L82 94 H66 Z" fill="#FFD400"/>
+      <path d="M86 74 C94 74 94 85 86 85" fill="none" stroke-width="3.2"/>
+      <!-- 작은 화분 -->
+      <path d="M100 80 H122 L119 94 H103 Z" fill="#E08A5C"/>
+      </g>
+      <!-- 원두 자 속 원두 -->
+      <g fill="#8B5730" stroke="#4B2E1A" stroke-width="2">
+      <ellipse cx="29" cy="75" rx="5.6" ry="4" transform="rotate(-22 29 75)"/>
+      <ellipse cx="42" cy="78" rx="5.6" ry="4" transform="rotate(18 42 78)"/>
+      <ellipse cx="34" cy="86" rx="5.6" ry="4" transform="rotate(-8 34 86)"/>
+      </g>
+      <path d="M25 75 q4 2 8 0 M38 78 q4 2 8 0 M30 86 q4 2 8 0" fill="none" stroke="#D9A26F" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 컵 김 -->
+      <path d="M71 60 q3 -5 0 -9 M78 60 q3 -5 0 -9" fill="none" stroke="#D9B58A" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- 화분 잎 -->
+      <g fill="#6FA95B" stroke="#4B2E1A" stroke-width="2.6" stroke-linejoin="round">
+      <ellipse cx="111" cy="70" rx="7" ry="11" transform="rotate(-18 111 70)"/>
+      <ellipse cx="113" cy="72" rx="6.5" ry="10" transform="rotate(28 113 72)"/>
+      </g>
+
+      <!-- 오른쪽 벽 장식 : 작은 하트 -->
+      <path d="M352 112 c-3 -4 -9 -2 -9 3 c0 4 5 7 9 10 c4 -3 9 -6 9 -10 c0 -5 -6 -7 -9 -3 z" fill="#FF9AA4" stroke="#4B2E1A" stroke-width="2.6" stroke-linejoin="round"/>
+
+      <!-- 꼬마 요원 : 망토 -->
+      <path d="M146 180 C136 186 128 194 126 208 L262 208 C260 194 252 186 242 180 C226 170 162 170 146 180 Z" fill="#FFD400" stroke="#4B2E1A" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M160 198 C166 190 174 184 184 180 M228 198 C222 190 214 184 204 180" fill="none" stroke="#DBA800" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- 머리 -->
+      <circle cx="148" cy="140" r="9" fill="#FFE7C8" stroke="#4B2E1A" stroke-width="4.5"/>
+      <circle cx="240" cy="140" r="9" fill="#FFE7C8" stroke="#4B2E1A" stroke-width="4.5"/>
+      <circle cx="194" cy="136" r="48" fill="#FFE7C8" stroke="#4B2E1A" stroke-width="5.5"/>
+      <!-- 앞머리 -->
+      <path d="M147 132 C147 98 168 80 194 80 C220 80 241 98 241 132 C231 122 222 118 214 126 C209 112 202 108 194 120 C186 108 179 112 174 126 C166 118 157 122 147 132 Z" fill="#6B4226" stroke="#4B2E1A" stroke-width="5" stroke-linejoin="round"/>
+      <!-- 볼터치 -->
+      <ellipse cx="159" cy="158" rx="9.5" ry="5.6" fill="#FF9AA4" opacity=".9"/>
+      <ellipse cx="229" cy="158" rx="9.5" ry="5.6" fill="#FF9AA4" opacity=".9"/>
+      <!-- 눈 -->
+      <ellipse cx="176" cy="142" rx="8.8" ry="11.6" fill="#3A2414"/>
+      <ellipse cx="212" cy="142" rx="8.8" ry="11.6" fill="#3A2414"/>
+      <circle cx="173" cy="137.5" r="3.9" fill="#FFFFFF"/>
+      <circle cx="180" cy="147.5" r="1.9" fill="#FFFFFF" opacity=".95"/>
+      <circle cx="209" cy="137.5" r="3.9" fill="#FFFFFF"/>
+      <circle cx="216" cy="147.5" r="1.9" fill="#FFFFFF" opacity=".95"/>
+      <!-- 입 -->
+      <path d="M183 154 Q194 157 205 154 Q202 168 194 168 Q186 168 183 154 Z" fill="#B5433A" stroke="#4B2E1A" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="194" cy="164" rx="5.4" ry="2.7" fill="#FF8FA3"/>
+
+      <!-- 메가 커피컵 모자 -->
+      <g stroke="#4B2E1A" stroke-linejoin="round">
+      <!-- 빨대 -->
+      <path d="M203 30 L214 12 L224 8" fill="none" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M203 30 L214 12 L224 8" fill="none" stroke="#6BBF73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- 컵 몸통 -->
+      <path d="M173 50 L215 50 L231 100 L157 100 Z" fill="#FFD400" stroke-width="5"/>
+      <!-- 라벨 밴드 -->
+      <path d="M166 72 L222 72 L226.5 86 L161.5 86 Z" fill="#FFF9E8" stroke-width="3.5"/>
+      <!-- 컵 림 -->
+      <path d="M152 98 C176 106 212 106 236 98 L236 109 C212 118 176 118 152 109 Z" fill="#FFF9E8" stroke-width="4.5"/>
+      <!-- 돔 뚜껑 -->
+      <path d="M173 50 C173 38 180 30 194 30 C208 30 215 38 215 50 Z" fill="#FFF9E8" stroke-width="4.5"/>
+      </g>
+      <text x="194" y="82.5" text-anchor="middle" font-family="'Jua','Pretendard',sans-serif" font-size="12.5" fill="#4B2E1A" letter-spacing=".5">MEGA</text>
+
+      <!-- 카운터 -->
+      <rect x="-4" y="196" width="398" height="18" rx="4" fill="#EAB27C" stroke="#4B2E1A" stroke-width="4"/>
+      <rect x="-4" y="214" width="398" height="42" fill="#C98B58" stroke="#4B2E1A" stroke-width="4"/>
+      <path d="M66 214 V254 M131 214 V254 M196 214 V254 M261 214 V254 M326 214 V254" fill="none" stroke="#9E6639" stroke-width="3"/>
+      <path d="M10 223 H62 M73 223 H125 M204 223 H256 M269 223 H321 M334 223 H382" fill="none" stroke="#DCA26C" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- 카운터 위 소품 : 메가 커피컵 -->
+      <g stroke="#4B2E1A" stroke-linejoin="round">
+      <path d="M24 196 L32 150 H66 L74 196 Z" fill="#FFD400" stroke-width="4"/>
+      <path d="M29 167 L69 167 L70.5 181 L27.5 181 Z" fill="#FFF9E8" stroke-width="3.2"/>
+      <rect x="29" y="138" width="40" height="13" rx="5" fill="#FFF9E8" stroke-width="4"/>
+      <rect x="38" y="129" width="22" height="10" rx="4" fill="#FFF9E8" stroke-width="4"/>
+      </g>
+      <text x="49" y="178" text-anchor="middle" font-family="'Jua','Pretendard',sans-serif" font-size="9.5" fill="#4B2E1A">MEGA</text>
+      <path d="M41 121 q4 -6 0 -11 q-4 -5 0 -10 M57 121 q4 -6 0 -11 q-4 -5 0 -10" fill="none" stroke="#D9AE7C" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- 카운터 위 소품 : 화분 -->
+      <g stroke="#4B2E1A" stroke-linejoin="round">
+      <path d="M334 168 C330 158 328 148 329 140 C338 146 339 158 337 168 Z" fill="#6FA95B" stroke-width="3"/>
+      <path d="M345 168 C343 152 346 140 352 132 C357 144 353 158 346 168 Z" fill="#7FB868" stroke-width="3"/>
+      <path d="M348 168 C358 158 364 150 367 142 C356 143 350 155 348 168 Z" fill="#6FA95B" stroke-width="3"/>
+      <path d="M330 168 H362 L356 196 H336 Z" fill="#E08A5C" stroke-width="4"/>
+      </g>
+      <path d="M334 177 H358" fill="none" stroke="#B96A41" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- 카운터 위 원두 두 알 -->
+      <g fill="#8B5730" stroke="#4B2E1A" stroke-width="2.4">
+      <ellipse cx="286" cy="190" rx="7" ry="5" transform="rotate(-18 286 190)"/>
+      <ellipse cx="303" cy="192" rx="7" ry="5" transform="rotate(22 303 192)"/>
+      </g>
+      <path d="M281 190 q5 2.5 10 0 M298 192 q5 2.5 10 0" fill="none" stroke="#D9A26F" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- 카운터에 올린 두 손 -->
+      <circle cx="153" cy="199" r="10.5" fill="#FFE7C8" stroke="#4B2E1A" stroke-width="4.5"/>
+      <circle cx="237" cy="199" r="10.5" fill="#FFE7C8" stroke="#4B2E1A" stroke-width="4.5"/>
+      </svg>
+          <div class="hs-bubble">10가지 문제<br>같이 찾아요! 🔍</div>
         </div>
+        <div class="hs-hero-shadow" aria-hidden="true"></div>
 
-        <div class="hs-inner">
-          <div class="hs-brand">
-            <span class="hs-brand-logo">MEGA MGC COFFEE</span>
-            <span class="hs-brand-tag">위생 교육 게임</span>
-          </div>
-
-          <div class="hs-mascot" aria-hidden="true">
-            <span class="hs-mascot-halo"></span>
-            <div class="hs-mascot-bob">
-              <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="hsShieldGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#FFF472"/><stop offset=".48" stop-color="#FFE100"/><stop offset="1" stop-color="#F2BE00"/>
-                  </linearGradient>
-                  <linearGradient id="hsHatGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#2E4A76"/><stop offset="1" stop-color="#101F38"/>
-                  </linearGradient>
-                  <radialGradient id="hsLensGrad" cx=".34" cy=".26" r=".85">
-                    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".36" stop-color="#DDF4FF"/><stop offset=".72" stop-color="#8FD4FF"/><stop offset="1" stop-color="#4E9FE0"/>
-                  </radialGradient>
-                </defs>
-                <g transform="translate(-14 0)">
-                <!-- ribbon tails -->
-                <path d="M68 158 L54 194 L76 185 L88 196 L96 164 Z" fill="#C79A00" stroke="#061019" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M116 158 L130 194 L108 185 L96 196 L88 164 Z" fill="#E8B800" stroke="#061019" stroke-width="5" stroke-linejoin="round"/>
-                <!-- shield badge -->
-                <path d="M92 30 C108 40 126 46 148 48 C148 94 136 130 92 166 C48 130 36 94 36 48 C58 46 76 40 92 30 Z" fill="url(#hsShieldGrad)" stroke="#061019" stroke-width="6" stroke-linejoin="round"/>
-                <path d="M92 44 C106 52 120 56 136 57 C135 92 124 120 92 148 C60 120 49 92 48 57 C64 56 78 52 92 44 Z" fill="none" stroke="#061019" stroke-width="2.5" stroke-dasharray="5 6" opacity=".5"/>
-                <circle cx="92" cy="84" r="25" fill="#0B1526" stroke="#FFE100" stroke-width="3.5"/>
-                <polygon points="92,68 96,78.5 107.2,79.1 98.5,86.1 101.4,96.9 92,90.8 82.6,96.9 85.5,86.1 76.8,79.1 88,78.5" fill="#FFE100"/>
-                <text x="92" y="128" text-anchor="middle" font-family="'Jua','Pretendard',sans-serif" font-size="12.5" fill="#0B1526">위생수사대</text>
-                <!-- detective fedora -->
-                <path d="M50 42 C52 20 70 4 94 4 C118 4 136 20 138 40 C112 32 76 32 50 42 Z" fill="url(#hsHatGrad)" stroke="#061019" stroke-width="5.5" stroke-linejoin="round"/>
-                <path d="M34 44 C62 32 126 32 158 44 C166 48 158 56 144 53 C118 46 72 46 46 53 C32 56 26 48 34 44 Z" fill="#22385B" stroke="#061019" stroke-width="5.5" stroke-linejoin="round"/>
-                <path d="M50 40 C74 32 112 32 138 40 L138 47 C112 39 74 39 50 47 Z" fill="#FFE100" stroke="#061019" stroke-width="3" stroke-linejoin="round"/>
-                </g>
-                <!-- mega magnifier -->
-                <line x1="192" y1="154" x2="213" y2="181" stroke="#061019" stroke-width="19" stroke-linecap="round"/>
-                <line x1="192" y1="154" x2="213" y2="181" stroke="#FFE100" stroke-width="10" stroke-linecap="round"/>
-                <line x1="197" y1="161" x2="204" y2="170" stroke="#B88600" stroke-width="4" stroke-linecap="round" opacity=".75"/>
-                <circle cx="162" cy="124" r="42" fill="url(#hsLensGrad)" stroke="#061019" stroke-width="12"/>
-                <circle cx="162" cy="124" r="42" fill="none" stroke="#FFE100" stroke-width="5"/>
-                <circle cx="162" cy="124" r="34.5" fill="none" stroke="#061019" stroke-width="2" opacity=".3"/>
-                <path d="M130 112 A34 34 0 0 1 162 90" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-                <text x="160" y="141" text-anchor="middle" font-family="'Jua','Pretendard',sans-serif" font-size="48" fill="#FFE100" stroke="#061019" stroke-width="5" stroke-linejoin="round" paint-order="stroke">!</text>
-                <path d="M184 103 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 z" fill="#FFFFFF" opacity=".9"/>
-              </svg>
-            </div>
-            <span class="hs-mascot-shadow"></span>
-            <span class="hs-spark s1"></span>
-            <span class="hs-spark s2"></span>
-            <span class="hs-spark s3"></span>
-          </div>
-
-          <div class="hs-eyebrow">STORE HYGIENE INSPECTION</div>
-          <h1 class="hs-title">
-            <span class="hs-title-main" data-text="위생수사대">위생수사대</span>
-          </h1>
-          <p class="hs-sub">매장에 숨은 <b>10가지 문제</b>를 찾아라!</p>
+        <div class="hs-content">
+          <h1 class="hs-title">위생수사대</h1>
+          <p class="hs-sub">매장에 숨은 <span class="hs-mark"><b>10가지</b> 문제</span>를 찾아라!</p>
 
           <div class="hs-zones" aria-label="점검 구역">
-            <span><b aria-hidden="true">🧊</b>냉장고</span>
-            <span><b aria-hidden="true">❄️</b>냉동고</span>
-            <span><b aria-hidden="true">🥤</b>음료 제조</span>
-            <span><b aria-hidden="true">📦</b>식자재 창고</span>
+            <span><i aria-hidden="true">🧊</i>냉장고</span>
+            <span><i aria-hidden="true">❄️</i>냉동고</span>
+            <span><i aria-hidden="true">🥤</i>음료 제조</span>
+            <span><i aria-hidden="true">📦</i>식자재 창고</span>
           </div>
 
           <ul class="hs-howto">
@@ -1263,13 +1242,12 @@
           </div>
 
           <div class="hs-cta-wrap">
-            <span class="hs-cta-halo" aria-hidden="true"></span>
             <button id="btn-start" class="hs-cta" type="button" aria-label="수사 시작 — 매장에 숨은 10가지 문제 찾기">
               <span class="hs-cta-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="10.2" cy="10.2" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
-                  <path d="M14.8 14.8 L20.4 20.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                  <circle cx="10.2" cy="10.2" r="2" fill="currentColor"/>
+                  <circle cx="10.2" cy="10.2" r="6.2" fill="none" stroke="currentColor" stroke-width="2.8"/>
+                  <path d="M14.8 14.8 L20.4 20.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="10.2" cy="10.2" r="2.1" fill="currentColor"/>
                 </svg>
               </span>
               <span class="hs-cta-txt">
