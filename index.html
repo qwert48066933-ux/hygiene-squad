@@ -301,6 +301,9 @@
     opacity: 0; pointer-events: none;
   }
   .item-btn .item-emoji { font-size: 20px; line-height: 1; filter: drop-shadow(0 1px 0 rgba(0,0,0,.12)); }
+  .ico-svg { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em; line-height: 0; vertical-align: middle; }
+  .ico-svg svg { width: 100%; height: 100%; display: block; }
+  .missed-emoji .ico-svg { width: 27px; height: 27px; }
   .item-btn .item-label { font-size: 9.5px; color: var(--ink); white-space: normal; word-break: keep-all; text-align: center; letter-spacing: -.02em; }
   .zone-stage.opened .item-btn { opacity: 1; pointer-events: auto; transition-delay: calc(var(--i, 0) * 45ms); }
   .zone-stage.opened .item-btn:hover { transform: translate(-50%, -55%) scale(1.07); background: #FFFDEB; z-index: 5; }
@@ -1218,10 +1221,50 @@ const ZONES = [
   { id: 'zone4', code: 'ZONE 04', name: '식자재 창고', short: '식자재 창고', icon: '📦', door: false, floor: '#F5EFDF' }
 ];
 
+/* ------------------------------------------------------------
+   ITEM ICONS — 품목별 맞춤 미니 아이콘 (인라인 SVG, 48x48)
+   ------------------------------------------------------------ */
+const ITEM_ICONS = {
+  z1_milk: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 17 L24 7 L36 17 V41 a1.5 1.5 0 0 1 -1.5 1.5 H13.5 A1.5 1.5 0 0 1 12 41 Z" fill="#FFFFFF"/><path d="M12 17 H36 M24 7 V17" fill="none" stroke-width="2"/><rect x="17" y="25" width="14" height="11" rx="2.5" fill="#4A9FE8" stroke-width="2"/><path d="M20 31 q2 -1.6 4 0 q2 1.6 4 0" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></g></svg>',
+  z1_cream: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="20" width="22" height="23" rx="3" fill="#FFFFFF"/><rect x="13" y="29" width="22" height="7" fill="#FFE100" stroke-width="2"/><path d="M17 20 C15 13 19 8 24 8 C29 8 33 13 31 20 Z" fill="#FFFDF5"/><path d="M20 17 C19 13 21.5 11 24 11 C26.5 11 29 13 28 17" fill="none" stroke-width="2"/><path d="M22 15.5 q2 2 4 0" fill="none" stroke-width="2"/><circle cx="24" cy="7.5" r="2.6" fill="#E53935" stroke-width="1.8"/></g></svg>',
+  z1_fruit: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="17" width="22" height="25" rx="5" fill="#FFD3DC"/><rect x="15" y="10" width="18" height="7" rx="2.5" fill="#FFE100"/><path d="M24 21 C29.5 21 32.5 25 31.5 30 C30.5 35 26.5 39 24 39 C21.5 39 17.5 35 16.5 30 C15.5 25 18.5 21 24 21 Z" fill="#E53935" stroke-width="2"/><path d="M20 22 L24 19 L28 22 L24 23.5 Z" fill="#2E9E5B" stroke-width="1.8"/><g fill="#FFF7DC" stroke="none"><circle cx="21" cy="27" r="1.1"/><circle cx="24" cy="30" r="1.1"/><circle cx="27" cy="27" r="1.1"/><circle cx="22.5" cy="33" r="1.1"/><circle cx="26" cy="33" r="1.1"/></g></g></svg>',
+  z1_condensed: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="14" width="24" height="28" rx="3.5" fill="#EAF6FD"/><ellipse cx="24" cy="14.5" rx="12" ry="4.6" fill="#FFFFFF"/><path d="M12 24 H36 V34 H12 Z" fill="#4A9FE8" stroke-width="2"/><path d="M27 24 c0 4 -2 6 -2 7.5 a2.4 2.4 0 0 0 4.8 0 c0 -1.5 -2.8 -3.5 -2.8 -7.5 Z" fill="#FFFDF5" stroke-width="1.8"/><path d="M16 29 h5 M16 32 h3" fill="none" stroke="#FFFFFF" stroke-width="2"/></g></svg>',
+  z1_citron: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="15" width="24" height="27" rx="6" fill="#FFE9A8"/><rect x="15" y="9" width="18" height="7" rx="2.5" fill="#2E9E5B"/><circle cx="24" cy="29" r="7.5" fill="#FFC81E" stroke-width="2.2"/><path d="M17.5 27 q2.5 -4 5.5 -4 q3 0 4.5 1.5 M21 25.5 q3 -1.5 5 0" fill="none" stroke-width="1.8"/><path d="M24 21.5 q1.5 -4.5 6 -5 q0 4.5 -6 5 Z" fill="#2E9E5B" stroke-width="1.8"/><path d="M19.5 30 q1.5 3.5 4.5 4.2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></g></svg>',
+  z1_fruitslice: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="31" cy="25" r="12.5" fill="#FFE100"/><circle cx="31" cy="25" r="8.6" fill="#FFF6A6" stroke-width="1.8"/><path d="M31 16.4 V33.6 M22.4 25 H39.6 M24.9 18.9 L37.1 31.1 M37.1 18.9 L24.9 31.1" fill="none" stroke-width="1.4"/><circle cx="16" cy="20" r="11.5" fill="#FFB347"/><circle cx="16" cy="20" r="7.8" fill="#FF7B8A" stroke-width="1.8"/><path d="M16 12.2 V27.8 M8.2 20 H23.8 M10.5 14.5 L21.5 25.5 M21.5 14.5 L10.5 25.5" fill="none" stroke-width="1.4"/></g></svg>',
+  z1_thawed_bakery: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="22" cy="40" rx="17" ry="4.5" fill="#EAF6FD"/><path d="M5 34 C6 23 15 16 22 16 C29 16 38 23 39 34 C35 36 31 33 29 30 C27 27.5 24.5 26.5 22 26.5 C19.5 26.5 17 27.5 15 30 C13 33 9 36 5 34 Z" fill="#E0A24A"/><path d="M15 30 C13 25 14 20 17 18 M22 26.5 V16.5 M29 30 C31 25 30 20 27 18" fill="none" stroke-width="2"/><circle cx="39" cy="11.5" r="6.6" fill="#FFFFFF"/><path d="M39 8 V11.6 L41.4 13" fill="none" stroke-width="1.8"/></g></svg>',
+  z2_strawberry: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M23 17 C32 17 37 22 36 29 C35 36 28 42 23 42 C18 42 11 36 10 29 C9 22 14 17 23 17 Z" fill="#E53935"/><path d="M15 17 L20 13 L23 16 L26 13 L31 17 L23 20 Z" fill="#2E9E5B" stroke-width="2"/><g fill="#FFF7DC" stroke="none"><circle cx="17" cy="25" r="1.3"/><circle cx="23" cy="28" r="1.3"/><circle cx="29" cy="25" r="1.3"/><circle cx="19" cy="32" r="1.3"/><circle cx="27" cy="32" r="1.3"/><circle cx="23" cy="37" r="1.3"/></g><g fill="none" stroke="#7CC4F2" stroke-width="1.9"><path d="M39 6 V16 M34 8.5 L44 13.5 M44 8.5 L34 13.5"/><path d="M7 35 V41 M4 36.5 L10 39.5 M10 36.5 L4 39.5"/></g></g></svg>',
+  z2_mango: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M23 12 C32 12 39 18 38 27 C37 36 30 42 22 42 C14 42 8 36 9 27 C10 18 15 12 23 12 Z" fill="#FFC107"/><path d="M15 17 C19 15 24 15 28 18" fill="none" stroke="#FFE082" stroke-width="2.6"/><path d="M29 13 Q31 7 37 6 Q37 12 31 15 Z" fill="#2E9E5B" stroke-width="2"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M8 8 V16 M4.5 10 L11.5 14 M11.5 10 L4.5 14"/><path d="M41 32 V39 M37.5 34 L44.5 37 M44.5 34 L37.5 37"/></g></g></svg>',
+  z2_cake: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="40.5" rx="18" ry="4" fill="#EAF6FD"/><rect x="9" y="25" width="30" height="14" rx="2" fill="#FFE1A8"/><rect x="9" y="18.5" width="30" height="8" rx="2" fill="#FFF7DC"/><path d="M9 18.5 q5 -3.5 10 0 q5 -3.5 10 0 q5 -3.5 10 0" fill="#FFFFFF" stroke-width="2"/><path d="M14 32 H34 M14 36 H26" fill="none" stroke="#E0B36A" stroke-width="1.8"/><circle cx="24" cy="12.5" r="4.4" fill="#E53935" stroke-width="2"/><path d="M21.5 10.5 L24 8.5 L26.5 10.5 Z" fill="#2E9E5B" stroke-width="1.4"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M41 10 V18 M37.5 12 L44.5 16 M44.5 12 L37.5 16"/></g></g></svg>',
+  z2_bakery: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M7 31 C8 20 17 14 24 14 C31 14 40 20 41 31 C37 33 33 30 31 27 C29 25 26.5 24 24 24 C21.5 24 19 25 17 27 C15 30 11 33 7 31 Z" fill="#E9A23B"/><path d="M17 27 C15 23 16 18 19 16 M24 24 V14.5 M31 27 C33 23 32 18 29 16" fill="none" stroke-width="2"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M39 5 V12 M35.5 6.8 L42.5 10.2 M42.5 6.8 L35.5 10.2"/></g></g></svg>',
+  z2_topping: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 13 H34 L38 20 V40 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 V20 Z" fill="#FFF3D6"/><path d="M14 13 H34" fill="none"/><path d="M13 20 H35" fill="none" stroke-width="2" stroke-dasharray="3 2.4"/><g fill="#6B4226" stroke-width="1.8"><circle cx="17" cy="25" r="2.6"/><circle cx="24" cy="28" r="2.6"/><circle cx="31" cy="25" r="2.6"/><circle cx="20" cy="34" r="2.6"/><circle cx="28" cy="35" r="2.6"/></g><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M40 31 V38 M36.5 33 L43.5 36 M43.5 33 L36.5 36"/></g></g></svg>',
+  z2_ice: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="20" width="19" height="19" rx="4" fill="#D6F0FF"/><path d="M11 25 L11 30 M14 24 L14 27" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><rect x="21" y="11" width="21" height="21" rx="4" fill="#BFE3FA" transform="rotate(8 31 21)"/><path d="M26 16 L26 22 M30 15 L30 19" fill="none" stroke="#FFFFFF" stroke-width="2.2" transform="rotate(8 31 21)"/></g></svg>',
+  z3_vanilla: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="16" width="17" height="27" rx="4" fill="#FFF3C9"/><rect x="27.5" y="10" width="6" height="7" fill="#FFF3C9" stroke-width="2.2"/><rect x="26" y="5.5" width="9" height="5" rx="2" fill="#FFE100"/><rect x="25" y="23" width="11" height="12" rx="2" fill="#FFFDF5" stroke-width="2"/><path d="M6.5 41 C9 30 17 21 29 15.5 C27 24 20 33 11.5 42 Z" fill="#5B3A22" stroke-width="2.2"/><path d="M10.5 37 C14 29 19 23 25 19.5" fill="none" stroke="#A9744A" stroke-width="1.6"/><g fill="#FFFFFF" stroke-width="1.8"><ellipse cx="12" cy="6.2" rx="2.9" ry="3.4"/><ellipse cx="7.4" cy="10" rx="2.9" ry="3.4"/><ellipse cx="16.6" cy="10" rx="2.9" ry="3.4"/><ellipse cx="9.3" cy="14.6" rx="2.9" ry="3.4"/><ellipse cx="14.7" cy="14.6" rx="2.9" ry="3.4"/></g><circle cx="12" cy="11.2" r="2.6" fill="#FFE100" stroke-width="1.8"/></g></svg>',
+  z3_caramel: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="17" width="20" height="26" rx="4" fill="#C97B2E"/><path d="M19 17 L21 10 H27 L29 17 Z" fill="#E0A24A"/><rect x="20" y="5.5" width="8" height="5" rx="2" fill="#FFE100"/><rect x="17.5" y="24" width="13" height="11" rx="2.5" fill="#FFFDF5" stroke-width="2"/><path d="M20.5 30.5 q3.5 -4 7 0 q-3.5 3 -7 0 Z" fill="#C97B2E" stroke-width="1.8"/><path d="M10 34 q-3 3 -3 6 a3 3 0 0 0 6 0 q0 -3 -3 -6 Z" fill="#E0A24A" stroke-width="2"/></g></svg>',
+  z3_powder: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="17" width="21" height="25" rx="4" fill="#6B4226"/><rect x="16" y="11" width="17" height="6.5" rx="2" fill="#FFE100"/><rect x="17.5" y="23" width="14" height="12" rx="2.5" fill="#F3E3CC" stroke-width="2"/><path d="M20 31 q4.5 -5 9 0 q-4.5 3.5 -9 0 Z" fill="#6B4226" stroke-width="1.8"/><path d="M35 9 q4 1 5 5" fill="none" stroke-width="2"/><ellipse cx="36" cy="8" rx="4" ry="2.6" fill="#C98B4B" transform="rotate(-28 36 8)"/></g></svg>',
+  z3_topping: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 31 H39 C37 38 31 42 24 42 C17 42 11 38 9 31 Z" fill="#EAF6FD"/><path d="M13 31 C11 25 17 23 19.5 25.5 C19 19 29 19 28.5 25.5 C31 23 37 25 35 31 Z" fill="#FFFDF5"/><path d="M18 28.5 q6 -4 12 0 M20.5 24.5 q3.5 -2.5 7 0" fill="none" stroke-width="1.9"/><circle cx="24" cy="15.5" r="3.6" fill="#E53935" stroke-width="2"/></g></svg>',
+  z3_portion: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8 H28 V17 C31 20 32 23 32 27 V38 a4 4 0 0 1 -4 4 H20 a4 4 0 0 1 -4 -4 V27 C16 23 17 20 20 17 Z" fill="#FFFDF5"/><path d="M17.5 29 H30.5 V38 a3 3 0 0 1 -3 3 H20.5 a3 3 0 0 1 -3 -3 Z" fill="#FFC81E" stroke-width="2"/><rect x="19" y="4" width="10" height="4.5" rx="2" fill="#1A1815"/><path d="M19 23 H29" fill="none" stroke-width="1.8"/></g></svg>',
+  z3_pump: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8 H28 V14 H20 Z" fill="#D8D8D8" stroke-width="2.2"/><rect x="19" y="5" width="10" height="4" rx="2" fill="#1A1815"/><path d="M20 11 H10 a2 2 0 0 0 -2 2 V16 H20 Z" fill="#BDBDBD" stroke-width="2.2"/><rect x="16" y="18" width="16" height="8" rx="2.5" fill="#FFE100"/><rect x="22.5" y="26" width="3" height="17" fill="#EAF6FD" stroke-width="2"/><path d="M8 23 q3 3 3 6 a3 3 0 0 1 -6 0 q0 -3 3 -6 Z" fill="#C97B2E" stroke-width="2"/></g></svg>',
+  z3_espresso: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 15 H35 V36 a5 5 0 0 1 -5 5 H18 a5 5 0 0 1 -5 -5 Z" fill="#FFFDF5"/><path d="M14.5 25 H33.5 V36 a3.5 3.5 0 0 1 -3.5 3.5 H18 a3.5 3.5 0 0 1 -3.5 -3.5 Z" fill="#4E2F1B" stroke-width="2"/><rect x="14.5" y="20.5" width="19" height="4.5" fill="#C98B4B" stroke-width="2"/><path d="M35 19 q7 0 7 7 q0 7 -7 7" fill="none"/><path d="M19 13 q-3 -3 0 -6 M26 13 q-3 -3 0 -6" fill="none" stroke="#A9A9A9" stroke-width="2"/></g></svg>',
+  z4_beans: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 18 H32 L35 22 V40 a2.5 2.5 0 0 1 -2.5 2.5 H14.5 A2.5 2.5 0 0 1 12 40 V18 Z" fill="#C98B4B"/><path d="M12 18 L15 12 H29 L32 18" fill="#DDA96B" stroke-width="2.2"/><g transform="rotate(-20 22 29)"><ellipse cx="22" cy="29" rx="5" ry="7" fill="#6B4226" stroke-width="2"/><path d="M22 23 C19.5 27 24.5 31 22 35" fill="none" stroke="#FFF3D6" stroke-width="1.8"/></g><g transform="rotate(24 39 33)"><ellipse cx="39" cy="33" rx="4" ry="5.6" fill="#6B4226" stroke-width="2"/><path d="M39 28.5 C37.5 32 40.5 34 39 37.5" fill="none" stroke="#FFF3D6" stroke-width="1.5"/></g><g transform="rotate(-12 39 41)"><ellipse cx="39" cy="41" rx="3.4" ry="4.8" fill="#8B5A2B" stroke-width="1.8"/><path d="M39 37 C37.8 40 40.2 42 39 45" fill="none" stroke="#FFF3D6" stroke-width="1.4"/></g></g></svg>',
+  z4_sauce: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="17" width="22" height="26" rx="4.5" fill="#4E2F1B"/><path d="M19 17 L21 10 H27 L29 17 Z" fill="#6B4226"/><rect x="20" y="5.5" width="8" height="5" rx="2" fill="#FFFDF5"/><rect x="16.5" y="24" width="15" height="11" rx="2.5" fill="#C98B4B" stroke-width="2"/><path d="M19.5 30 q4.5 -4.5 9 0 q-4.5 4 -9 0 Z" fill="#4E2F1B" stroke-width="1.8"/><path d="M36 20 q4 4 4 7 a4 4 0 0 1 -8 0 q0 -3 4 -7 Z" fill="#6B4226" stroke-width="2"/></g></svg>',
+  z4_jam: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="18" width="26" height="24" rx="5" fill="#C62828"/><rect x="14" y="11" width="20" height="7" rx="2.5" fill="#FFFDF5"/><path d="M15 11 q3 3 0 7 M22 11 V18 M29 11 q-3 3 0 7" fill="none" stroke="#E53935" stroke-width="2"/><rect x="15.5" y="25" width="17" height="12" rx="2.5" fill="#FFFDF5" stroke-width="2"/><path d="M24 27.5 C27 27.5 28.7 29.5 28.2 32 C27.7 34.5 25.7 36.5 24 36.5 C22.3 36.5 20.3 34.5 19.8 32 C19.3 29.5 21 27.5 24 27.5 Z" fill="#E53935" stroke-width="1.8"/><path d="M22 28 L24 26.5 L26 28 Z" fill="#2E9E5B" stroke-width="1.4"/></g></svg>',
+  z4_syrup: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 20 C13 17 15 15 18 15 H28 C31 15 33 17 33 20 V40 a3 3 0 0 1 -3 3 H16 a3 3 0 0 1 -3 -3 Z" fill="#FFF3C9"/><path d="M19 15 V9 H27 V15" fill="#FFF3C9"/><rect x="18" y="5" width="10" height="4.5" rx="2" fill="#FFE100"/><path d="M33 22 q6 0 6 7 q0 7 -6 7" fill="none"/><rect x="17.5" y="24" width="11" height="13" rx="2" fill="#FFFDF5" stroke-width="2"/><path d="M18.5 35 C20 28 24.5 24 29.5 21.5 C28.5 27 24.5 32 20 36.5 Z" fill="#5B3A22" stroke-width="2"/><g fill="#FFFFFF" stroke-width="1.6"><ellipse cx="37" cy="8.5" rx="2.5" ry="3"/><ellipse cx="33.4" cy="11.4" rx="2.5" ry="3"/><ellipse cx="40.6" cy="11.4" rx="2.5" ry="3"/></g><circle cx="37" cy="11.6" r="2.2" fill="#FFE100" stroke-width="1.6"/></g></svg>',
+  z4_cream: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="19" width="22" height="24" rx="2.5" fill="#E4F3FD"/><path d="M13 19 L24 8 L35 19 Z" fill="#FFFFFF"/><path d="M13 19 H35 M24 8 V19" fill="none" stroke-width="2"/><path d="M24 23 C29 28.5 31.5 32 31.5 35.5 C31.5 39.5 28 42 24 42 C20 42 16.5 39.5 16.5 35.5 C16.5 32 19 28.5 24 23 Z" fill="#BFE3FA" stroke-width="2"/><path d="M21 33 q3 -2.5 6 0" fill="none" stroke="#FFFFFF" stroke-width="2"/></g></svg>',
+  z4_box: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="24,8 42,16 24,24 6,16" fill="#F0DDBC"/><polygon points="6,16 24,24 24,42 6,34" fill="#E0C79A"/><polygon points="42,16 24,24 24,42 42,34" fill="#C9A878"/><path d="M24 8 V24" stroke="#FFE100" stroke-width="3.6"/><path d="M24 24 V42" stroke="#FFE100" stroke-width="3.6"/><polygon points="24,8 42,16 24,24 6,16" fill="none"/></g></svg>'
+};
+function itemIconHtml(it) {
+  if (it && typeof it === 'object') {
+    const svg = ITEM_ICONS[it.id];
+    if (svg) return '<span class="ico-svg" aria-hidden="true">' + svg + '</span>';
+    return escapeHtml(it.emoji || '');
+  }
+  return escapeHtml(it === undefined || it === null ? '' : it);
+}
+
 const ZONE_SLOTS = {
   zone1: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
-    s4: { x: 625, y: 415 }, s5: { x: 435, y: 555 }
+    s4: { x: 625, y: 415 }, s5: { x: 435, y: 555 }, s6: { x: 440, y: 155 }, s7: { x: 250, y: 555 }
   },
   zone2: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
@@ -1229,7 +1272,7 @@ const ZONE_SLOTS = {
   },
   zone3: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
-    s4: { x: 625, y: 415 }, s5: { x: 250, y: 505 }, s6: { x: 625, y: 570 }
+    s4: { x: 625, y: 415 }, s5: { x: 250, y: 505 }, s6: { x: 625, y: 570 }, s7: { x: 440, y: 285 }
   },
   zone4: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
@@ -1239,7 +1282,8 @@ const ZONE_SLOTS = {
 
 const REASON_ORDER = [
   'expired_consumption', 'fifo', 'missing_label',
-  'seal_bad', 'contaminated_pump', 'floor_storage', 'wrong_storage'
+  'seal_bad', 'contaminated_pump', 'floor_storage', 'wrong_storage',
+  'utensil_contamination'
 ];
 
 const REASONS = {
@@ -1282,8 +1326,14 @@ const REASONS = {
   wrong_storage: {
     label: '잘못된 보관 상태', icon: '🌡️', action: 'storage_fix',
     actionName: '❄️ 냉장 보관대(0~5°C)로 이동',
-    feedback: '제품에 맞는 보관 온도·장소를 지켜야 변질과 식중독을 예방할 수 있습니다. 개봉 후 냉장 보관이 필요한 제품은 바로 냉장 보관대에 넣어야 합니다.',
+    feedback: '제품에 맞는 보관 온도·장소를 지켜야 변질과 식중독을 예방할 수 있습니다. 냉장 보관이 필요한 제품은 바로 냉장 보관대에, 원두 같은 건식 자재는 건조한 지정 보관 위치에 보관해야 합니다.',
     guide: '제품 특성에 맞는 보관 장소(냉장 보관대 0~5°C)로 즉시 이동합니다.'
+  },
+  utensil_contamination: {
+    label: '물기 묻은 수저 보관·사용 (곰팡이 우려)', icon: '🥄', action: 'utensil_fix',
+    actionName: '🧼 수저 분리·세척 후 마른 수저로 교체',
+    feedback: '유자청 통에 물기 묻은 수저를 넣어 두거나 사용하면 남은 수분으로 곰팡이가 생길 수 있습니다. 통 안에 수저를 보관하지 말고, 항상 깨끗하고 마른 수저로 덜어 사용합니다.',
+    guide: '통 안에 넣어 둔 수저를 꺼내 세척·건조하거나 새 마른 수저로 교체하고, 유자청 표면에 곰팡이가 없는지 확인합니다. 곰팡이가 보이면 즉시 폐기합니다.'
   }
 };
 
@@ -1294,8 +1344,26 @@ const ACTION_MECHANICS = {
   reseal: { name: '제품 상태 확인 후 밀봉 재보관', target: 'choice', prompt: '밀폐 상태가 불량합니다. 올바른 조치를 선택하세요.' },
   clean_replace: { name: '분리·세척 또는 교체', target: 'choice', prompt: '시럽 펌프가 오염되었습니다. 올바른 조치를 선택하세요.' },
   move_shelf: { name: '이격 보관 선반으로 이동', target: 'shelf', targetIcon: '🗄️', targetLabel: '이격 보관 선반', targetSub: '드래그 또는 탭해서 이동', prompt: '바닥에 직접 적재된 식자재입니다. 🗄️ 이격 보관 선반으로 옮기세요.' },
-  storage_fix: { name: '냉장 보관대로 이동', target: 'fridge', targetIcon: '❄️', targetLabel: '냉장 보관대', targetSub: '드래그 또는 탭해서 이동', prompt: '냉장 보관이 필요한 제품입니다. ❄️ 냉장 보관대(0~5°C)로 옮기세요.' }
+  storage_fix: { name: '제품에 맞는 보관 위치로 이동', target: 'fridge', targetIcon: '❄️', targetLabel: '냉장 보관대', targetSub: '드래그 또는 탭해서 이동', prompt: '냉장 보관이 필요한 제품입니다. ❄️ 냉장 보관대(0~5°C)로 옮기세요.' },
+  utensil_fix: { name: '수저 분리·교체 및 상태 확인', target: 'choice', prompt: '유자청 통에 물기 묻은 수저가 보관되어 있습니다. 올바른 조치를 선택하세요.' }
 };
+
+// 상온·건조 보관이 필요한 품목(원두 등)이 잘못 놓였을 때의 이동 목적지
+const DRY_STORAGE_MECH = {
+  name: '제품에 맞는 보관 위치로 이동', target: 'dry_shelf', targetIcon: '🗄️', targetLabel: '건조 보관 선반',
+  targetSub: '드래그 또는 탭해서 이동',
+  prompt: '상온·건조 보관이 필요한 제품입니다. 🗄️ 건조한 지정 보관 위치(선반)로 옮기세요.'
+};
+function mechanicFor(item, reasonId) {
+  const reasonObj = REASONS[reasonId] || REASONS.expired_consumption;
+  const mech = ACTION_MECHANICS[reasonObj.action];
+  if (!mech) return mech;
+  if (reasonObj.action === 'storage_fix' && item) {
+    const st = String(item.storage || '');
+    if (st.indexOf('냉장') < 0) return DRY_STORAGE_MECH;
+  }
+  return mech;
+}
 
 const ACTION_CHOICES = {
   hold_check: [
@@ -1318,6 +1386,13 @@ const ACTION_CHOICES = {
       trapFeedback: '펌프 안쪽과 노즐에 남은 잔여물·세균은 겉만 닦아서 제거되지 않습니다. 반드시 분리 세척하거나 교체해야 합니다.' },
     { id: 'clean_use', icon: '✅', text: '오염된 펌프를 그대로 사용한다', correct: false,
       trapFeedback: '오염된 펌프는 음료로 이물·세균이 옮아갈 수 있습니다. 즉시 세척·교체 조치하세요.' }
+  ],
+  utensil_fix: [
+    { id: 'utensil_ok', icon: '🧼', text: '통에 있던 수저를 꺼내 깨끗이 세척·건조하거나 새 마른 수저로 교체하고, 곰팡이 여부를 확인한다', correct: true },
+    { id: 'utensil_rince', icon: '💧', text: '물로 헹군 수저를 다시 유자청 통에 넣어 둔다', correct: false, trap: true,
+      trapFeedback: '물로 헹군 수저를 다시 통에 넣으면 남은 물기로 유자청이 변질되고 곰팡이가 생길 수 있습니다. 수저는 통 안에 보관하지 않습니다.' },
+    { id: 'utensil_use', icon: '✅', text: '수저가 꽂힌 채로 그대로 덜어 사용한다', correct: false,
+      trapFeedback: '물기 묻은 수저를 계속 사용하면 통 안에 수분과 이물이 들어가 곰팡이가 생길 수 있습니다. 수저를 분리하고 마른 수저로 교체해야 합니다.' }
   ]
 };
 
@@ -1340,6 +1415,8 @@ function buildDefaultModule() {
     makeBaseItem('z1_fruit', 'zone1', 's3', '딸기 과일 베이스', '딸기 베이스', '🍓', '냉장 보관 (0~5°C)', '2026-12-14', '2026-12-25', '2026-12-15', '2026-12-16', '딸기 베이스 (이전 소분분)', '2026-12-09'),
     makeBaseItem('z1_condensed', 'zone1', 's4', '개봉 가당연유 1kg', '가당연유', '🍮', '냉장 보관 (0~5°C)', '2026-12-12', '2026-12-26', '2026-12-16', '해당 없음', '가당연유 (이전 개봉분)', '2026-12-05'),
     makeBaseItem('z1_citron', 'zone1', 's5', '소분 유자청 1kg', '유자청', '🍋', '냉장 보관 (0~5°C)', '2026-12-15', '2026-12-24', '2026-12-16', '2026-12-17', '유자청 (이전 소분분)', '2026-12-10'),
+    makeBaseItem('z1_fruitslice', 'zone1', 's6', '생과일 슬라이스 (자몽·레몬)', '생과일 슬라이스', '🍊', '냉장 보관 (0~5°C) · 내부 안전보관일 3일', '2026-12-16', '2026-12-19', '2026-12-16', '해당 없음', '생과일 슬라이스 (이전 준비분)', '2026-12-13', '12.16 준비 · 내부 안전보관일 3일(→ 12.19까지) · 냉장 보관 양호'),
+    makeBaseItem('z1_thawed_bakery', 'zone1', 's7', '해동 베이커리', '해동 베이커리', '🥐', '냉장 보관 (0~5°C) · 해동 후 1일 이내', '2026-12-17', '2026-12-18', '해당 없음', '해당 없음', '해동 베이커리 (이전 해동분)', '2026-12-16', '2026.12.18 해동 · 해동 후 1일(하루) 이내 사용'),
     // ZONE 02 냉동고
     makeBaseItem('z2_strawberry', 'zone2', 's1', '냉동 딸기', '냉동 딸기', '🍓', '냉동 보관 (-18°C 이하)', '2026-12-13', '2026-12-30', '2026-12-14', '2026-12-15', '냉동 딸기 (이전 입고분)', '2026-12-02'),
     makeBaseItem('z2_mango', 'zone2', 's2', '냉동 망고', '냉동 망고', '🥭', '냉동 보관 (-18°C 이하)', '2026-12-10', '2026-12-29', '2026-12-11', '2026-12-12', '냉동 망고 (이전 입고분)', '2026-12-04'),
@@ -1351,23 +1428,29 @@ function buildDefaultModule() {
     makeBaseItem('z3_vanilla', 'zone3', 's1', '바닐라 시럽', '바닐라 시럽', '🍯', '상온 보관 (직사광선 피함)', '2026-12-01', '2026-12-30', '2026-12-05', '해당 없음', '바닐라 시럽 (이전 개봉분)', '2026-11-20'),
     makeBaseItem('z3_caramel', 'zone3', 's2', '카라멜 시럽', '카라멜 시럽', '🍮', '상온 보관 (직사광선 피함)', '2026-12-02', '2026-12-30', '2026-12-06', '해당 없음', '카라멜 시럽 (이전 개봉분)', '2026-11-22'),
     makeBaseItem('z3_powder', 'zone3', 's3', '초코 파우더', '초코 파우더', '🫙', '상온 보관 (건조·밀폐)', '2026-12-03', '2026-12-31', '2026-12-08', '해당 없음', '초코 파우더 (이전 개봉분)', '2026-11-25'),
-    makeBaseItem('z3_topping', 'zone3', 's4', '생크림 토핑', '생크림 토핑', '🍦', '냉장 보관 (0~5°C)', '2026-12-14', '2026-12-28', '2026-12-15', '해당 없음', '생크림 토핑 (이전 개봉분)', '2026-12-05'),
+    makeBaseItem('z3_topping', 'zone3', 's4', '휘핑크림 토핑', '휘핑크림 토핑', '🍦', '냉장 보관 (0~5°C)', '2026-12-14', '2026-12-28', '2026-12-15', '해당 없음', '휘핑크림 토핑 (이전 개봉분)', '2026-12-05'),
     makeBaseItem('z3_portion', 'zone3', 's5', '소분 시럽 용기', '소분 용기', '🥛', '상온 보관 (직사광선 피함)', '2026-12-14', '2026-12-29', '2026-12-15', '2026-12-16', '소분 시럽 용기 (이전 소분분)', '2026-12-08'),
     makeBaseItem('z3_pump', 'zone3', 's6', '시럽 펌프 (카라멜 전용)', '시럽 펌프', '🔧', '상온 보관 · 전용 거치대', '2026-12-16', '해당 없음', '해당 없음', '해당 없음', '시럽 펌프 (이전 교체품)', '2026-12-02', '세척·건조 완료 · 전용 거치대 보관'),
+    makeBaseItem('z3_espresso', 'zone3', 's7', '에스프레소 추출액', '에스프레소', '☕', '냉장 보관 (0~5°C) · 당일 폐기', '', '2026-12-18', '해당 없음', '해당 없음', '에스프레소 추출액 (전일 추출분)', '2026-12-17', '오늘(12.18) 추출 · 에스프레소는 당일 폐기 원칙'),
     // ZONE 04 식자재 창고
-    makeBaseItem('z4_beans', 'zone4', 's1', '원두 1kg', '원두 1kg', '☕', '상온 보관 (직사광선 피함) · 선반', '2026-12-05', '2027-01-15', '미개봉', '해당 없음', '원두 1kg (이전 입고분)', '2026-12-02'),
+    makeBaseItem('z4_beans', 'zone4', 's1', '원두 1kg', '원두 1kg', '☕', '상온 건조 보관 (직사광선·습기 피함) · 지정 선반', '2026-12-05', '2027-01-15', '미개봉', '해당 없음', '원두 1kg (이전 입고분)', '2026-12-02'),
     makeBaseItem('z4_sauce', 'zone4', 's2', '초코 소스 2kg', '초코 소스', '🍫', '상온 보관 (직사광선 피함) · 선반', '2026-12-01', '2026-12-28', '미개봉', '해당 없음', '초코 소스 2kg (이전 입고분)', '2026-11-28'),
     makeBaseItem('z4_jam', 'zone4', 's3', '딸기 잼 2kg', '딸기 잼', '🍓', '상온 보관 (직사광선 피함) · 선반', '2026-12-03', '2027-01-20', '미개봉', '해당 없음', '딸기 잼 2kg (이전 입고분)', '2026-11-25'),
     makeBaseItem('z4_syrup', 'zone4', 's4', '바닐라 시럽 2L', '바닐라 시럽', '🍯', '상온 보관 (직사광선 피함) · 선반', '2026-12-02', '2027-01-10', '미개봉', '해당 없음', '바닐라 시럽 2L (이전 입고분)', '2026-12-01'),
     makeBaseItem('z4_cream', 'zone4', 's5', '액상 휘핑 베이스 1L', '휘핑 베이스', '🧴', '상온 보관 (미개봉)', '2026-12-16', '2026-12-25', '미개봉', '해당 없음', '액상 휘핑 베이스 (이전 입고분)', '2026-12-05'),
     makeBaseItem('z4_box', 'zone4', 's6', '미개봉 식자재 박스', '식자재 박스', '📦', '상온 보관 · 이격 선반', '2026-12-10', '2027-01-30', '미개봉', '해당 없음', '식자재 박스 (이전 입고분)', '2026-12-01')
   ];
+  // 해동·추출 품목 전용 날짜 필드
+  items.forEach(function (it) {
+    if (it.id === 'z1_thawed_bakery') it.thawedDate = '2026-12-18';
+    if (it.id === 'z3_espresso') it.extractedDate = '2026-12-18';
+  });
 
-  const mk = function (id, itemId, reason, overrides, extraFeedback, customGuide) {
+  const mk = function (id, itemId, reason, overrides, extraFeedback, customGuide, actionText) {
     const r = REASONS[reason];
     return {
       id: id, itemId: itemId, reason: reason, overrides: overrides || {},
-      actionText: r.actionName,
+      actionText: actionText || r.actionName,
       feedback: r.feedback + (extraFeedback ? ' ' + extraFeedback : ''),
       guide: customGuide || r.guide
     };
@@ -1385,6 +1468,14 @@ function buildDefaultModule() {
     mk('c_condensed_seal', 'z1_condensed', 'seal_bad', { seal: 'loose', note: '연유 용기 뚜껑이 완전히 닫히지 않음' }),
     mk('c_citron_label', 'z1_citron', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분일·소비기한 라벨 미표기' }),
     mk('c_citron_portion_expiry', 'z1_citron', 'expired_consumption', { receivedDate: '2026-12-10', openedDate: '2026-12-11', portionDate: '2026-12-12', expiryDate: '2026-12-15', note: '소분 후 소비기한 2026.12.15 경과' }),
+    mk('c_citron_spoon_jar', 'z1_citron', 'utensil_contamination', { seal: 'utensil', note: '유자청 통 안에 물기 묻은 수저가 꽂힌 채 보관됨 · 곰팡이 우려' }, '유자청은 수분이 적어 곰팡이가 생기기 쉬우므로 수저를 통 안에 넣어 보관하지 않습니다.'),
+    mk('c_citron_wet_spoon', 'z1_citron', 'utensil_contamination', { seal: 'utensil', note: '물기 묻은 수저로 유자청을 덜어 사용함 · 남은 물기로 곰팡이 우려' }, '유자청을 덜 때는 항상 깨끗하고 마른 수저를 사용합니다.'),
+    mk('c_fruitslice_expiry', 'z1_fruitslice', 'expired_consumption', { receivedDate: '2026-12-14', openedDate: '2026-12-14', expiryDate: '2026-12-17', note: '12.14 준비 · 내부 안전보관일 3일(→ 12.17까지) 경과 · 폐기 대상' }, '생과일 슬라이스(자몽·레몬)는 내부 안전보관일 3일이 지나면 즉시 폐기합니다.', '내부 안전보관일 3일이 지난 생과일 슬라이스는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.'),
+    mk('c_fruitslice_label', 'z1_fruitslice', 'missing_label', { openedDate: '', labelStatus: 'missing', note: '생과일 슬라이스 용기 라벨 미부착 (준비일·소비기한 확인 불가)' }),
+    mk('c_fruitslice_seal', 'z1_fruitslice', 'seal_bad', { seal: 'loose', note: '랩이 벗겨져 단면이 마르고 냄새·이물에 노출됨' }),
+    mk('c_thawed_expiry', 'z1_thawed_bakery', 'expired_consumption', { thawedDate: '2026-12-17', expiryDate: '2026-12-17', note: '2026.12.17 해동 · 해동 후 1일(하루) 경과 · 오늘 폐기 대상' }, '해동한 베이커리는 해동 후 1일(하루)까지만 사용하고, 하루가 지나면 즉시 폐기합니다.', '해동 후 1일이 지난 베이커리는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.'),
+    mk('c_thawed_label', 'z1_thawed_bakery', 'missing_label', { thawedDate: '', openedDate: '', labelStatus: 'missing', note: '해동일·소비기한 라벨 미부착 (언제 해동했는지 확인 불가)' }),
+    mk('c_thawed_seal', 'z1_thawed_bakery', 'seal_bad', { seal: 'loose', note: '포장 봉지가 열려 있어 베이커리가 마르고 이물에 노출됨' }),
     // ZONE 02 냉동고
     mk('c_straw_label', 'z2_strawberry', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' }),
     mk('c_straw_portion_expiry', 'z2_strawberry', 'expired_consumption', { receivedDate: '2026-12-05', openedDate: '2026-12-06', portionDate: '2026-12-07', expiryDate: '2026-12-14', note: '소분 후 소비기한 2026.12.14 경과' }),
@@ -1409,9 +1500,13 @@ function buildDefaultModule() {
     mk('c_portion_label', 'z3_portion', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분 용기 관리 라벨 미부착' }),
     mk('c_portion_expiry', 'z3_portion', 'expired_consumption', { receivedDate: '2026-12-09', openedDate: '2026-12-10', portionDate: '2026-12-11', expiryDate: '2026-12-15', note: '소분 후 소비기한 2026.12.15 경과' }),
     mk('c_pump_dirty', 'z3_pump', 'contaminated_pump', { seal: 'dirty', note: '펌프 입구와 노즐에 시럽 잔여물·먼지가 엉겨 붙음' }, '시럽 펌프는 매일 분해 세척하거나 오염 시 즉시 교체합니다.'),
+    mk('c_espresso_dayold', 'z3_espresso', 'expired_consumption', { extractedDate: '2026-12-17', expiryDate: '2026-12-17', note: '전일(12.17) 추출분 보관 · 에스프레소 당일 폐기 원칙 위반' }, '에스프레소는 추출 당일까지만 사용하고, 전일 추출분은 맛·향미 저하와 변질 우려가 있어 즉시 폐기합니다.', '전일 추출분 에스프레소는 🗑️ 폐기함으로 이동해 즉시 폐기하고, 오늘 추출분으로 교체합니다.'),
+    mk('c_espresso_label', 'z3_espresso', 'missing_label', { extractedDate: '', openedDate: '', labelStatus: 'missing', note: '추출일·소비기한 라벨 미부착 (언제 추출했는지 확인 불가)' }),
+    mk('c_espresso_seal', 'z3_espresso', 'seal_bad', { seal: 'loose', note: '추출액 용기 뚜껑이 닫히지 않아 공기·이물에 노출됨' }),
     // ZONE 04 식자재 창고
     mk('c_beans_fifo', 'z4_beans', 'fifo', { receivedDate: '2026-12-17', placement: 'fifo_violation', lotIn: '2026-12-17', swapLabel: '원두 1kg (이전 입고분)', swapEmoji: '☕', swapLotIn: '2026-12-02', note: '신규 입고분(12.17)이 앞쪽에, 이전 입고분(12.02)이 뒤쪽에 배치됨' }),
     mk('c_beans_expiry', 'z4_beans', 'expired_consumption', { receivedDate: '2026-11-20', expiryDate: '2026-12-16', note: '소비기한 2026.12.16 경과' }),
+    mk('c_beans_sink', 'z4_beans', 'wrong_storage', { storage: '물기 묻은 싱크대 위 (상온 방치 · 습기 주의)', placement: 'normal', note: '원두가 물기 묻은 싱크대 위에 보관됨 · 습기로 변질·곰팡이 우려' }, '원두는 습기와 직사광선, 냄새를 피해 건조한 지정 보관 위치에 밀폐 보관해야 합니다.', '물기 묻은 싱크대에서 원두를 꺼내 건조한 지정 보관 위치(이격 선반)로 이동합니다.', '🗄️ 건조한 지정 보관 위치로 이동'),
     mk('c_sauce_fifo', 'z4_sauce', 'fifo', { receivedDate: '2026-12-16', placement: 'fifo_violation', lotIn: '2026-12-16', swapLabel: '초코 소스 2kg (이전 입고분)', swapEmoji: '🍫', swapLotIn: '2026-11-28', note: '신규 입고분(12.16)이 앞쪽 우선 사용 위치에 배치됨' }),
     mk('c_sauce_floor', 'z4_sauce', 'floor_storage', { placement: 'floor', note: '소스 통이 바닥에 직접 적재됨' }),
     mk('c_jam_expiry', 'z4_jam', 'expired_consumption', { receivedDate: '2026-11-25', expiryDate: '2026-12-14', note: '소비기한 2026.12.14 경과' }),
@@ -2393,7 +2488,7 @@ function renderZone(zoneId) {
     btn.style.left = (slot.x / 900 * 100).toFixed(2) + '%';
     btn.style.top = (slot.y / 680 * 100).toFixed(2) + '%';
     btn.style.setProperty('--i', idx);
-    btn.innerHTML = '<span class="item-emoji" aria-hidden="true">' + escapeHtml(it.emoji) + '</span>' +
+    btn.innerHTML = '<span class="item-emoji" aria-hidden="true">' + itemIconHtml(it) + '</span>' +
       '<span class="item-label">' + escapeHtml(it.short || it.name) + '</span>' +
       '<span class="item-stamp" aria-hidden="true">✓</span>';
     btn.addEventListener('click', function (ev) { ev.stopPropagation(); openInspect(it.id); });
@@ -2508,9 +2603,16 @@ function storageShort(storage) {
   return head || s;
 }
 function labelScheduleText(item) {
-  const bits = ['입고 ' + shortDate(item.receivedDate)];
+  const bits = [];
   const od = String(item.openedDate === undefined || item.openedDate === null ? '' : item.openedDate).trim();
   const pd = String(item.portionDate === undefined || item.portionDate === null ? '' : item.portionDate).trim();
+  const hasThaw = item.thawedDate !== undefined;
+  const hasExtract = item.extractedDate !== undefined;
+  // 해동·추출 품목은 입고일 대신 해동일·추출일을 적는다
+  if (hasThaw) bits.push(isYMD(item.thawedDate) ? '해동 ' + shortDate(item.thawedDate) : '해동 미표기');
+  else if (hasExtract) bits.push(isYMD(item.extractedDate) ? '추출 ' + shortDate(item.extractedDate) : '추출 미표기');
+  else bits.push('입고 ' + shortDate(item.receivedDate));
+  if (hasThaw || hasExtract) return bits.join(' · ');
   // 소분은 개봉한 제품을 덜어 담는 일이라, 소분일이 있으면 '미개봉'일 수 없다
   if (isYMD(pd)) {
     bits.push(isYMD(od) ? '개봉 ' + shortDate(od) : '개봉 미표기');
@@ -2537,6 +2639,7 @@ function labelConditionText(item) {
   }
   if (item.seal === 'loose') bits.push('밀폐 불량');
   else if (item.seal === 'dirty') bits.push('펌프 오염');
+  else if (item.seal === 'utensil') bits.push('물기 묻은 수저 보관');
   else bits.push('밀봉 양호');
   return bits.join(' · ');
 }
@@ -2623,12 +2726,12 @@ function renderInspectModal() {
       '<button type="button" class="action-back" id="btn-back-inspect">← 판정 다시 선택</button>';
   } else if (inspectState.step === 'action') {
     const reasonObj = REASONS[inspectState.chosenReason] || REASONS.expired_consumption;
-    const mech = ACTION_MECHANICS[reasonObj.action];
+    const mech = mechanicFor(item, inspectState.chosenReason);
     let actionHtml = '';
-    if (mech.target === 'bin' || mech.target === 'shelf' || mech.target === 'fridge') {
+    if (mech.target === 'bin' || mech.target === 'shelf' || mech.target === 'fridge' || mech.target === 'dry_shelf') {
       actionHtml = '<div class="drag-play">' +
         '<div class="drag-item" id="drag-item" role="button" tabindex="0" aria-label="' + escapeHtml(item.short || item.name) + '">' +
-          '<span class="di-emoji" aria-hidden="true">' + escapeHtml(item.emoji) + '</span><span class="di-name">' + escapeHtml(item.short || item.name) + '</span></div>' +
+          '<span class="di-emoji" aria-hidden="true">' + itemIconHtml(item) + '</span><span class="di-name">' + escapeHtml(item.short || item.name) + '</span></div>' +
         '<div class="drag-arrow" aria-hidden="true">➡</div>' +
         '<button type="button" class="drop-target' + (mech.target === 'bin' ? ' bin' : '') + '" id="drop-target">' +
           '<span class="dt-icon" aria-hidden="true">' + mech.targetIcon + '</span>' +
@@ -2641,10 +2744,10 @@ function renderInspectModal() {
       const newerDate = item.lotIn || item.receivedDate;
       actionHtml = '<div class="swap-row">' +
         '<div class="swap-slot front" id="swap-front" data-slot="front"><span class="swap-slot-label">앞쪽 · 우선 사용</span>' +
-          '<div class="swap-item"><span class="si-emoji" aria-hidden="true">' + escapeHtml(item.emoji) + '</span><span class="si-name">' + escapeHtml(item.short || item.name) + '</span>' +
+          '<div class="swap-item"><span class="si-emoji" aria-hidden="true">' + itemIconHtml(item) + '</span><span class="si-name">' + escapeHtml(item.short || item.name) + '</span>' +
           '<span class="si-date">입고 ' + fmtDate(newerDate) + '</span><span class="si-new">신규 입고</span></div></div>' +
         '<div class="swap-slot back" id="swap-back" data-slot="back"><span class="swap-slot-label">뒤쪽 · 나중 사용</span>' +
-          '<div class="swap-item"><span class="si-emoji" aria-hidden="true">' + escapeHtml(older.emoji || item.emoji) + '</span><span class="si-name">' + escapeHtml(older.label) + '</span>' +
+          '<div class="swap-item"><span class="si-emoji" aria-hidden="true">' + itemIconHtml(item) + '</span><span class="si-name">' + escapeHtml(older.label) + '</span>' +
           '<span class="si-date">입고 ' + fmtDate(older.lotIn) + '</span></div></div>' +
         '</div>' +
         '<div class="swap-btns">' +
@@ -2673,7 +2776,7 @@ function renderInspectModal() {
   }
 
   root.innerHTML = '<div class="modal-overlay" id="inspect-overlay"><div class="modal-sheet" role="dialog" aria-modal="true" aria-label="' + escapeHtml(item.name) + ' 점검">' +
-    '<div class="sheet-head"><div class="sheet-icon" aria-hidden="true">' + escapeHtml(item.emoji) + '</div>' +
+    '<div class="sheet-head"><div class="sheet-icon" aria-hidden="true">' + itemIconHtml(item) + '</div>' +
     '<div class="sheet-title-wrap"><div class="sheet-kicker">' + z.code + ' · ' + z.name + '</div><div class="sheet-title">' + escapeHtml(item.name) + '</div></div>' +
     '<button type="button" class="close-x" id="btn-modal-close" aria-label="닫기">✕</button></div>' +
     (inspectState.step === 'feedback' ? '' : stepsHtml(inspectState.step)) +
@@ -2733,7 +2836,8 @@ function bindInspectEvents(item) {
   const dragItem = document.getElementById('drag-item');
   const dropTarget = document.getElementById('drop-target');
   if (dragItem && dropTarget) {
-    const mech = ACTION_MECHANICS[REASONS[inspectState.chosenReason].action];
+    const curItem = runtimeItem(inspectState.itemId);
+    const mech = mechanicFor(curItem, inspectState.chosenReason);
     bindDragOrTap(dragItem, dropTarget, function () { onDragDropSuccess(mech); });
   }
   const btnSwap = document.getElementById('btn-swap');
@@ -2855,9 +2959,13 @@ function onDragDropSuccess(mech) {
   setTimeout(function () {
     if (!inspectState) return;
     inspectState.animating = false;
-    const rObj = REASONS[inspectState.chosenReason] || REASONS.expired_consumption;
-    const m = ACTION_MECHANICS[rObj.action] || mech;
-    submitActionFromUI(true, { label: m.targetLabel + '으로 이동' });
+    const curItem = runtimeItem(inspectState.itemId);
+    const m = mechanicFor(curItem, inspectState.chosenReason) || mech;
+    const lbl = String((m && m.targetLabel) || '');
+    const ch = lbl.slice(-1);
+    const cc = ch ? ch.charCodeAt(0) : 0;
+    const hasBatchim = cc >= 0xAC00 && cc <= 0xD7A3 && ((cc - 0xAC00) % 28) !== 0;
+    submitActionFromUI(true, { label: lbl + (hasBatchim ? '으로' : '로') + ' 이동' });
   }, 330);
 }
 
@@ -2993,7 +3101,7 @@ function openChecklist() {
     let itemRows = '';
     items.forEach(function (it) {
       const rec = game.inspected[it.id];
-      itemRows += '<div class="checklist-item' + (rec ? ' checked' : '') + '"><span class="ci-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+      itemRows += '<div class="checklist-item' + (rec ? ' checked' : '') + '"><span class="ci-emoji" aria-hidden="true">' + itemIconHtml(it) + '</span>' +
         '<span class="ci-name">' + escapeHtml(it.short || it.name) + '</span>' +
         '<span class="ci-state">' + (rec ? '✓ 확인' : '○ 미확인') + '</span></div>';
     });
@@ -3095,7 +3203,7 @@ function showResultScreen() {
     missedHtml = '<div class="missed-list">';
     missed.forEach(function (m) {
       missedHtml += '<button type="button" class="missed-card" data-missed="' + m.item.id + '">' +
-        '<span class="missed-emoji" aria-hidden="true">' + m.item.emoji + '</span>' +
+        '<span class="missed-emoji" aria-hidden="true">' + itemIconHtml(m.item) + '</span>' +
         '<span class="missed-body"><span class="missed-name">' + escapeHtml(m.item.name) + ' <span class="answer-zone">' + zoneById(m.item.zone).short + '</span></span>' +
         '<div class="missed-reason">' + m.why + ' · ' + REASONS[m.item.defectReason].label + '</div></span>' +
         '<span class="missed-go">자세히 →</span></button>';
@@ -3115,7 +3223,7 @@ function showResultScreen() {
       else if (rec.kind === 'wrong_reason') { badgeCls = 'bad'; badgeText = '사유 오답 (0점)'; }
       else if (rec.kind === 'missed') { badgeCls = 'bad'; badgeText = '놓침 (0점)'; }
     }
-    answerHtml += '<div class="answer-item"><div class="answer-head"><span class="answer-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+    answerHtml += '<div class="answer-item"><div class="answer-head"><span class="answer-emoji" aria-hidden="true">' + itemIconHtml(it) + '</span>' +
       '<span class="answer-name">' + escapeHtml(it.name) + '</span><span class="answer-zone">' + zoneById(it.zone).short + '</span>' +
       '<span class="answer-badge ' + badgeCls + '">' + badgeText + '</span></div>' +
       '<div class="answer-lines"><div><b>부적합 사유</b><span>' + REASONS[it.defectReason].label + '</span></div>' +
@@ -3127,7 +3235,7 @@ function showResultScreen() {
   if (falsePositives.length) {
     answerHtml += '<div class="answer-list" style="margin-top:10px">';
     falsePositives.forEach(function (fp) {
-      answerHtml += '<div class="answer-item"><div class="answer-head"><span class="answer-emoji">' + fp.item.emoji + '</span>' +
+      answerHtml += '<div class="answer-item"><div class="answer-head"><span class="answer-emoji">' + itemIconHtml(fp.item) + '</span>' +
         '<span class="answer-name">' + escapeHtml(fp.item.name) + '</span><span class="answer-zone">' + zoneById(fp.item.zone).short + '</span>' +
         '<span class="answer-badge bad">오판정 (' + fp.rec.pointsRaw + '점)</span></div>' +
         '<div class="answer-lines"><div><b>실제 상태</b><span>정상 제품이었습니다. (선택 사유: ' + escapeHtml(REASONS[fp.rec.chosenReason] ? REASONS[fp.rec.chosenReason].label : '') + ')</span></div></div></div>';
@@ -3248,7 +3356,7 @@ function openMissedDetail(itemId) {
   const z = zoneById(item.zone);
   const root = document.getElementById('modal-root');
   root.innerHTML = '<div class="modal-overlay" id="detail-overlay"><div class="modal-sheet" role="dialog" aria-modal="true">' +
-    '<div class="sheet-head"><div class="sheet-icon" aria-hidden="true">' + item.emoji + '</div>' +
+    '<div class="sheet-head"><div class="sheet-icon" aria-hidden="true">' + itemIconHtml(item) + '</div>' +
     '<div class="sheet-title-wrap"><div class="sheet-kicker">' + z.code + ' · ' + z.name + ' · 놓친 부적합</div><div class="sheet-title">' + escapeHtml(item.name) + '</div></div>' +
     '<button type="button" class="close-x" id="detail-close" aria-label="닫기">✕</button></div>' +
     '<div class="label-wrap">' + renderLabelCard(item, false) + '</div>' +
@@ -4156,12 +4264,15 @@ function describeOverrides(c, item) {
   const bits = [];
   const expWord = item && item.id === 'z1_milk' ? '유통기한' : '소비기한';
   if (ov.receivedDate) bits.push('입고일 ' + fmtDate(ov.receivedDate));
+  if (ov.extractedDate) bits.push('추출일 ' + fmtDate(ov.extractedDate));
+  if (ov.thawedDate) bits.push('해동일 ' + fmtDate(ov.thawedDate));
   if (ov.expiryDate) bits.push(expWord + ' ' + fmtDate(ov.expiryDate));
   if (ov.openedDate !== undefined) bits.push('개봉일 ' + (ov.openedDate ? fmtDate(ov.openedDate) : '미표기'));
   if (ov.portionDate !== undefined) bits.push('소분일 ' + (ov.portionDate ? fmtDate(ov.portionDate) : '미표기'));
   if (ov.labelStatus === 'missing') bits.push('관리 라벨 미부착');
   if (ov.seal === 'loose') bits.push('밀폐 불량');
   if (ov.seal === 'dirty') bits.push('펌프 오염');
+  if (ov.seal === 'utensil') bits.push('물기 묻은 수저 보관');
   if (ov.placement === 'floor') bits.push('바닥 직접 적재');
   if (ov.placement === 'fifo_violation') bits.push('신규 입고품 앞쪽 배치 (이전 입고 ' + fmtDate(ov.swapLotIn || (item && item.olderLot ? item.olderLot.lotIn : '')) + ')');
   if (ov.storage) bits.push('보관: ' + ov.storage);
@@ -4267,6 +4378,8 @@ function renderAdminItemsPanel(cfg) {
           '<div class="field"><label>소비기한 변경</label><input type="text" data-case-ov="expiryDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.expiryDate || '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
           '<div class="field"><label>개봉일 변경</label><input type="text" data-case-ov="openedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.openedDate !== undefined ? ov.openedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
           '<div class="field"><label>소분일 변경</label><input type="text" data-case-ov="portionDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.portionDate !== undefined ? ov.portionDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
+          (it.extractedDate !== undefined ? '<div class="field"><label>추출일 변경</label><input type="text" data-case-ov="extractedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.extractedDate !== undefined ? ov.extractedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' : '') +
+          (it.thawedDate !== undefined ? '<div class="field"><label>해동일 변경</label><input type="text" data-case-ov="thawedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.thawedDate !== undefined ? ov.thawedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' : '') +
           '<div class="field full"><label>교육 피드백 문구</label><textarea data-case-field="feedback" data-case-id="' + escapeHtml(c.id) + '">' + escapeHtml(c.feedback || '') + '</textarea></div>' +
           '<div class="field full"><label>올바른 시정조치 안내 문구</label><textarea data-case-field="guide" data-case-id="' + escapeHtml(c.id) + '">' + escapeHtml(c.guide || '') + '</textarea></div>' +
         '</div>' +
@@ -4274,11 +4387,13 @@ function renderAdminItemsPanel(cfg) {
       '</div>';
     });
     html += '<div class="item-edit-card" data-item-box="' + escapeHtml(it.id) + '">' +
-      '<div class="item-edit-head"><span class="item-edit-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+      '<div class="item-edit-head"><span class="item-edit-emoji" aria-hidden="true">' + itemIconHtml(it) + '</span>' +
         '<input class="item-name-input" style="min-height:38px;border:2px solid #1A1815;border-radius:10px;padding:5px 8px;font-weight:700" type="text" data-item-name="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.name) + '" aria-label="식자재 이름" />' +
         '<span class="item-edit-meta">' + it.zone + ' · slot ' + it.slot + '</span></div>' +
       '<div class="form-grid">' +
         '<div class="field"><label>입고일</label><input type="text" data-item-field="receivedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.receivedDate || '') + '" /></div>' +
+        (it.extractedDate !== undefined ? '<div class="field"><label>추출일</label><input type="text" data-item-field="extractedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.extractedDate || '') + '" /></div>' : '') +
+        (it.thawedDate !== undefined ? '<div class="field"><label>해동일</label><input type="text" data-item-field="thawedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.thawedDate || '') + '" /></div>' : '') +
         '<div class="field"><label>' + (it.id === 'z1_milk' ? '유통기한' : '소비기한') + '</label><input type="text" data-item-field="expiryDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.expiryDate || '') + '" /></div>' +
         '<div class="field"><label>개봉일</label><input type="text" data-item-field="openedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.openedDate || '') + '" /></div>' +
         '<div class="field"><label>소분일</label><input type="text" data-item-field="portionDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.portionDate || '') + '" /></div>' +
@@ -4304,7 +4419,7 @@ function renderAdminAnswersPanel(cfg) {
       cases.forEach(function (c) {
         const r = REASONS[c.reason] || { label: c.reason, actionName: '' };
         const mech = ACTION_MECHANICS[r.action];
-        rows += '<div class="ans-row"><div class="ans-row-head"><span>' + it.emoji + '</span><span class="ans-row-name">' + escapeHtml(it.name) + '</span>' +
+        rows += '<div class="ans-row"><div class="ans-row-head"><span>' + itemIconHtml(it) + '</span><span class="ans-row-name">' + escapeHtml(it.name) + '</span>' +
           '<span class="ans-pill red">' + r.icon + ' ' + r.label + '</span><span class="ans-pill green">' + (mech ? mech.name : '조치') + '</span>' +
           '<span class="case-edit-id" style="margin-left:auto">' + escapeHtml(c.id) + '</span></div>' +
           '<div class="ans-line"><b>시정조치</b><span>' + escapeHtml(c.actionText || r.actionName) + '</span></div>' +
@@ -4340,7 +4455,7 @@ function renderAdminSelfTestPanel(cfg) {
     adminPreviewPicks.forEach(function (c, i) {
       const it = itemById(cfg, c.itemId);
       const r = REASONS[c.reason] || { label: c.reason };
-      previewHtml += '<div class="preview-pick">' + (i + 1) + '. ' + (it ? it.emoji + ' ' + escapeHtml(it.name) + ' (' + zoneById(it.zone).short + ')' : '?') + ' → <b>' + escapeHtml(r.label) + '</b></div>';
+      previewHtml += '<div class="preview-pick">' + (i + 1) + '. ' + (it ? itemIconHtml(it) + ' ' + escapeHtml(it.name) + ' (' + zoneById(it.zone).short + ')' : '?') + ' → <b>' + escapeHtml(r.label) + '</b></div>';
     });
     previewHtml += '</div></div>';
   }
@@ -4354,7 +4469,7 @@ function renderAdminSelfTestPanel(cfg) {
 function runAdminSelfTest(cfg) {
   const results = [];
   const today = todayYMD();
-  const allowedOverrideKeys = ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'labelStatus', 'seal', 'placement', 'storage', 'note', 'lotIn', 'swapLabel', 'swapEmoji', 'swapLotIn'];
+  const allowedOverrideKeys = ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'extractedDate', 'thawedDate', 'labelStatus', 'seal', 'placement', 'storage', 'note', 'lotIn', 'swapLabel', 'swapEmoji', 'swapLotIn'];
   const validLooseDates = ['미개봉', '해당 없음', '미표기', ''];
 
   // 1) schema & settings
@@ -4386,7 +4501,7 @@ function runAdminSelfTest(cfg) {
       const z = ZONES.some(function (x) { return x.id === it.zone; });
       if (!z) issues.push(it.id + ': 알 수 없는 구역 ' + it.zone);
       else if (!ZONE_SLOTS[it.zone] || !ZONE_SLOTS[it.zone][it.slot]) issues.push(it.id + ': 구역 슬롯(' + it.slot + ')이 없습니다.');
-      ['receivedDate', 'expiryDate', 'openedDate', 'portionDate'].forEach(function (f) {
+      ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'extractedDate', 'thawedDate'].forEach(function (f) {
         const v = it[f];
         if (v !== undefined && v !== null && String(v).trim() !== '' && !isYMD(v) && validLooseDates.indexOf(String(v).trim()) < 0) issues.push(it.id + ': ' + f + ' 형식 오류 (' + v + ')');
       });
@@ -4413,7 +4528,7 @@ function runAdminSelfTest(cfg) {
       Object.keys(c.overrides || {}).forEach(function (k) {
         if (allowedOverrideKeys.indexOf(k) < 0) issues.push(c.id + ': 알 수 없는 변경 필드 ' + k);
         const v = c.overrides[k];
-        if (['receivedDate', 'expiryDate', 'openedDate', 'portionDate'].indexOf(k) >= 0 && String(v).trim() !== '' && !isYMD(v) && validLooseDates.indexOf(String(v).trim()) < 0) issues.push(c.id + ': ' + k + ' 형식 오류 (' + v + ')');
+        if (['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'extractedDate', 'thawedDate'].indexOf(k) >= 0 && String(v).trim() !== '' && !isYMD(v) && validLooseDates.indexOf(String(v).trim()) < 0) issues.push(c.id + ': ' + k + ' 형식 오류 (' + v + ')');
       });
     });
     results.push({ ok: issues.length === 0, title: '부적합 사례 참조 · 정답 · 시정조치 · 피드백', details: issues.length ? issues.join('\n') : (cfg.cases.length + '개 사례 모두 존재하는 식자재·사유·시정조치·교육 문구를 갖고 있습니다.') });
@@ -4438,6 +4553,8 @@ function runAdminSelfTest(cfg) {
         if (rt.seal !== 'loose') issues.push(c.id + ': 밀폐 불량 단서(seal=loose)가 없습니다.');
       } else if (c.reason === 'contaminated_pump') {
         if (rt.seal !== 'dirty') issues.push(c.id + ': 펌프 오염 단서(seal=dirty)가 없습니다.');
+      } else if (c.reason === 'utensil_contamination') {
+        if (rt.seal !== 'utensil') issues.push(c.id + ': 물기 묻은 수저 보관 단서(seal=utensil)가 없습니다.');
       } else if (c.reason === 'floor_storage') {
         if (rt.placement !== 'floor') issues.push(c.id + ': 바닥 직접 적재 단서(placement=floor)가 없습니다.');
       } else if (c.reason === 'wrong_storage') {
