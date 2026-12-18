@@ -156,59 +156,329 @@
   .btn-xl:active { transform: translateY(5px); }
   .btn[disabled] { opacity: .5; cursor: not-allowed; }
 
-  /* ============ Start screen ============ */
-  .start-grid { display: grid; gap: 16px; padding: 4px 0 10px; }
-  .hero-card {
-    border: 3px solid var(--ink); border-radius: 28px; box-shadow: var(--shadow-lg);
-    background: radial-gradient(circle at 50% 42%, #FFF6BF 0%, #FFE100 58%, #F7CE00 100%);
-    overflow: hidden; position: relative; padding: 2px 6px 0;
+  /* ============ Start screen — 위생수사대 네온 누아르 히어로 ============ */
+  #screen-start.active {
+    display: flex; position: fixed; inset: 0; z-index: 80; overflow-y: auto;
+    background: #050B18 radial-gradient(125% 66% at 50% -6%, #2C6CAE 0%, #15406F 28%, #0A1E3C 55%, #050B18 100%) no-repeat;
+    animation: fadeIn .35s ease both;
   }
-  .hero-card::before {
-    content: ""; position: absolute; inset: 10px; border: 2px dashed rgba(26,24,21,.35);
-    border-radius: 21px; pointer-events: none;
+  #screen-start .hs-scene {
+    position: relative; flex: 1 0 auto; width: 100%; min-height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    padding: calc(10px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
+    color: #EAF7FF;
   }
-  .hero-svg { width: 100%; max-width: 360px; margin: 0 auto; display: block; }
-  .hero-svg svg { width: 100%; height: auto; display: block; }
-  .hero-char { animation: inspectorBob 2.8s ease-in-out infinite; transform-origin: 160px 240px; }
-  @keyframes inspectorBob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
-  .hero-lens { animation: lensWiggle 2.2s ease-in-out infinite; transform-origin: 85px 155px; }
-  @keyframes lensWiggle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
-  .start-copy { min-width: 0; }
-  .title-chip {
+  .hs-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .hs-aurora { position: absolute; border-radius: 50%; filter: blur(18px); }
+  .hs-aurora-a {
+    width: 480px; height: 480px; left: 50%; top: -210px; margin-left: -240px;
+    background: radial-gradient(circle, rgba(110,205,255,.5) 0%, rgba(64,146,232,.22) 40%, transparent 70%);
+    animation: hsAura 6.4s ease-in-out infinite alternate;
+  }
+  .hs-aurora-b {
+    width: 460px; height: 340px; left: 50%; bottom: -220px; margin-left: -230px;
+    background: radial-gradient(circle, rgba(255,225,0,.34) 0%, rgba(255,186,0,.12) 42%, transparent 72%);
+    animation: hsAura 7.8s ease-in-out -2.4s infinite alternate;
+  }
+  @keyframes hsAura { from { opacity: .72; transform: scale(.95); } to { opacity: 1; transform: scale(1.07); } }
+  .hs-ray {
+    position: absolute; top: -25%; left: -25%; width: 70%; height: 150%;
+    background: linear-gradient(105deg, transparent 0%, rgba(160,230,255,.10) 42%, rgba(160,230,255,.02) 52%, transparent 64%);
+    transform: rotate(10deg); filter: blur(2px);
+  }
+  .hs-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(140,215,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,215,255,.06) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(72% 58% at 50% 42%, #000 0%, rgba(0,0,0,.35) 56%, transparent 100%);
+    mask-image: radial-gradient(72% 58% at 50% 42%, #000 0%, rgba(0,0,0,.35) 56%, transparent 100%);
+  }
+  .hs-vignette { position: absolute; inset: 0; background: radial-gradient(115% 85% at 50% 42%, transparent 52%, rgba(2,6,14,.58) 100%); }
+  .hs-mark { position: absolute; pointer-events: none; color: rgba(158,228,255,.08); }
+  .hs-mark-a { width: 280px; height: 280px; top: -74px; right: -96px; animation: hsSpin 90s linear infinite; }
+  .hs-mark-b { width: 220px; height: 220px; bottom: -62px; left: -76px; color: rgba(255,225,0,.07); animation: hsSpin 120s linear infinite reverse; }
+  @keyframes hsSpin { to { transform: rotate(360deg); } }
+  .hs-dust {
+    position: absolute; top: -14px; left: var(--x, 50%);
+    width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+    background: #FFE98A; box-shadow: 0 0 9px rgba(255,225,0,.9);
+    opacity: 0;
+    animation: hsDustFall var(--d, 11s) linear var(--dl, 0s) infinite;
+  }
+  @keyframes hsDustFall {
+    0% { transform: translate3d(0, -10px, 0) scale(.5); opacity: 0; }
+    10% { opacity: .85; }
+    82% { opacity: .6; }
+    100% { transform: translate3d(var(--dx, 14px), 108vh, 0) scale(1); opacity: 0; }
+  }
+
+  #screen-start .hs-inner {
+    position: relative; z-index: 1; width: 100%; max-width: 404px; margin: auto;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  /* 브랜드 줄 */
+  .hs-brand { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; animation: hsRise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .hs-brand-logo {
+    font-family: 'Pretendard', -apple-system, sans-serif; font-weight: 900; font-size: 11.5px; line-height: 1; letter-spacing: .08em;
+    color: #0B1220; background: #FFE100; padding: 6px 11px 5px; border-radius: 8px;
+    transform: skewX(-6deg);
+    box-shadow: 0 0 20px rgba(255,225,0,.35), inset 0 -2px 0 rgba(160,110,0,.35);
+  }
+  .hs-brand-tag { font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: #9FD9FF; }
+
+  /* 돋보기 & 위생수사대 배지 마스코트 */
+  .hs-mascot {
+    position: relative; width: 176px; height: 158px; margin: 2px auto 0;
+    display: grid; place-items: center;
+    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .05s both;
+  }
+  .hs-mascot-halo {
+    position: absolute; width: 154px; height: 154px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,225,0,.5) 0%, rgba(110,205,255,.22) 46%, transparent 70%);
+    animation: hsHalo 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes hsHalo { from { transform: scale(.92); opacity: .72; } to { transform: scale(1.08); opacity: 1; } }
+  .hs-mascot-bob { position: relative; width: 172px; height: 154px; animation: hsBob 3.6s ease-in-out infinite alternate; }
+  @keyframes hsBob { from { transform: translateY(4px) rotate(-1.5deg); } to { transform: translateY(-6px) rotate(1.5deg); } }
+  .hs-mascot-bob svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+  .hs-mascot-shadow {
+    position: absolute; left: 50%; bottom: -2px; width: 96px; height: 14px; margin-left: -48px;
+    border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%);
+    filter: blur(2px); animation: hsShadow 3.6s ease-in-out infinite alternate;
+  }
+  @keyframes hsShadow { from { transform: scale(.9); opacity: .5; } to { transform: scale(1.06); opacity: .75; } }
+  .hs-spark {
+    position: absolute; width: 15px; height: 15px; background: #FFFFFF;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    filter: drop-shadow(0 0 6px #9FE6FF);
+    animation: hsTwinkle 2.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hs-spark.s1 { top: 4px; right: 8px; }
+  .hs-spark.s2 { left: 4px; top: 44px; width: 10px; height: 10px; animation-delay: 1.1s; }
+  .hs-spark.s3 { bottom: 16px; right: 2px; width: 12px; height: 12px; background: #FFE100; filter: drop-shadow(0 0 7px #FFE100); animation-delay: 1.8s; }
+  @keyframes hsTwinkle { 0%, 100% { transform: scale(.35) rotate(0deg); opacity: .2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+
+  /* 타이틀 */
+  .hs-eyebrow {
+    display: flex; align-items: center; gap: 10px; margin-top: 2px;
+    font-family: 'Barlow Condensed', 'Pretendard', -apple-system, sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase;
+    color: #8FD9FF;
+    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .1s both;
+  }
+  .hs-eyebrow::before, .hs-eyebrow::after { content: ''; width: 24px; height: 1px; }
+  .hs-eyebrow::before { background: linear-gradient(90deg, transparent, rgba(143,217,255,.75)); }
+  .hs-eyebrow::after { background: linear-gradient(90deg, rgba(143,217,255,.75), transparent); }
+  .hs-title { margin: 6px 0 0; font-weight: 400; text-align: center; line-height: 1; animation: hsRise .6s cubic-bezier(.2,.7,.2,1) .14s both; }
+  .hs-title-main {
+    position: relative; display: block; isolation: isolate;
+    font-family: 'Black Han Sans', 'Jua', 'Pretendard', sans-serif; font-weight: 900;
+    font-size: clamp(52px, 16.5vw, 76px); letter-spacing: .02em;
+    color: #FFE100;
+    text-shadow: 0 -1px 0 rgba(255,255,255,.35), 0 0 24px rgba(255,225,0,.35);
+  }
+  .hs-title-main::before {
+    content: attr(data-text);
+    position: absolute; inset: 0; z-index: -1;
+    color: #0B1526;
+    -webkit-text-stroke: 5px #0B1526;
+    text-shadow:
+      0 4px 0 #0B1526,
+      0 6px 0 #0B1526,
+      0 8px 0 #081120,
+      0 11px 0 #050B14,
+      0 16px 18px rgba(0,0,0,.55),
+      0 0 38px rgba(255,225,0,.45),
+      0 0 76px rgba(110,205,255,.35);
+    pointer-events: none;
+  }
+  .hs-title-main::after {
+    content: attr(data-text);
+    position: absolute; inset: 0;
+    color: transparent; -webkit-text-stroke: 0; text-shadow: none;
+    background: linear-gradient(108deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.92) 49%, rgba(255,255,255,.92) 51%, rgba(255,255,255,0) 62%);
+    background-size: 250% 100%; background-position: 150% 0;
+    -webkit-background-clip: text; background-clip: text;
+    animation: hsTitleShine 4.8s cubic-bezier(.5,0,.3,1) infinite;
+    pointer-events: none;
+  }
+  @keyframes hsTitleShine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -70% 0; } }
+  .hs-sub {
+    margin: 10px 0 0; text-align: center;
+    font-family: 'Jua', 'Pretendard', -apple-system, sans-serif;
+    font-size: clamp(16px, 4.6vw, 20px); line-height: 1.3;
+    color: #F4FBFF; text-shadow: 0 2px 0 rgba(6,16,25,.9); word-break: keep-all;
+    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .2s both;
+  }
+  .hs-sub b { color: #FFE100; font-weight: 400; text-shadow: 0 0 14px rgba(255,225,0,.55); }
+
+  /* 4개 구역 프로스트 글래스 칩 */
+  .hs-zones {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 11px;
+    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .24s both;
+  }
+  .hs-zones span {
     display: inline-flex; align-items: center; gap: 5px;
-    background: var(--ink); color: var(--yellow); font-family: 'Jua', 'Pretendard', sans-serif;
-    font-size: 14px; padding: 5px 12px; border-radius: 999px; letter-spacing: .02em;
-  }
-  .main-title {
     font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
-    font-size: clamp(46px, 13vw, 74px); line-height: 1; margin: 10px 0 0; letter-spacing: -1.5px;
-    position: relative; display: inline-block; z-index: 0;
+    font-size: 12.5px; line-height: 1; color: #DDF3FF;
+    background: rgba(12,32,60,.72);
+    border: 1.5px solid rgba(126,214,255,.42);
+    border-radius: 999px; padding: 6px 11px 6px 8px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 8px rgba(0,0,0,.25);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    white-space: nowrap;
   }
-  .main-title::after {
-    content: ""; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 34%;
-    background: var(--yellow); z-index: -1; border-radius: 4px; transform: skewX(-8deg);
+  .hs-zones span b { font-size: 14px; line-height: 1; }
+  @media (max-width: 420px) {
+    .hs-zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 330px; }
+    .hs-zones span { justify-content: center; }
   }
-  .main-sub { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(19px, 5.2vw, 26px); line-height: 1.25; color: #3C372D; margin: 8px 0 14px; }
-  .speech-bubble {
-    position: relative; background: var(--white); border: 2.5px solid var(--ink);
-    border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; margin: 0 0 14px;
+
+  /* 핵심 룰 (프로스트 글래스) */
+  .hs-howto {
+    width: 100%; margin: 11px 0 0; padding: 10px 14px; list-style: none;
+    display: flex; flex-direction: column; gap: 5px;
+    counter-reset: hsh;
+    background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(120,190,255,.05));
+    border: 1px solid rgba(160,224,255,.28);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 24px rgba(0,0,0,.28);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .3s both;
   }
-  .speech-bubble::before {
-    content: ""; position: absolute; top: -11px; left: 28px; width: 18px; height: 18px;
-    background: var(--white); border-left: 2.5px solid var(--ink); border-top: 2.5px solid var(--ink);
-    transform: rotate(45deg); border-radius: 3px 0 0 0;
+  .hs-howto li {
+    counter-increment: hsh;
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    font-size: 12.5px; line-height: 1.4; font-weight: 600; color: #D3ECFF; word-break: keep-all;
   }
-  .speech-bubble p { margin: 0; font-size: 15px; line-height: 1.72; font-weight: 600; word-break: keep-all; }
-  .start-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .meta-pill {
-    font-size: 12px; font-weight: 700; background: var(--cream); border: 1.5px solid var(--ink);
-    border-radius: 999px; padding: 5px 10px; white-space: nowrap;
+  .hs-howto li::before {
+    content: counter(hsh);
+    flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    background: rgba(126,214,255,.16); border: 1px solid rgba(126,214,255,.48);
+    color: #9FE3FF; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; line-height: 1;
   }
-  .example-note { font-size: 11.5px; line-height: 1.55; color: var(--muted); margin: 12px 2px 0; word-break: keep-all; }
-  .start-trainer-link { background: none; border: none; padding: 8px 4px; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
-  @media (min-width: 820px) {
-    .start-grid { grid-template-columns: 380px 1fr; gap: 28px; align-items: center; padding: 10px 4px 24px; }
-    .hero-card { height: 100%; display: flex; align-items: center; }
+  .hs-howto b { color: #FFE100; font-weight: 800; }
+
+  .hs-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 9px; animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .33s both; }
+  .hs-meta span {
+    font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11px; font-weight: 700;
+    color: #BFE4FF; background: rgba(255,225,0,.08); border: 1px solid rgba(255,225,0,.32);
+    border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+  }
+
+  /* 주인공 — 입체 '수사 시작' 버튼 */
+  .hs-cta-wrap { position: relative; width: 100%; margin-top: 14px; animation: hsRise .6s cubic-bezier(.2,.7,.2,1) .36s both; }
+  .hs-cta-halo {
+    position: absolute; left: 4%; right: 4%; top: 8px; bottom: -10px;
+    border-radius: 34px;
+    background: radial-gradient(55% 70% at 50% 55%, rgba(255,225,0,.55) 0%, rgba(255,190,0,.22) 52%, transparent 78%);
+    filter: blur(18px);
+    animation: hsCtaPulse 2.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes hsCtaPulse { from { opacity: .65; transform: scale(.97); } to { opacity: 1; transform: scale(1.03); } }
+  .hs-cta {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; gap: 15px;
+    width: 100%; min-height: 90px; padding: 12px 20px;
+    border: 3px solid #12100A; border-radius: 26px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FFF472 0%, #FFE100 46%, #FFC800 100%);
+    box-shadow:
+      inset 0 3px 0 rgba(255,255,255,.85),
+      inset 0 -6px 0 rgba(186,128,0,.55),
+      0 8px 0 #8A5600,
+      0 11px 0 #12100A,
+      0 18px 26px rgba(0,0,0,.55),
+      0 0 0 1px rgba(255,255,255,.15);
+    transition: transform .1s cubic-bezier(.34,1.56,.64,1), box-shadow .1s ease, filter .15s ease;
+    isolation: isolate;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .hs-cta:hover { filter: brightness(1.04) saturate(1.05); transform: translateY(-1px); }
+  }
+  .hs-cta:active {
+    transform: translateY(8px) scale(.988);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.75),
+      inset 0 -3px 0 rgba(186,128,0,.5),
+      0 1px 0 #8A5600,
+      0 3px 0 #12100A,
+      0 6px 12px rgba(0,0,0,.5);
+    transition-duration: .04s;
+  }
+  .hs-cta:focus-visible { outline: 3px solid #8FE3FF; outline-offset: 4px; }
+  .hs-cta-icon {
+    position: relative; flex: 0 0 auto;
+    width: 54px; height: 54px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 28%, #223A5C 0%, #0C1B32 55%, #060D1A 100%);
+    border: 2px solid #12100A; color: #FFE100;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.45), 0 3px 0 #12100A, 0 0 18px rgba(255,225,0,.35);
+  }
+  .hs-cta-icon svg { width: 28px; height: 28px; filter: drop-shadow(0 0 6px rgba(255,225,0,.6)); }
+  .hs-cta-icon::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 50%;
+    border: 2px solid rgba(255,225,0,.55);
+    animation: hsRing 2.2s ease-out infinite;
+  }
+  @keyframes hsRing { 0% { transform: scale(.92); opacity: .8; } 70%, 100% { transform: scale(1.42); opacity: 0; } }
+  .hs-cta-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; }
+  .hs-cta-main {
+    font-family: 'Black Han Sans', 'Jua', 'Pretendard', sans-serif; font-weight: 900;
+    font-size: 31px; line-height: 1; letter-spacing: .02em;
+    color: #14110A; text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  }
+  .hs-cta-sub {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 13px; font-weight: 400; line-height: 1; color: rgba(20,17,10,.82);
+    letter-spacing: .01em;
+  }
+  .hs-cta-sub i { font-style: normal; font-size: 10px; display: inline-block; animation: hsArrow 1.4s ease-in-out infinite; }
+  @keyframes hsArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  .hs-cta-shine {
+    position: absolute; top: -30%; bottom: -30%; left: 0; width: 64px;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.88) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-160px) skewX(-24deg);
+    animation: hsShimmer 3.6s cubic-bezier(.4,0,.2,1) infinite;
+    pointer-events: none; mix-blend-mode: screen;
+  }
+  @keyframes hsShimmer {
+    0%, 58% { transform: translateX(-160px) skewX(-24deg); }
+    100% { transform: translateX(470px) skewX(-24deg); }
+  }
+
+  .hs-foot { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; animation: hsRise .55s cubic-bezier(.2,.7,.2,1) .42s both; }
+  .hs-admin-link {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 7px 12px;
+    border: 1px dashed rgba(160,224,255,.34); border-radius: 999px;
+    background: rgba(12,32,60,.5); color: #BFE4FF;
+    font-family: 'Pretendard', -apple-system, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .hs-admin-link:hover, .hs-admin-link:active { background: rgba(255,225,0,.14); border-color: rgba(255,225,0,.5); color: #FFE100; }
+  .hs-note { margin: 0; text-align: center; font-family: 'Pretendard', -apple-system, sans-serif; font-size: 11px; line-height: 1.5; color: rgba(173,208,235,.72); word-break: keep-all; }
+  .hs-howto li span { min-width: 0; }
+  .hs-note b { color: #FFE100; font-weight: 800; }
+  @keyframes hsRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  @media (max-height: 740px) {
+    .hs-mascot { width: 140px; height: 126px; }
+    .hs-mascot-bob { width: 136px; height: 122px; }
+    .hs-mascot-halo { width: 124px; height: 124px; }
+    .hs-title-main { font-size: clamp(46px, 14.5vw, 62px); }
+    .hs-cta { min-height: 84px; }
+    .hs-howto { padding: 8px 12px; gap: 3px; }
+    .hs-cta-wrap { margin-top: 11px; }
   }
 
   /* ============ Overview map ============ */
@@ -833,108 +1103,6 @@
     100% { transform: translateY(-14px); opacity: 0; }
   }
 
-  /* ============ Pinball pass arcade stage ============ */
-  .pb-cabinet {
-    max-width: 470px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px;
-    padding: 2px 0 calc(10px + env(safe-area-inset-bottom));
-  }
-  .pb-marquee {
-    position: relative; overflow: hidden; text-align: center; background: var(--ink); color: var(--white);
-    border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow-lg);
-    padding: 9px 12px 10px;
-  }
-  .pb-marquee::before {
-    content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(-45deg, rgba(255,225,0,.16) 0 12px, transparent 12px 24px);
-    pointer-events: none;
-  }
-  .pb-marquee-kicker {
-    position: relative; display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
-    font-weight: 800; letter-spacing: .08em; color: var(--ink); background: var(--yellow);
-    border-radius: 999px; padding: 2px 10px;
-  }
-  .pb-marquee-title {
-    position: relative; font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
-    font-size: clamp(21px, 6.2vw, 30px); margin: 4px 0 0; line-height: 1.12; color: var(--yellow);
-    text-shadow: 0 2px 0 #000;
-  }
-  .pb-marquee-sub { position: relative; margin: 3px 0 0; font-size: 11.5px; font-weight: 700; color: #F3EEDC; line-height: 1.4; word-break: keep-all; }
-
-  .pb-board-wrap {
-    position: relative; width: 100%; max-width: 430px; margin: 0 auto;
-    border-radius: 24px; box-shadow: 0 5px 0 #1A1815, 0 0 0 3px #1A1815;
-    background: #1A1815;
-  }
-  #pb-canvas {
-    display: block; width: 100%; aspect-ratio: 360 / 500; border-radius: 24px; cursor: pointer;
-    touch-action: manipulation;
-  }
-  .pb-callout {
-    position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-3deg) scale(.55);
-    width: min(88%, 300px); background: var(--white); border: 3px solid var(--ink); border-radius: 20px;
-    box-shadow: 0 6px 0 var(--ink); padding: 12px 12px 13px; text-align: center; opacity: 0;
-    pointer-events: none; z-index: 2;
-  }
-  .pb-callout.show { animation: pbStamp .52s cubic-bezier(.34, 1.56, .64, 1) both; }
-  @keyframes pbStamp {
-    0% { opacity: 0; transform: translate(-50%, -50%) rotate(-10deg) scale(.45); }
-    60% { opacity: 1; transform: translate(-50%, -52%) rotate(-1deg) scale(1.06); }
-    100% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
-  }
-  .pb-callout-kicker {
-    display: inline-block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px;
-    background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 3px 11px;
-  }
-  .pb-callout-grade { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(30px, 9vw, 40px); line-height: 1.1; margin-top: 6px; }
-  .pb-callout-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(16px, 4.6vw, 20px); margin-top: 2px; line-height: 1.2; word-break: keep-all; }
-
-  .pb-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .pb-hud { display: flex; gap: 6px; }
-  .pb-pill {
-    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
-    background: var(--white); border: 2px solid var(--ink); border-radius: 13px; box-shadow: 0 2px 0 var(--ink);
-    padding: 6px 4px;
-  }
-  .pb-pill span { font-size: 10px; font-weight: 800; color: var(--muted); white-space: nowrap; }
-  .pb-pill b { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; line-height: 1.15; white-space: nowrap; }
-  .pb-pill.score b { font-family: 'JetBrains Mono', 'Pretendard', monospace; font-size: 15px; }
-  .pb-msg {
-    background: var(--cream); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 11px;
-    font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; word-break: keep-all;
-  }
-  .pb-msg b { font-weight: 800; }
-  .pb-controls { display: flex; flex-direction: column; gap: 6px; }
-  .pb-controls [hidden] { display: none !important; }
-  .pb-controls-row { display: grid; grid-template-columns: 1.45fr 1fr; gap: 7px; }
-  .pb-controls-row .btn { min-height: 50px; font-size: 14px; padding: 8px 8px; }
-  .pb-launch { animation: pbPulse 1.1s ease-in-out infinite; }
-  .pb-launch:disabled { animation: none; }
-  @keyframes pbPulse {
-    0%, 100% { box-shadow: 0 5px 0 var(--ink), 0 0 0 0 rgba(255,225,0,.85); }
-    50% { box-shadow: 0 5px 0 var(--ink), 0 0 0 9px rgba(255,225,0,0); }
-  }
-  .btn.pb-skip {
-    align-self: center; background: transparent; border-color: transparent; box-shadow: none;
-    color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-weight: 800;
-  }
-  .btn.pb-skip:active { transform: none; }
-  @media (max-width: 759px) {
-    .pb-board-wrap { max-width: clamp(230px, calc((100dvh - 385px) * 0.72), 100%); }
-  }
-  @media (min-width: 760px) {
-    .pb-cabinet {
-      max-width: 920px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-      grid-template-areas: "marquee marquee" "board side"; gap: 14px 22px; align-items: start;
-    }
-    .pb-marquee { grid-area: marquee; padding: 13px 14px 14px; }
-    .pb-board-wrap { grid-area: board; max-width: 440px; }
-    .pb-side { grid-area: side; gap: 10px; }
-    .pb-pill b { font-size: 19px; }
-    .pb-msg { font-size: 14px; padding: 12px 14px; }
-    .pb-launch { min-height: 66px; font-size: 24px; }
-    .pb-controls-row .btn { min-height: 56px; font-size: 16px; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   }
@@ -981,106 +1149,141 @@
   <main id="main">
     <!-- ============ START ============ -->
     <section id="screen-start" class="screen active" aria-label="시작 화면">
-      <div class="start-grid">
-        <div class="hero-card">
-          <div class="hero-svg" aria-hidden="true">
-            <svg viewBox="0 0 320 286" xmlns="http://www.w3.org/2000/svg" role="img">
-              <defs>
-                <linearGradient id="heroFloorTop" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#FFFDF5"/><stop offset="1" stop-color="#F4E8C2"/>
-                </linearGradient>
-              </defs>
-              <!-- iso floor plate -->
-              <ellipse cx="160" cy="252" rx="112" ry="20" fill="rgba(26,24,21,.16)"/>
-              <polygon points="160,246 278,214 160,182 42,214" fill="#1A1815"/>
-              <polygon points="160,242 268,212 160,182 52,212" fill="url(#heroFloorTop)" stroke="#1A1815" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M104 225 L160 210 L216 225" fill="none" stroke="#D9C690" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
-              <g class="hero-char">
-                <!-- back leg + shoe -->
-                <rect x="168" y="184" width="22" height="50" rx="10" fill="#2B2823" stroke="#1A1815" stroke-width="4"/>
-                <path d="M164 232 q22 -6 34 6 q2 10 -10 12 h-26 q-8 -6 2 -18z" fill="#1A1815"/>
-                <path d="M166 243 h30" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round"/>
-                <!-- front leg + shoe -->
-                <rect x="128" y="186" width="24" height="48" rx="10" fill="#3A362F" stroke="#1A1815" stroke-width="4"/>
-                <path d="M118 232 q24 -6 38 5 q3 11 -12 13 h-26 q-10 -6 0 -18z" fill="#1A1815"/>
-                <path d="M120 243 h33" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round"/>
-                <!-- torso / vest -->
-                <path d="M118 132 q42 -22 86 0 l8 62 q-48 16 -102 0 z" fill="#FFE100" stroke="#1A1815" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="M142 128 l20 18 20 -18 q-20 -8 -40 0z" fill="#FFFFFF" stroke="#1A1815" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M160 146 l-7 46" stroke="#1A1815" stroke-width="3.5" stroke-linecap="round"/>
-                <circle cx="160" cy="160" r="3.5" fill="#1A1815"/>
-                <circle cx="160" cy="174" r="3.5" fill="#1A1815"/>
-                <!-- vest pockets -->
-                <rect x="128" y="164" width="24" height="18" rx="4" fill="#FFF3A6" stroke="#1A1815" stroke-width="3"/>
-                <rect x="170" y="164" width="24" height="18" rx="4" fill="#FFF3A6" stroke="#1A1815" stroke-width="3"/>
-                <!-- ID badge -->
-                <rect x="174" y="142" width="20" height="17" rx="3" fill="#FFFFFF" stroke="#1A1815" stroke-width="2.5" transform="rotate(4 184 150)"/>
-                <circle cx="181" cy="149" r="3" fill="#1A1815"/><path d="M177 156 h13" stroke="#1A1815" stroke-width="2"/>
-                <!-- left arm with clipboard -->
-                <path d="M200 140 q22 10 16 40" fill="none" stroke="#1A1815" stroke-width="18" stroke-linecap="round"/>
-                <path d="M200 140 q22 10 16 40" fill="none" stroke="#FFE100" stroke-width="11" stroke-linecap="round"/>
-                <g transform="rotate(-8 222 186)">
-                  <rect x="202" y="168" width="44" height="54" rx="6" fill="#FFFFFF" stroke="#1A1815" stroke-width="4"/>
-                  <rect x="214" y="162" width="20" height="10" rx="3" fill="#1A1815"/>
-                  <path d="M212 186 l5 5 9 -10" fill="none" stroke="#0E7A46" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M230 188 h8 M212 202 h22 M212 212 h16" stroke="#B8B19E" stroke-width="3" stroke-linecap="round"/>
-                </g>
-                <!-- right arm with magnifier -->
-                <path d="M122 140 q-28 2 -40 -18" fill="none" stroke="#1A1815" stroke-width="18" stroke-linecap="round"/>
-                <path d="M122 140 q-28 2 -40 -18" fill="none" stroke="#FFE100" stroke-width="11" stroke-linecap="round"/>
-                <circle cx="94" cy="132" r="10" fill="#FFD9B8" stroke="#1A1815" stroke-width="4"/>
-                <g class="hero-lens">
-                  <line x1="98" y1="136" x2="116" y2="154" stroke="#1A1815" stroke-width="9" stroke-linecap="round"/>
-                  <line x1="98" y1="136" x2="116" y2="154" stroke="#3A362F" stroke-width="4.5" stroke-linecap="round"/>
-                  <circle cx="82" cy="118" r="30" fill="#EAF7FF" fill-opacity=".88" stroke="#1A1815" stroke-width="5.5"/>
-                  <circle cx="82" cy="118" r="22" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".9"/>
-                  <path d="M68 106 q10 -10 24 -6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                  <text x="72" y="127" font-size="17" font-family="'Jua', sans-serif" fill="#1A1815">!</text>
-                </g>
-                <!-- head -->
-                <circle cx="160" cy="94" r="43" fill="#FFD9B8" stroke="#1A1815" stroke-width="4.5"/>
-                <path d="M120 88 q10 -32 40 -32 q30 0 40 32 q-22 -12 -40 -12 q-18 0 -40 12z" fill="#2B2823" stroke="#1A1815" stroke-width="4" stroke-linejoin="round"/>
-                <ellipse cx="140" cy="98" rx="5.5" ry="7" fill="#1A1815"/>
-                <ellipse cx="180" cy="98" rx="5.5" ry="7" fill="#1A1815"/>
-                <circle cx="142" cy="95" r="2" fill="#FFFFFF"/><circle cx="182" cy="95" r="2" fill="#FFFFFF"/>
-                <ellipse cx="128" cy="109" rx="8" ry="5" fill="#FF9E8A" opacity=".72"/>
-                <ellipse cx="192" cy="109" rx="8" ry="5" fill="#FF9E8A" opacity=".72"/>
-                <path d="M148 112 q12 11 24 0" fill="none" stroke="#1A1815" stroke-width="4" stroke-linecap="round"/>
-                <!-- cap -->
-                <path d="M116 68 q10 -30 44 -30 q34 0 44 30 q-44 14 -88 0z" fill="#FFE100" stroke="#1A1815" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="M112 68 q48 -14 96 0 l14 8 q-62 18 -118 2 z" fill="#FFE100" stroke="#1A1815" stroke-width="4.5" stroke-linejoin="round"/>
-                <circle cx="160" cy="54" r="9" fill="#FFFFFF" stroke="#1A1815" stroke-width="3.5"/>
-                <text x="156" y="59" font-size="11" font-family="'Pretendard', sans-serif" font-weight="900" fill="#1A1815">✓</text>
-                <!-- collar mic -->
-                <path d="M144 133 q16 10 32 0" fill="none" stroke="#1A1815" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="160" cy="137" r="4" fill="#1A1815"/>
-              </g>
-              <!-- floating sparkle icons -->
-              <g font-size="20">
-                <text x="36" y="74" transform="rotate(-12 36 74)">✨</text>
-                <text x="262" y="92" transform="rotate(10 262 92)">❄️</text>
-                <text x="272" y="164" transform="rotate(14 272 164)">🧹</text>
-                <text x="30" y="164" transform="rotate(-8 30 164)">🏷️</text>
-              </g>
-            </svg>
-          </div>
+      <div class="hs-scene">
+        <div class="hs-bg" aria-hidden="true">
+          <i class="hs-aurora hs-aurora-a"></i>
+          <i class="hs-aurora hs-aurora-b"></i>
+          <i class="hs-ray"></i>
+          <i class="hs-grid"></i>
+          <svg class="hs-mark hs-mark-a" viewBox="-100 -100 200 200" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+              <circle cx="-8" cy="-10" r="54"/>
+              <path d="M32 30 L82 80"/>
+              <circle cx="-8" cy="-10" r="39" stroke-width="2" stroke-dasharray="9 11"/>
+            </g>
+          </svg>
+          <svg class="hs-mark hs-mark-b" viewBox="-100 -100 200 200" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+              <circle cx="-8" cy="-10" r="54"/>
+              <path d="M32 30 L82 80"/>
+              <circle cx="-8" cy="-10" r="39" stroke-width="2" stroke-dasharray="9 11"/>
+            </g>
+          </svg>
+          <i class="hs-dust" style="--x:6%;--d:10s;--s:4px;--dl:-1s;--dx:16px"></i>
+          <i class="hs-dust" style="--x:15%;--d:13s;--s:3px;--dl:-6s;--dx:-12px"></i>
+          <i class="hs-dust" style="--x:26%;--d:9s;--s:5px;--dl:-3s;--dx:10px"></i>
+          <i class="hs-dust" style="--x:37%;--d:12s;--s:3px;--dl:-8s;--dx:-16px"></i>
+          <i class="hs-dust" style="--x:49%;--d:11s;--s:4px;--dl:-5s;--dx:8px"></i>
+          <i class="hs-dust" style="--x:58%;--d:14s;--s:3px;--dl:-9s;--dx:-10px"></i>
+          <i class="hs-dust" style="--x:68%;--d:10s;--s:5px;--dl:-2s;--dx:14px"></i>
+          <i class="hs-dust" style="--x:78%;--d:12s;--s:3px;--dl:-7s;--dx:-8px"></i>
+          <i class="hs-dust" style="--x:88%;--d:9s;--s:4px;--dl:-4s;--dx:12px"></i>
+          <i class="hs-dust" style="--x:95%;--d:13s;--s:3px;--dl:-10s;--dx:-14px"></i>
+          <i class="hs-vignette"></i>
         </div>
-        <div class="start-copy">
-          <span class="title-chip">🔍 오늘은 내가 위생점검관!</span>
-          <h1 class="main-title">위생수사대</h1>
-          <p class="main-sub">매장에 숨은 10가지 문제를 찾아라!</p>
-          <div class="speech-bubble">
-            <p id="start-greeting">오늘은 당신이 위생점검관입니다! 매장 곳곳에 숨어 있는 10가지 부적합 사항을 찾아주세요. 식자재의 날짜와 보관 상태를 꼼꼼하게 확인하고 올바른 시정조치까지 완료해야 합니다.</p>
+
+        <div class="hs-inner">
+          <div class="hs-brand">
+            <span class="hs-brand-logo">MEGA MGC COFFEE</span>
+            <span class="hs-brand-tag">위생 교육 게임</span>
           </div>
-          <div class="start-meta">
-            <span class="meta-pill" id="meta-time">⏱️ 제한 4분</span>
-            <span class="meta-pill">🗂️ 4개 구역</span>
-            <span class="meta-pill">🔍 라벨 확대</span>
-            <span class="meta-pill">🧹 시정조치</span>
-            <span class="meta-pill">🏆 100점 만점</span>
+
+          <div class="hs-mascot" aria-hidden="true">
+            <span class="hs-mascot-halo"></span>
+            <div class="hs-mascot-bob">
+              <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="hsShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFF472"/><stop offset=".48" stop-color="#FFE100"/><stop offset="1" stop-color="#F2BE00"/>
+                  </linearGradient>
+                  <linearGradient id="hsHatGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2E4A76"/><stop offset="1" stop-color="#101F38"/>
+                  </linearGradient>
+                  <radialGradient id="hsLensGrad" cx=".34" cy=".26" r=".85">
+                    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".36" stop-color="#DDF4FF"/><stop offset=".72" stop-color="#8FD4FF"/><stop offset="1" stop-color="#4E9FE0"/>
+                  </radialGradient>
+                </defs>
+                <g transform="translate(-14 0)">
+                <!-- ribbon tails -->
+                <path d="M68 158 L54 194 L76 185 L88 196 L96 164 Z" fill="#C79A00" stroke="#061019" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M116 158 L130 194 L108 185 L96 196 L88 164 Z" fill="#E8B800" stroke="#061019" stroke-width="5" stroke-linejoin="round"/>
+                <!-- shield badge -->
+                <path d="M92 30 C108 40 126 46 148 48 C148 94 136 130 92 166 C48 130 36 94 36 48 C58 46 76 40 92 30 Z" fill="url(#hsShieldGrad)" stroke="#061019" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M92 44 C106 52 120 56 136 57 C135 92 124 120 92 148 C60 120 49 92 48 57 C64 56 78 52 92 44 Z" fill="none" stroke="#061019" stroke-width="2.5" stroke-dasharray="5 6" opacity=".5"/>
+                <circle cx="92" cy="84" r="25" fill="#0B1526" stroke="#FFE100" stroke-width="3.5"/>
+                <polygon points="92,68 96,78.5 107.2,79.1 98.5,86.1 101.4,96.9 92,90.8 82.6,96.9 85.5,86.1 76.8,79.1 88,78.5" fill="#FFE100"/>
+                <text x="92" y="128" text-anchor="middle" font-family="'Jua','Pretendard',sans-serif" font-size="12.5" fill="#0B1526">위생수사대</text>
+                <!-- detective fedora -->
+                <path d="M50 42 C52 20 70 4 94 4 C118 4 136 20 138 40 C112 32 76 32 50 42 Z" fill="url(#hsHatGrad)" stroke="#061019" stroke-width="5.5" stroke-linejoin="round"/>
+                <path d="M34 44 C62 32 126 32 158 44 C166 48 158 56 144 53 C118 46 72 46 46 53 C32 56 26 48 34 44 Z" fill="#22385B" stroke="#061019" stroke-width="5.5" stroke-linejoin="round"/>
+                <path d="M50 40 C74 32 112 32 138 40 L138 47 C112 39 74 39 50 47 Z" fill="#FFE100" stroke="#061019" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <!-- mega magnifier -->
+                <line x1="192" y1="154" x2="213" y2="181" stroke="#061019" stroke-width="19" stroke-linecap="round"/>
+                <line x1="192" y1="154" x2="213" y2="181" stroke="#FFE100" stroke-width="10" stroke-linecap="round"/>
+                <line x1="197" y1="161" x2="204" y2="170" stroke="#B88600" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+                <circle cx="162" cy="124" r="42" fill="url(#hsLensGrad)" stroke="#061019" stroke-width="12"/>
+                <circle cx="162" cy="124" r="42" fill="none" stroke="#FFE100" stroke-width="5"/>
+                <circle cx="162" cy="124" r="34.5" fill="none" stroke="#061019" stroke-width="2" opacity=".3"/>
+                <path d="M130 112 A34 34 0 0 1 162 90" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+                <text x="160" y="141" text-anchor="middle" font-family="'Jua','Pretendard',sans-serif" font-size="48" fill="#FFE100" stroke="#061019" stroke-width="5" stroke-linejoin="round" paint-order="stroke">!</text>
+                <path d="M184 103 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 z" fill="#FFFFFF" opacity=".9"/>
+              </svg>
+            </div>
+            <span class="hs-mascot-shadow"></span>
+            <span class="hs-spark s1"></span>
+            <span class="hs-spark s2"></span>
+            <span class="hs-spark s3"></span>
           </div>
-          <button id="btn-start" class="btn btn-primary btn-xl" type="button">▶ 점검 시작하기</button>
-          <p class="example-note">※ 본 게임의 식자재·날짜·위생 기준 데이터는 메가MGC커피 교육용 <b>예시 데이터</b>입니다. 실제 매장 SOP에 맞게 화면 오른쪽 위 <b>⚙️ 교육 담당자 모드</b>에서 수정할 수 있습니다.</p>
+
+          <div class="hs-eyebrow">STORE HYGIENE INSPECTION</div>
+          <h1 class="hs-title">
+            <span class="hs-title-main" data-text="위생수사대">위생수사대</span>
+          </h1>
+          <p class="hs-sub">매장에 숨은 <b>10가지 문제</b>를 찾아라!</p>
+
+          <div class="hs-zones" aria-label="점검 구역">
+            <span><b aria-hidden="true">🧊</b>냉장고</span>
+            <span><b aria-hidden="true">❄️</b>냉동고</span>
+            <span><b aria-hidden="true">🥤</b>음료 제조</span>
+            <span><b aria-hidden="true">📦</b>식자재 창고</span>
+          </div>
+
+          <ul class="hs-howto">
+            <li><span>4개 구역을 돌며 <b>숨은 문제 10곳</b>을 찾아라</span></li>
+            <li><span>식자재 <b>라벨·보관 상태</b> 확인 → 적합 / 부적합</span></li>
+            <li><span>부적합은 <b>올바른 사유와 시정조치</b>까지 완료!</span></li>
+          </ul>
+
+          <div class="hs-meta">
+            <span id="meta-time">⏱️ 제한 4분</span>
+            <span>🎯 100점 만점</span>
+            <span>🔍 라벨 확대</span>
+            <span>🧹 시정조치</span>
+          </div>
+
+          <div class="hs-cta-wrap">
+            <span class="hs-cta-halo" aria-hidden="true"></span>
+            <button id="btn-start" class="hs-cta" type="button" aria-label="수사 시작 — 매장에 숨은 10가지 문제 찾기">
+              <span class="hs-cta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10.2" cy="10.2" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M14.8 14.8 L20.4 20.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="10.2" cy="10.2" r="2" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="hs-cta-txt">
+                <span class="hs-cta-main">수사 시작</span>
+                <span class="hs-cta-sub">10가지 문제 찾기 <i aria-hidden="true">▶</i></span>
+              </span>
+              <span class="hs-cta-shine" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="hs-foot">
+            <button type="button" class="hs-admin-link" id="btn-start-admin">⚙️ 교육 담당자 모드</button>
+            <p class="hs-note">※ 식자재·날짜·위생 기준은 메가MGC커피 교육용 <b>예시 데이터</b>이며,<br>⚙️ 교육 담당자 모드에서 실제 매장 SOP에 맞게 수정할 수 있습니다.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1128,41 +1331,6 @@
       <div class="zone-bottom">
         <div class="zone-hint" id="zone-hint">식자재를 눌러 라벨과 보관 상태를 확인하세요.</div>
         <div class="zone-switch" id="zone-switch"></div>
-      </div>
-    </section>
-
-    <!-- ============ PINBALL PASS ARCADE ============ -->
-    <section id="screen-pinball" class="screen" aria-label="핀볼 합격 판정">
-      <div class="pb-cabinet">
-        <div class="pb-marquee">
-          <span class="pb-marquee-kicker">🎯 MEGA MGC PINBALL ARCADE</span>
-          <h2 class="pb-marquee-title">위생점검 결과 판정 핀볼!</h2>
-          <p class="pb-marquee-sub">핀볼을 발사해 오늘의 점검 등급을 쏙! 뽑아보세요</p>
-        </div>
-        <div class="pb-board-wrap" id="pb-board-wrap">
-          <canvas id="pb-canvas" aria-label="핀볼 판정 보드 — 탭해서 발사"></canvas>
-          <div class="pb-callout" id="pb-callout" role="status" aria-live="polite">
-            <span class="pb-callout-kicker">쏙! 핀볼 판정 완료</span>
-            <div class="pb-callout-grade" id="pb-callout-grade"></div>
-            <div class="pb-callout-title" id="pb-callout-title"></div>
-          </div>
-        </div>
-        <div class="pb-side">
-          <div class="pb-hud">
-            <div class="pb-pill"><span>오늘의 등급</span><b id="pb-target-grade">–</b></div>
-            <div class="pb-pill score"><span>내 점수</span><b id="pb-score">–</b></div>
-            <div class="pb-pill score"><span>핀볼 팅!</span><b id="pb-hits">0</b></div>
-          </div>
-          <div class="pb-msg" id="pb-msg"></div>
-          <div class="pb-controls">
-            <button type="button" class="btn btn-primary btn-xl pb-launch" id="pb-launch">🚀 핀볼 발사하기!</button>
-            <div class="pb-controls-row" id="pb-post-actions" hidden>
-              <button type="button" class="btn btn-primary" id="pb-report">📊 점검 결과 보고서 보기</button>
-              <button type="button" class="btn btn-ghost" id="pb-again">🔄 한 번 더!</button>
-            </div>
-            <button type="button" class="btn btn-sm pb-skip" id="pb-skip">건너뛰기 → 보고서 바로 보기</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2029,13 +2197,12 @@ function updateHud() {
   document.getElementById('btn-mute').textContent = game.soundOn ? '🔊' : '🔇';
 }
 function showScreen(id) {
-  ['screen-start', 'screen-overview', 'screen-zone', 'screen-pinball', 'screen-result', 'screen-admin'].forEach(function (sid) {
+  ['screen-start', 'screen-overview', 'screen-zone', 'screen-result', 'screen-admin'].forEach(function (sid) {
     const el = document.getElementById(sid);
     if (el) el.classList.toggle('active', sid === id);
   });
   game.currentScreen = id;
   try { window.scrollTo(0, 0); } catch (e) {}
-  if (id === 'screen-pinball') pinballStartLoop(); else pinballStopLoop();
 }
 
 /* ============================================================
@@ -3377,704 +3544,6 @@ function openMissedDetail(itemId) {
 }
 
 /* ============================================================
-   PINBALL PASS ARCADE STAGE (핀볼 합격 판정 연출)
-   ============================================================ */
-const PB_W = 360, PB_H = 500;
-const PB_BALL_R = 9;
-const PB_GRAV = 660;
-const PB_TOP = 32;
-const PB_LEFT = 16;
-const PB_RIGHT = 344;
-const PB_DIV_X = 302;
-const PB_GATE_Y0 = 76, PB_GATE_Y1 = 110;
-const PB_LANE_X = 323;
-const PB_POCKET_TOP = 424;
-const PB_FLOOR = 486;
-const PB_LAND_Y = 458;
-const PB_GUIDE_Y = 336;
-const PB_POCKET_X0 = 22, PB_POCKET_W = 68.5;
-const PB_POCKET_DEFS = [
-  { key: 'C', label: '재점검', lines: ['재점검'], tint: '#FFE7E2', accent: '#B42323' },
-  { key: 'B', label: '합격', lines: ['합격'], tint: '#E4F1FD', accent: '#1668A8' },
-  { key: 'A', label: '합격', lines: ['합격'], tint: '#D8F3E2', accent: '#0E7A46' },
-  { key: 'S', label: '마스터 합격!', lines: ['마스터', '합격!'], tint: '#FFF3A6', accent: '#1A1815' }
-];
-const PB_GRADE_INDEX = { C: 0, B: 1, A: 2, S: 3 };
-let pinball = null;
-let pinballRAF = 0;
-let pinballLastTs = 0;
-
-function buildPinballBoard() {
-  const bumpers = [
-    { x: 94, y: 180, r: 14, lit: false, pop: 0 },
-    { x: 234, y: 180, r: 14, lit: false, pop: 0 }
-  ];
-  const pegs = [];
-  for (let r = 0; r < 7; r++) {
-    const y = 124 + r * 32;
-    const off = (r % 2) ? 65 : 44;
-    for (let i = 0; i < 6; i++) {
-      const px = off + i * 42;
-      let clear = true;
-      for (let j = 0; j < bumpers.length; j++) {
-        const b = bumpers[j];
-        if (Math.hypot(px - b.x, y - b.y) < b.r + 5.6 + 11) { clear = false; break; }
-      }
-      if (clear) pegs.push({ x: px, y: y, r: 5.6, lit: false, pop: 0 });
-    }
-  }
-  return { pegs: pegs, bumpers: bumpers };
-}
-
-function pbRoundRect(ctx, x, y, w, h, r) {
-  const rr = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rr, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rr);
-  ctx.arcTo(x + w, y + h, x, y + h, rr);
-  ctx.arcTo(x, y + h, x, y, rr);
-  ctx.arcTo(x, y, x + w, y, rr);
-  ctx.closePath();
-}
-
-function pbIntroMessage() {
-  if (!pinball) return '';
-  const g = pinball.grade;
-  const label = PB_POCKET_DEFS[pinball.targetIdx].label;
-  return '오늘의 점검 결과는 ' + g.icon + ' <b>' + g.grade + ' · ' + g.title + '</b> (' + pinball.score + '점)!<br>핀볼을 발사해 <b>' + label + '</b> 칸에 쏙! 들어가는 순간을 지켜보세요.';
-}
-
-function pbResetRound() {
-  if (!pinball) return;
-  const board = buildPinballBoard();
-  pinball.pegs = board.pegs;
-  pinball.bumpers = board.bumpers;
-  pinball.state = 'idle';
-  pinball.chargeT = 0;
-  pinball.playT = 0;
-  pinball.guideEntered = false;
-  pinball.hits = 0;
-  pinball.shownHits = 0;
-  pinball.ball = { x: PB_LANE_X, y: 450, vx: 0, vy: 0, trail: [], r: PB_BALL_R };
-  pinball.popups = [];
-  pinball.confetti = [];
-  pinball.landT = 0;
-  pinball.pocketFlash = 0;
-  pinball.sfxAt = 0;
-  const callout = document.getElementById('pb-callout');
-  if (callout) callout.classList.remove('show');
-  const cg = document.getElementById('pb-callout-grade');
-  if (cg) cg.textContent = '';
-  const ct = document.getElementById('pb-callout-title');
-  if (ct) ct.textContent = '';
-  const launchBtn = document.getElementById('pb-launch');
-  if (launchBtn) { launchBtn.hidden = false; launchBtn.disabled = false; launchBtn.textContent = '🚀 핀볼 발사하기!'; }
-  const post = document.getElementById('pb-post-actions');
-  if (post) post.hidden = true;
-  const skip = document.getElementById('pb-skip');
-  if (skip) skip.hidden = false;
-  const hits = document.getElementById('pb-hits');
-  if (hits) hits.textContent = '0';
-  const msg = document.getElementById('pb-msg');
-  if (msg) msg.innerHTML = pbIntroMessage();
-}
-
-function showPinballStage() {
-  const score = normalizedScore();
-  const grade = getGrade(score);
-  const targetIdx = PB_GRADE_INDEX[grade.key] === undefined ? 0 : PB_GRADE_INDEX[grade.key];
-  pinball = {
-    state: 'idle',
-    score: score,
-    grade: grade,
-    targetIdx: targetIdx,
-    targetX: PB_POCKET_X0 + PB_POCKET_W * (targetIdx + 0.5),
-    pegs: [], bumpers: [],
-    ball: { x: PB_LANE_X, y: 450, vx: 0, vy: 0, trail: [], r: PB_BALL_R },
-    chargeT: 0, playT: 0, guideEntered: false, hits: 0, shownHits: 0, popups: [], confetti: [],
-    landT: 0, pocketFlash: 0, sfxAt: 0, time: 0
-  };
-  document.getElementById('pb-target-grade').textContent = grade.icon + ' ' + grade.key + '등급';
-  document.getElementById('pb-score').textContent = score + '점';
-  pbResetRound();
-  showScreen('screen-pinball');
-  resizePinballCanvas();
-}
-
-function resizePinballCanvas() {
-  const c = document.getElementById('pb-canvas');
-  if (!c) return;
-  const rect = c.getBoundingClientRect();
-  if (!rect.width) return;
-  const dpr = Math.min(2.5, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
-  const w = Math.max(1, Math.round(rect.width * dpr));
-  const h = Math.max(1, Math.round(rect.width * (PB_H / PB_W) * dpr));
-  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-}
-
-function pinballStartLoop() {
-  if (!pinball || game.currentScreen !== 'screen-pinball') return;
-  if (pinballRAF) return;
-  pinballLastTs = 0;
-  resizePinballCanvas();
-  pinballRAF = requestAnimationFrame(pinballFrame);
-}
-
-function pinballStopLoop() {
-  if (pinballRAF) { cancelAnimationFrame(pinballRAF); pinballRAF = 0; }
-}
-
-function pinballFrame(ts) {
-  pinballRAF = 0;
-  if (!pinball || game.currentScreen !== 'screen-pinball') return;
-  const c = document.getElementById('pb-canvas');
-  if (!c) return;
-  if (!pinballLastTs) pinballLastTs = ts;
-  let dt = (ts - pinballLastTs) / 1000;
-  pinballLastTs = ts;
-  if (dt < 0) dt = 0;
-  if (dt > 0.045) dt = 0.045;
-  const rect = c.getBoundingClientRect();
-  if (rect.width) {
-    const dpr = Math.min(2.5, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.width * (PB_H / PB_W) * dpr));
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-  }
-  pinballUpdate(dt);
-  pinballDraw(c);
-  pinballRAF = requestAnimationFrame(pinballFrame);
-}
-
-function pinballLaunch() {
-  const p = pinball;
-  if (!p || p.state !== 'idle') return;
-  p.state = 'charge';
-  p.chargeT = 0;
-  const btn = document.getElementById('pb-launch');
-  if (btn) { btn.disabled = true; btn.textContent = '🌀 핀볼 굴러가는 중…'; }
-  sfx('click', 0.9);
-}
-
-function pbSound(vol, name) {
-  const p = pinball;
-  if (!p) return;
-  const now = Date.now();
-  if (now - p.sfxAt < 55) return;
-  p.sfxAt = now;
-  sfx(name || 'click', vol);
-}
-
-function pbPopup(x, y, text, color) {
-  const p = pinball;
-  if (!p || p.popups.length >= 8) return;
-  p.popups.push({ x: x, y: y, text: text, color: color || '#1A1815', t: 0 });
-}
-
-function pbConfettiBurst(x, y, n) {
-  const p = pinball;
-  if (!p) return;
-  const colors = ['#FFE100', '#FFFFFF', '#1A1815', '#FFF3A6', '#FFD23F'];
-  for (let i = 0; i < n; i++) {
-    const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
-    const sp = 170 + Math.random() * 420;
-    p.confetti.push({
-      x: x + (Math.random() - 0.5) * 44, y: y + (Math.random() - 0.5) * 8,
-      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 110,
-      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 13,
-      w: 5 + Math.random() * 7, h: 3 + Math.random() * 4,
-      color: colors[i % colors.length], edge: Math.random() < 0.4,
-      t: 0, life: 1.7 + Math.random() * 1.3
-    });
-  }
-}
-
-function pinballLand() {
-  const p = pinball;
-  if (!p || p.state === 'landed') return;
-  const b = p.ball;
-  p.state = 'landed';
-  p.landT = 0;
-  p.pocketFlash = 1;
-  b.vx = 0; b.vy = 0;
-  b.y = PB_LAND_Y;
-  p.landedPocketOk = Math.abs(p.landedX - p.targetX) < PB_POCKET_W / 2;
-  pbConfettiBurst(p.targetX, PB_POCKET_TOP + 10, 80);
-  sfx('pass', 0.92);
-  setTimeout(function () { sfx('combo', 0.78); }, 170);
-  setTimeout(function () { sfx('click', 0.8); }, 420);
-  const g = p.grade;
-  const def = PB_POCKET_DEFS[p.targetIdx];
-  document.getElementById('pb-hits').textContent = String(p.hits);
-  document.getElementById('pb-callout-grade').textContent = g.icon + ' ' + g.grade;
-  document.getElementById('pb-callout-title').textContent = (g.key === 'C' ? g.title : g.title + ' 합격!');
-  const callout = document.getElementById('pb-callout');
-  callout.classList.remove('show');
-  void callout.offsetWidth;
-  callout.classList.add('show');
-  document.getElementById('pb-msg').innerHTML = '핀볼이 <b>' + def.label + '</b> 칸에 쏙! 들어갔어요. (' + g.icon + ' ' + g.grade + ' · ' + g.title + ')<br>아래 보고서에서 항목별 결과를 확인하세요.';
-  const launchBtn = document.getElementById('pb-launch');
-  if (launchBtn) launchBtn.hidden = true;
-  document.getElementById('pb-post-actions').hidden = false;
-  document.getElementById('pb-skip').hidden = true;
-}
-
-function pinballUpdate(dt) {
-  const p = pinball;
-  if (!p) return;
-  p.time += dt;
-  if (p.shownHits !== p.hits) {
-    p.shownHits = p.hits;
-    const hEl = document.getElementById('pb-hits');
-    if (hEl) hEl.textContent = String(p.hits);
-  }
-  if (p.pocketFlash > 0) p.pocketFlash = Math.max(0, p.pocketFlash - dt * 1.5);
-  for (let i = 0; i < p.pegs.length; i++) if (p.pegs[i].pop > 0) p.pegs[i].pop = Math.max(0, p.pegs[i].pop - dt * 4.2);
-  for (let i = 0; i < p.bumpers.length; i++) if (p.bumpers[i].pop > 0) p.bumpers[i].pop = Math.max(0, p.bumpers[i].pop - dt * 3.4);
-  for (let i = p.popups.length - 1; i >= 0; i--) {
-    const q = p.popups[i];
-    q.t += dt;
-    q.y -= dt * 46;
-    if (q.t > 0.8) p.popups.splice(i, 1);
-  }
-  for (let i = p.confetti.length - 1; i >= 0; i--) {
-    const f = p.confetti[i];
-    f.t += dt;
-    f.vy += 430 * dt;
-    f.vx *= Math.max(0, 1 - dt * 0.7);
-    f.x += f.vx * dt;
-    f.y += f.vy * dt;
-    f.rot += f.vr * dt;
-    if (f.t > f.life) p.confetti.splice(i, 1);
-  }
-
-  if (p.state === 'charge') {
-    p.chargeT += dt;
-    p.ball.y = 450 + Math.min(1, p.chargeT / 0.22) * 8;
-    if (p.chargeT >= 0.22) {
-      p.state = 'launch';
-      p.playT = 0;
-      p.ball.y = 458;
-      p.ball.vx = 0;
-      p.ball.vy = -805 - Math.random() * 35;
-      p.ball.trail = [];
-      sfx('click', 0.9);
-    }
-    return;
-  }
-  if (p.state === 'launch') {
-    const b = p.ball;
-    b.vy += PB_GRAV * dt;
-    b.y += b.vy * dt;
-    b.x = PB_LANE_X;
-    if (b.y <= PB_GATE_Y0 + 4) {
-      b.y = PB_GATE_Y0 + 4;
-      b.vx = -(150 + Math.random() * 55);
-      b.vy = -250;
-      b.trail = [];
-      p.playT = 0;
-      p.guideEntered = false;
-      p.state = 'play';
-      sfx('tick', 0.65);
-    }
-    return;
-  }
-  if (p.state === 'play') {
-    p.playT += dt;
-    const steps = Math.max(1, Math.min(5, Math.ceil(dt / (1 / 120))));
-    const h = dt / steps;
-    for (let s = 0; s < steps; s++) {
-      if (p.state !== 'play') break;
-      pinballStep(h);
-    }
-    if (p.state === 'play') {
-      const b = p.ball;
-      b.trail.push({ x: b.x, y: b.y });
-      if (b.trail.length > 9) b.trail.shift();
-    }
-    return;
-  }
-  if (p.state === 'landed') {
-    p.landT += dt;
-    const b = p.ball;
-    const sink = Math.min(1, p.landT / 0.4);
-    b.x += (p.targetX - b.x) * Math.min(1, dt * 14);
-    b.y = PB_LAND_Y + sink * 22;
-  }
-}
-
-function pinballStep(h) {
-  const p = pinball;
-  const b = p.ball;
-
-  b.vy += PB_GRAV * (p.playT > 4.5 ? 1 + Math.min(1, (p.playT - 4.5) / 1.5) * 1.2 : 1) * h;
-
-  // magnet guide toward the earned grade pocket near the bottom
-  if (b.y > PB_GUIDE_Y) {
-    if (!p.guideEntered) {
-      p.guideEntered = true;
-      if (b.vy > 210) b.vy = 210;
-      b.vx *= 0.5;
-    }
-    const k = clamp((b.y - PB_GUIDE_Y) / (PB_POCKET_TOP - PB_GUIDE_Y), 0, 1);
-    // slow the drop a little so the magnet has time to pull the ball to its slot
-    const vt = 235 - 25 * k;
-    if (b.vy > vt) b.vy += (vt - b.vy) * Math.min(1, h * 14);
-    let desired;
-    if (b.y > PB_POCKET_TOP) {
-      desired = clamp((p.targetX - b.x) * 30, -900, 900);
-    } else {
-      const maxPull = 760 + 240 * k;
-      desired = clamp((p.targetX - b.x) * (16 + 12 * k), -maxPull, maxPull);
-    }
-    b.vx += (desired - b.vx) * Math.min(1, h * 26);
-  }
-
-  b.x += b.vx * h;
-  b.y += b.vy * h;
-
-  const sp = Math.hypot(b.vx, b.vy);
-  if (sp > 850) { b.vx *= 850 / sp; b.vy *= 850 / sp; }
-
-  // outer walls
-  if (b.x - b.r < PB_LEFT) { b.x = PB_LEFT + b.r; if (b.vx < 0) b.vx = -b.vx * 0.72; }
-  if (b.y - b.r < PB_TOP) { b.y = PB_TOP + b.r; if (b.vy < 0) b.vy = -b.vy * 0.72; }
-
-  // top-right outer wall (only above the one-way gate line)
-  const gateLineY = PB_GATE_Y0 + (PB_RIGHT - b.x) * ((PB_GATE_Y1 - PB_GATE_Y0) / (PB_RIGHT - PB_DIV_X));
-  if (b.y < gateLineY && b.x + b.r > PB_RIGHT) {
-    b.x = PB_RIGHT - b.r;
-    if (b.vx > 0) b.vx = -b.vx * 0.72;
-  }
-
-  // one-way gate diagonal: only solid from the arch side (above-left)
-  const side = (PB_DIV_X - PB_RIGHT) * (b.y - PB_GATE_Y0) - (PB_GATE_Y1 - PB_GATE_Y0) * (b.x - PB_RIGHT);
-  if (side > 0) pbSegCollide(b, PB_RIGHT, PB_GATE_Y0, PB_DIV_X, PB_GATE_Y1, 0.5);
-
-  // divider wall between the playfield and the shooter lane
-  if (b.y > PB_GATE_Y1 - 2 && b.x + b.r > PB_DIV_X) {
-    b.x = PB_DIV_X - b.r;
-    if (b.vx > 0) b.vx = -b.vx * 0.72;
-  }
-
-  // pegs
-  if (p.playT < 7.5) for (let i = 0; i < p.pegs.length; i++) {
-    const pg = p.pegs[i];
-    const dx = b.x - pg.x, dy = b.y - pg.y;
-    const rr = b.r + pg.r;
-    const d2 = dx * dx + dy * dy;
-    if (d2 < rr * rr) {
-      const d = Math.sqrt(d2) || 0.001;
-      const nx = dx / d, ny = dy / d;
-      b.x = pg.x + nx * rr;
-      b.y = pg.y + ny * rr;
-      const vn = b.vx * nx + b.vy * ny;
-      if (vn < 0) {
-        const kick = (Math.random() - 0.5) * 40;
-        b.vx -= 1.72 * vn * nx - ny * kick;
-        b.vy -= 1.72 * vn * ny + nx * kick;
-        pg.pop = 1;
-        if (!pg.lit) pg.lit = true;
-        p.hits++;
-        pbPopup(pg.x + nx * 6, pg.y - 10, '팅!', '#1A1815');
-        pbSound(0.32 + Math.min(0.4, Math.abs(vn) / 1100));
-      }
-      break;
-    }
-  }
-
-  // MEGA bumpers
-  if (p.playT < 7.5) for (let i = 0; i < p.bumpers.length; i++) {
-    const bm = p.bumpers[i];
-    const dx = b.x - bm.x, dy = b.y - bm.y;
-    const rr = b.r + bm.r;
-    const d2 = dx * dx + dy * dy;
-    if (d2 < rr * rr) {
-      const d = Math.sqrt(d2) || 0.001;
-      const nx = dx / d, ny = dy / d;
-      b.x = bm.x + nx * rr;
-      b.y = bm.y + ny * rr;
-      const vn = b.vx * nx + b.vy * ny;
-      if (vn < 0) {
-        b.vx -= 1.74 * vn * nx;
-        b.vy -= 1.74 * vn * ny;
-        b.vx += nx * 95;
-        b.vy += ny * 95;
-        bm.pop = 1;
-        if (!bm.lit) bm.lit = true;
-        p.hits += 2;
-        pbPopup(bm.x, bm.y - 20, 'MEGA! +2', '#7A5B00');
-        pbSound(0.62, 'combo');
-      }
-      break;
-    }
-  }
-
-  if (b.y >= PB_LAND_Y) {
-    p.landedX = b.x;
-    b.y = PB_LAND_Y;
-    pinballLand();
-  }
-}
-
-function pbSegCollide(b, x1, y1, x2, y2, rest) {
-  const dx = x2 - x1, dy = y2 - y1;
-  const len2 = dx * dx + dy * dy || 1;
-  let t = ((b.x - x1) * dx + (b.y - y1) * dy) / len2;
-  t = Math.max(0, Math.min(1, t));
-  const cx = x1 + dx * t, cy = y1 + dy * t;
-  let nx = b.x - cx, ny = b.y - cy;
-  let d = Math.hypot(nx, ny);
-  if (d >= b.r) return false;
-  if (d < 0.0001) { nx = 0; ny = -1; d = 1; } else { nx /= d; ny /= d; }
-  const vn = b.vx * nx + b.vy * ny;
-  b.x += nx * (b.r - d);
-  b.y += ny * (b.r - d);
-  if (vn < 0) {
-    b.vx -= (1 + rest) * vn * nx;
-    b.vy -= (1 + rest) * vn * ny;
-  }
-  return true;
-}
-
-function pinballDraw(canvas) {
-  const p = pinball;
-  if (!p) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const k = canvas.width / PB_W;
-  if (!k) return;
-  ctx.setTransform(k, 0, 0, k, 0, 0);
-  ctx.clearRect(0, 0, PB_W, PB_H);
-
-  // cabinet
-  ctx.fillStyle = '#1A1815';
-  pbRoundRect(ctx, 0, 0, PB_W, PB_H, 22); ctx.fill();
-  ctx.strokeStyle = '#FFE100'; ctx.lineWidth = 3.5;
-  pbRoundRect(ctx, 5, 5, PB_W - 10, PB_H - 10, 18); ctx.stroke();
-
-  // playfield (clipped to the rounded inner field)
-  ctx.save();
-  pbRoundRect(ctx, 12, 12, PB_W - 24, PB_H - 24, 14);
-  ctx.clip();
-  ctx.fillStyle = '#FFFDF5';
-  ctx.fillRect(0, 0, PB_W, PB_H);
-  // arch stripes
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0, 0, PB_W, 112); ctx.clip();
-  ctx.strokeStyle = 'rgba(255,225,0,.30)'; ctx.lineWidth = 13;
-  for (let sx = -140; sx < PB_W + 160; sx += 38) {
-    ctx.beginPath(); ctx.moveTo(sx, 112); ctx.lineTo(sx + 112, 0); ctx.stroke();
-  }
-  ctx.restore();
-
-  // shooter lane
-  ctx.fillStyle = '#FFF3A6';
-  ctx.fillRect(PB_DIV_X, 70, PB_RIGHT - PB_DIV_X, PB_FLOOR - 70 + 10);
-  ctx.fillStyle = 'rgba(26,24,21,.16)';
-  for (let ay = 158; ay <= 330; ay += 44) {
-    ctx.beginPath();
-    ctx.moveTo(PB_LANE_X - 10, ay + 9);
-    ctx.lineTo(PB_LANE_X, ay);
-    ctx.lineTo(PB_LANE_X + 10, ay + 9);
-    ctx.lineTo(PB_LANE_X + 10, ay + 15);
-    ctx.lineTo(PB_LANE_X, ay + 6);
-    ctx.lineTo(PB_LANE_X - 10, ay + 15);
-    ctx.closePath();
-    ctx.fill();
-  }
-  // lane divider
-  ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(PB_DIV_X, PB_GATE_Y1); ctx.lineTo(PB_DIV_X, PB_FLOOR); ctx.stroke();
-  // one-way gate wire
-  ctx.save();
-  ctx.setLineDash([6, 4]); ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(26,24,21,.7)'; ctx.lineCap = 'butt';
-  ctx.beginPath(); ctx.moveTo(PB_RIGHT - 2, PB_GATE_Y0); ctx.lineTo(PB_DIV_X, PB_GATE_Y1); ctx.stroke();
-  ctx.restore();
-  ctx.fillStyle = '#1A1815';
-  ctx.beginPath(); ctx.arc(PB_DIV_X, PB_GATE_Y1, 4.5, 0, Math.PI * 2); ctx.fill();
-
-  // grade pockets
-  for (let i = 0; i < 4; i++) {
-    const def = PB_POCKET_DEFS[i];
-    const px = PB_POCKET_X0 + i * PB_POCKET_W;
-    const isTarget = i === p.targetIdx;
-    const py = PB_POCKET_TOP;
-    const ph = PB_FLOOR - PB_POCKET_TOP;
-    ctx.save();
-    if (isTarget) {
-      const pulse = 0.5 + 0.5 * Math.sin(p.time * 4.4);
-      ctx.shadowColor = 'rgba(255,225,0,.95)';
-      ctx.shadowBlur = 10 + 12 * pulse + 30 * p.pocketFlash;
-    }
-    ctx.fillStyle = isTarget ? '#FFE100' : def.tint;
-    pbRoundRect(ctx, px + 3, py, PB_POCKET_W - 6, ph, 10); ctx.fill();
-    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
-    ctx.lineWidth = isTarget ? 3.4 : 2;
-    ctx.strokeStyle = isTarget ? '#1A1815' : 'rgba(26,24,21,.5)';
-    pbRoundRect(ctx, px + 3, py, PB_POCKET_W - 6, ph, 10); ctx.stroke();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#1A1815';
-    ctx.font = "26px 'Jua', 'Pretendard', sans-serif";
-    ctx.fillText(def.key, px + PB_POCKET_W / 2, py + (def.lines.length > 1 ? 19 : 21));
-    ctx.fillStyle = isTarget ? '#1A1815' : def.accent;
-    if (def.lines.length > 1) {
-      ctx.font = "900 8.6px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(def.lines[0], px + PB_POCKET_W / 2, py + 38);
-      ctx.fillText(def.lines[1], px + PB_POCKET_W / 2, py + 50);
-    } else {
-      ctx.font = "900 10px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(def.lines[0], px + PB_POCKET_W / 2, py + 45);
-    }
-    ctx.restore();
-  }
-
-  // pegs
-  for (let i = 0; i < p.pegs.length; i++) {
-    const pg = p.pegs[i];
-    const r = pg.r * (1 + pg.pop * 0.38);
-    ctx.save();
-    if (pg.lit) { ctx.shadowColor = 'rgba(255,200,0,.95)'; ctx.shadowBlur = 10; ctx.fillStyle = '#FFE100'; }
-    else ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(pg.x, pg.y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.stroke();
-    ctx.fillStyle = pg.lit ? 'rgba(255,255,255,.9)' : 'rgba(26,24,21,.14)';
-    ctx.beginPath(); ctx.arc(pg.x - r * 0.28, pg.y - r * 0.32, r * 0.3, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
-  // MEGA bumpers
-  for (let i = 0; i < p.bumpers.length; i++) {
-    const bm = p.bumpers[i];
-    const r = bm.r * (1 + bm.pop * 0.16);
-    ctx.save();
-    if (bm.lit) { ctx.shadowColor = 'rgba(255,225,0,1)'; ctx.shadowBlur = 18; }
-    ctx.fillStyle = bm.lit ? '#FFE100' : '#1A1815';
-    ctx.beginPath(); ctx.arc(bm.x, bm.y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.beginPath(); ctx.arc(bm.x, bm.y, r * 0.5, 0, Math.PI * 2);
-    ctx.fillStyle = bm.lit ? '#1A1815' : '#FFE100'; ctx.fill();
-    ctx.restore();
-  }
-
-  // plunger + spring
-  const chargeOff = Math.max(0, p.ball.y - 450);
-  const plTop = 461 + chargeOff;
-  ctx.save();
-  ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
-  ctx.beginPath();
-  const sy0 = plTop + 9, sy1 = PB_FLOOR - 1;
-  const nCoil = 4;
-  ctx.moveTo(PB_LANE_X - 11, sy0);
-  for (let i = 1; i <= nCoil * 2; i++) {
-    const yy = sy0 + (sy1 - sy0) * (i / (nCoil * 2));
-    ctx.lineTo(PB_LANE_X + (i % 2 ? 11 : -11), yy);
-  }
-  ctx.stroke();
-  ctx.fillStyle = '#FFE100';
-  ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 2.4;
-  pbRoundRect(ctx, PB_LANE_X - 16, plTop, 32, 9, 4); ctx.fill(); ctx.stroke();
-  ctx.restore();
-
-  // ball + trail
-  const b = p.ball;
-  if (p.state !== 'landed') {
-    for (let i = 0; i < b.trail.length; i++) {
-      const tr = b.trail[i];
-      const a = (i + 1) / b.trail.length;
-      ctx.globalAlpha = a * 0.24;
-      ctx.fillStyle = '#FFD400';
-      ctx.beginPath(); ctx.arc(tr.x, tr.y, b.r * (0.35 + 0.5 * a), 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    const grad = ctx.createRadialGradient(b.x - 3, b.y - 3.4, 1, b.x, b.y, b.r);
-    grad.addColorStop(0, '#FFFBC2'); grad.addColorStop(0.45, '#FFE100'); grad.addColorStop(1, '#E3B600');
-    ctx.save();
-    ctx.shadowColor = 'rgba(255,215,0,.9)'; ctx.shadowBlur = 12;
-    ctx.fillStyle = grad;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 2.4; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,.92)';
-    ctx.beginPath(); ctx.arc(b.x - 3, b.y - 3.4, 2.5, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  } else if (p.landT < 0.55) {
-    const a = Math.max(0, 1 - p.landT / 0.5);
-    ctx.globalAlpha = a;
-    ctx.fillStyle = '#FFE100'; ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r * (1 + p.landT * 0.5), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
-
-  // popups
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let i = 0; i < p.popups.length; i++) {
-    const q = p.popups[i];
-    const a = 1 - q.t / 0.8;
-    ctx.globalAlpha = Math.max(0, a);
-    ctx.font = "400 15px 'Jua', 'Pretendard', sans-serif";
-    ctx.lineWidth = 4; ctx.strokeStyle = '#FFFDF5'; ctx.lineJoin = 'round';
-    ctx.strokeText(q.text, q.x, q.y);
-    ctx.fillStyle = q.color;
-    ctx.fillText(q.text, q.x, q.y);
-  }
-  ctx.globalAlpha = 1;
-
-  // confetti
-  for (let i = 0; i < p.confetti.length; i++) {
-    const f = p.confetti[i];
-    const a = Math.max(0, Math.min(1, (f.life - f.t) / 0.5));
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.translate(f.x, f.y);
-    ctx.rotate(f.rot);
-    ctx.fillStyle = f.color;
-    ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
-    if (f.edge) { ctx.strokeStyle = 'rgba(26,24,21,.75)'; ctx.lineWidth = 1; ctx.strokeRect(-f.w / 2, -f.h / 2, f.w, f.h); }
-    ctx.restore();
-  }
-  ctx.globalAlpha = 1;
-
-  // idle hint ring around the ball
-  if (p.state === 'idle') {
-    const t = (p.time % 1.1) / 1.1;
-    ctx.save();
-    ctx.globalAlpha = 0.85 * (1 - t);
-    ctx.strokeStyle = '#1A1815'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(b.x, b.y, 9 + t * 16, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-  }
-
-  ctx.restore();
-}
-
-function bindPinballEvents() {
-  const launchBtn = document.getElementById('pb-launch');
-  if (!launchBtn) return;
-  launchBtn.addEventListener('click', function () { pinballLaunch(); });
-  document.getElementById('pb-canvas').addEventListener('click', function () {
-    if (pinball && pinball.state === 'idle') pinballLaunch();
-  });
-  document.getElementById('pb-again').addEventListener('click', function () {
-    sfx('click', 0.8);
-    pbResetRound();
-  });
-  document.getElementById('pb-report').addEventListener('click', function () {
-    sfx('click');
-    showResultScreen();
-  });
-  document.getElementById('pb-skip').addEventListener('click', function () {
-    sfx('click');
-    showResultScreen();
-  });
-  window.addEventListener('resize', function () {
-    if (game.currentScreen === 'screen-pinball') resizePinballCanvas();
-  });
-}
-
-/* ============================================================
    TIMER & END GAME
    ============================================================ */
 let lastTimerTs = Date.now();
@@ -4106,7 +3575,7 @@ function endGame(reason) {
   inspectState = null;
   document.getElementById('modal-root').innerHTML = '';
   game.doorOpen = { zone1: true, zone2: true };
-  showPinballStage();
+  showResultScreen();
 }
 
 /* ============================================================
@@ -4147,6 +3616,8 @@ function bindGlobalEvents() {
     openChecklist();
   });
   document.getElementById('btn-admin').addEventListener('click', function () { sfx('click'); openAdminGate(); });
+  const startAdminBtn = document.getElementById('btn-start-admin');
+  if (startAdminBtn) startAdminBtn.addEventListener('click', function () { sfx('click'); openAdminGate(); });
   document.getElementById('door-btn').addEventListener('click', function (e) {
     e.stopPropagation(); sfx('click'); openZoneDoor(game.currentZone);
   });
@@ -4167,7 +3638,6 @@ function initApp() {
   updateDateHud();
   updateStartMeta();
   bindGlobalEvents();
-  bindPinballEvents();
   updateHud();
   lastTimerTs = Date.now();
   setInterval(timerTick, 250);
