@@ -1260,7 +1260,7 @@
 
           <div class="hs-foot">
             <button type="button" class="hs-admin-link" id="btn-start-admin">⚙️ 교육 담당자 모드</button>
-            <p class="hs-note">※ 식자재·날짜·위생 기준은 메가MGC커피 교육용 <b>예시 데이터</b>이며,<br>⚙️ 교육 담당자 모드에서 실제 매장 SOP에 맞게 수정할 수 있습니다.</p>
+            <p class="hs-note">※ 식자재·날짜는 메가MGC커피 교육용 <b>예시 데이터</b>이며,<br>식품안전보관일은 <b>2026.01 ver 내규표</b> 기준입니다. ⚙️ 담당자 모드에서 수정할 수 있습니다.</p>
           </div>
         </div>
       </div>
@@ -1373,29 +1373,32 @@ const ZONES = [
 const ITEM_ICONS = {
   z1_milk: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 17 L24 7 L36 17 V41 a1.5 1.5 0 0 1 -1.5 1.5 H13.5 A1.5 1.5 0 0 1 12 41 Z" fill="#FFFFFF"/><path d="M12 17 H36 M24 7 V17" fill="none" stroke-width="2"/><rect x="17" y="25" width="14" height="11" rx="2.5" fill="#4A9FE8" stroke-width="2"/><path d="M20 31 q2 -1.6 4 0 q2 1.6 4 0" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></g></svg>',
   z1_cream: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="20" width="22" height="23" rx="3" fill="#FFFFFF"/><rect x="13" y="29" width="22" height="7" fill="#FFE100" stroke-width="2"/><path d="M17 20 C15 13 19 8 24 8 C29 8 33 13 31 20 Z" fill="#FFFDF5"/><path d="M20 17 C19 13 21.5 11 24 11 C26.5 11 29 13 28 17" fill="none" stroke-width="2"/><path d="M22 15.5 q2 2 4 0" fill="none" stroke-width="2"/><circle cx="24" cy="7.5" r="2.6" fill="#E53935" stroke-width="1.8"/></g></svg>',
-  z1_fruit: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="17" width="22" height="25" rx="5" fill="#FFD3DC"/><rect x="15" y="10" width="18" height="7" rx="2.5" fill="#FFE100"/><path d="M24 21 C29.5 21 32.5 25 31.5 30 C30.5 35 26.5 39 24 39 C21.5 39 17.5 35 16.5 30 C15.5 25 18.5 21 24 21 Z" fill="#E53935" stroke-width="2"/><path d="M20 22 L24 19 L28 22 L24 23.5 Z" fill="#2E9E5B" stroke-width="1.8"/><g fill="#FFF7DC" stroke="none"><circle cx="21" cy="27" r="1.1"/><circle cx="24" cy="30" r="1.1"/><circle cx="27" cy="27" r="1.1"/><circle cx="22.5" cy="33" r="1.1"/><circle cx="26" cy="33" r="1.1"/></g></g></svg>',
+  z1_fruit: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="17" width="22" height="25" rx="5" fill="#EDE6FF"/><rect x="15" y="10" width="18" height="7" rx="2.5" fill="#FFE100"/><path d="M24 21 C29.5 21 32.5 25 31.5 30 C30.5 35 26.5 39 24 39 C21.5 39 17.5 35 16.5 30 C15.5 25 18.5 21 24 21 Z" fill="#4C6FD8" stroke-width="2"/><path d="M20 22 L24 19 L28 22 L24 23.5 Z" fill="#2E7D4F" stroke-width="1.8"/><g fill="#E8F0FF" stroke="none"><circle cx="21" cy="27" r="1.1"/><circle cx="24" cy="30" r="1.1"/><circle cx="27" cy="27" r="1.1"/><circle cx="22.5" cy="33" r="1.1"/><circle cx="26" cy="33" r="1.1"/></g></g></svg>',
   z1_condensed: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="14" width="24" height="28" rx="3.5" fill="#EAF6FD"/><ellipse cx="24" cy="14.5" rx="12" ry="4.6" fill="#FFFFFF"/><path d="M12 24 H36 V34 H12 Z" fill="#4A9FE8" stroke-width="2"/><path d="M27 24 c0 4 -2 6 -2 7.5 a2.4 2.4 0 0 0 4.8 0 c0 -1.5 -2.8 -3.5 -2.8 -7.5 Z" fill="#FFFDF5" stroke-width="1.8"/><path d="M16 29 h5 M16 32 h3" fill="none" stroke="#FFFFFF" stroke-width="2"/></g></svg>',
   z1_citron: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="15" width="24" height="27" rx="6" fill="#FFE9A8"/><rect x="15" y="9" width="18" height="7" rx="2.5" fill="#2E9E5B"/><circle cx="24" cy="29" r="7.5" fill="#FFC81E" stroke-width="2.2"/><path d="M17.5 27 q2.5 -4 5.5 -4 q3 0 4.5 1.5 M21 25.5 q3 -1.5 5 0" fill="none" stroke-width="1.8"/><path d="M24 21.5 q1.5 -4.5 6 -5 q0 4.5 -6 5 Z" fill="#2E9E5B" stroke-width="1.8"/><path d="M19.5 30 q1.5 3.5 4.5 4.2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></g></svg>',
   z1_fruitslice: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="31" cy="25" r="12.5" fill="#FFE100"/><circle cx="31" cy="25" r="8.6" fill="#FFF6A6" stroke-width="1.8"/><path d="M31 16.4 V33.6 M22.4 25 H39.6 M24.9 18.9 L37.1 31.1 M37.1 18.9 L24.9 31.1" fill="none" stroke-width="1.4"/><circle cx="16" cy="20" r="11.5" fill="#FFB347"/><circle cx="16" cy="20" r="7.8" fill="#FF7B8A" stroke-width="1.8"/><path d="M16 12.2 V27.8 M8.2 20 H23.8 M10.5 14.5 L21.5 25.5 M21.5 14.5 L10.5 25.5" fill="none" stroke-width="1.4"/></g></svg>',
   z1_thawed_bakery: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="22" cy="40" rx="17" ry="4.5" fill="#EAF6FD"/><path d="M5 34 C6 23 15 16 22 16 C29 16 38 23 39 34 C35 36 31 33 29 30 C27 27.5 24.5 26.5 22 26.5 C19.5 26.5 17 27.5 15 30 C13 33 9 36 5 34 Z" fill="#E0A24A"/><path d="M15 30 C13 25 14 20 17 18 M22 26.5 V16.5 M29 30 C31 25 30 20 27 18" fill="none" stroke-width="2"/><circle cx="39" cy="11.5" r="6.6" fill="#FFFFFF"/><path d="M39 8 V11.6 L41.4 13" fill="none" stroke-width="1.8"/></g></svg>',
-  z2_strawberry: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M23 17 C32 17 37 22 36 29 C35 36 28 42 23 42 C18 42 11 36 10 29 C9 22 14 17 23 17 Z" fill="#E53935"/><path d="M15 17 L20 13 L23 16 L26 13 L31 17 L23 20 Z" fill="#2E9E5B" stroke-width="2"/><g fill="#FFF7DC" stroke="none"><circle cx="17" cy="25" r="1.3"/><circle cx="23" cy="28" r="1.3"/><circle cx="29" cy="25" r="1.3"/><circle cx="19" cy="32" r="1.3"/><circle cx="27" cy="32" r="1.3"/><circle cx="23" cy="37" r="1.3"/></g><g fill="none" stroke="#7CC4F2" stroke-width="1.9"><path d="M39 6 V16 M34 8.5 L44 13.5 M44 8.5 L34 13.5"/><path d="M7 35 V41 M4 36.5 L10 39.5 M10 36.5 L4 39.5"/></g></g></svg>',
-  z2_mango: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M23 12 C32 12 39 18 38 27 C37 36 30 42 22 42 C14 42 8 36 9 27 C10 18 15 12 23 12 Z" fill="#FFC107"/><path d="M15 17 C19 15 24 15 28 18" fill="none" stroke="#FFE082" stroke-width="2.6"/><path d="M29 13 Q31 7 37 6 Q37 12 31 15 Z" fill="#2E9E5B" stroke-width="2"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M8 8 V16 M4.5 10 L11.5 14 M11.5 10 L4.5 14"/><path d="M41 32 V39 M37.5 34 L44.5 37 M44.5 34 L37.5 37"/></g></g></svg>',
-  z2_cake: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="40.5" rx="18" ry="4" fill="#EAF6FD"/><rect x="9" y="25" width="30" height="14" rx="2" fill="#FFE1A8"/><rect x="9" y="18.5" width="30" height="8" rx="2" fill="#FFF7DC"/><path d="M9 18.5 q5 -3.5 10 0 q5 -3.5 10 0 q5 -3.5 10 0" fill="#FFFFFF" stroke-width="2"/><path d="M14 32 H34 M14 36 H26" fill="none" stroke="#E0B36A" stroke-width="1.8"/><circle cx="24" cy="12.5" r="4.4" fill="#E53935" stroke-width="2"/><path d="M21.5 10.5 L24 8.5 L26.5 10.5 Z" fill="#2E9E5B" stroke-width="1.4"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M41 10 V18 M37.5 12 L44.5 16 M44.5 12 L37.5 16"/></g></g></svg>',
+  z1_thawed_cake: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="40.5" rx="18" ry="4" fill="#EAF6FD"/><rect x="9" y="25" width="30" height="14" rx="2" fill="#FFE1A8"/><rect x="9" y="18.5" width="30" height="8" rx="2" fill="#FFF7DC"/><path d="M9 18.5 q5 -3.5 10 0 q5 -3.5 10 0 q5 -3.5 10 0" fill="#FFFFFF" stroke-width="2"/><path d="M14 32 H34 M14 36 H26" fill="none" stroke="#E0B36A" stroke-width="1.8"/><circle cx="24" cy="12.5" r="4.4" fill="#E53935" stroke-width="2"/><path d="M21.5 10.5 L24 8.5 L26.5 10.5 Z" fill="#2E9E5B" stroke-width="1.4"/><circle cx="39" cy="11.5" r="6.6" fill="#FFFFFF"/><path d="M39 8 V11.6 L41.4 13" fill="none" stroke-width="1.8"/></g></svg>',
+  z1_almond: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 17 L24 7 L36 17 V41 a1.5 1.5 0 0 1 -1.5 1.5 H13.5 A1.5 1.5 0 0 1 12 41 Z" fill="#FFFFFF"/><path d="M12 17 H36 M24 7 V17" fill="none" stroke-width="2"/><rect x="17" y="25" width="14" height="11" rx="2.5" fill="#D9B97A" stroke-width="2"/><ellipse cx="24" cy="30.5" rx="2.9" ry="4.3" fill="#8B5A2B" transform="rotate(20 24 30.5)"/></g></svg>',
+  z2_pearl_raw: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 14 H36 L39 20 V40 a2.5 2.5 0 0 1 -2.5 2.5 H11.5 A2.5 2.5 0 0 1 9 40 V20 Z" fill="#E9D9C4"/><path d="M13 14 H35" fill="none"/><path d="M12 20 H36" fill="none" stroke-width="2" stroke-dasharray="3 2.4"/><g fill="#2E2320" stroke-width="1.8"><circle cx="17" cy="27" r="3"/><circle cx="25" cy="31" r="3"/><circle cx="32" cy="26" r="3"/><circle cx="20" cy="36" r="2.8"/><circle cx="30" cy="37" r="2.8"/></g><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M40 5 V13 M36.2 6.9 L43.8 10.6 M43.8 6.9 L36.2 10.6"/></g></g></svg>',
+  z2_berrymix: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M23 17 C32 17 37 22 36 29 C35 36 28 42 23 42 C18 42 11 36 10 29 C9 22 14 17 23 17 Z" fill="#E53935"/><path d="M15 17 L20 13 L23 16 L26 13 L31 17 L23 20 Z" fill="#2E9E5B" stroke-width="2"/><g fill="#FFF7DC" stroke="none"><circle cx="17" cy="25" r="1.3"/><circle cx="23" cy="28" r="1.3"/><circle cx="29" cy="25" r="1.3"/><circle cx="19" cy="32" r="1.3"/><circle cx="27" cy="32" r="1.3"/><circle cx="23" cy="37" r="1.3"/></g><g fill="none" stroke="#7CC4F2" stroke-width="1.9"><path d="M39 6 V16 M34 8.5 L44 13.5 M44 8.5 L34 13.5"/><path d="M7 35 V41 M4 36.5 L10 39.5 M10 36.5 L4 39.5"/></g></g></svg>',
   z2_bakery: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M7 31 C8 20 17 14 24 14 C31 14 40 20 41 31 C37 33 33 30 31 27 C29 25 26.5 24 24 24 C21.5 24 19 25 17 27 C15 30 11 33 7 31 Z" fill="#E9A23B"/><path d="M17 27 C15 23 16 18 19 16 M24 24 V14.5 M31 27 C33 23 32 18 29 16" fill="none" stroke-width="2"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M39 5 V12 M35.5 6.8 L42.5 10.2 M42.5 6.8 L35.5 10.2"/></g></g></svg>',
-  z2_topping: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 13 H34 L38 20 V40 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 V20 Z" fill="#FFF3D6"/><path d="M14 13 H34" fill="none"/><path d="M13 20 H35" fill="none" stroke-width="2" stroke-dasharray="3 2.4"/><g fill="#6B4226" stroke-width="1.8"><circle cx="17" cy="25" r="2.6"/><circle cx="24" cy="28" r="2.6"/><circle cx="31" cy="25" r="2.6"/><circle cx="20" cy="34" r="2.6"/><circle cx="28" cy="35" r="2.6"/></g><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M40 31 V38 M36.5 33 L43.5 36 M43.5 33 L36.5 36"/></g></g></svg>',
+  z2_cake: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="40.5" rx="18" ry="4" fill="#EAF6FD"/><rect x="9" y="25" width="30" height="14" rx="2" fill="#FFE1A8"/><rect x="9" y="18.5" width="30" height="8" rx="2" fill="#FFF7DC"/><path d="M9 18.5 q5 -3.5 10 0 q5 -3.5 10 0 q5 -3.5 10 0" fill="#FFFFFF" stroke-width="2"/><path d="M14 32 H34 M14 36 H26" fill="none" stroke="#E0B36A" stroke-width="1.8"/><circle cx="24" cy="12.5" r="4.4" fill="#E53935" stroke-width="2"/><path d="M21.5 10.5 L24 8.5 L26.5 10.5 Z" fill="#2E9E5B" stroke-width="1.4"/><g fill="none" stroke="#4A9FE8" stroke-width="1.9"><path d="M41 10 V18 M37.5 12 L44.5 16 M44.5 12 L37.5 16"/></g></g></svg>',
+  z2_espresso_cube: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="20" width="19" height="19" rx="4" fill="#8B5A2B"/><path d="M11 25 L11 30 M14 24 L14 27" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><rect x="21" y="11" width="21" height="21" rx="4" fill="#6B4226" transform="rotate(8 31 21)"/><path d="M26 16 L26 22 M30 15 L30 19" fill="none" stroke="#FFFFFF" stroke-width="2.2" transform="rotate(8 31 21)"/></g></svg>',
   z2_ice: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="20" width="19" height="19" rx="4" fill="#D6F0FF"/><path d="M11 25 L11 30 M14 24 L14 27" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><rect x="21" y="11" width="21" height="21" rx="4" fill="#BFE3FA" transform="rotate(8 31 21)"/><path d="M26 16 L26 22 M30 15 L30 19" fill="none" stroke="#FFFFFF" stroke-width="2.2" transform="rotate(8 31 21)"/></g></svg>',
   z3_vanilla: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="16" width="17" height="27" rx="4" fill="#FFF3C9"/><rect x="27.5" y="10" width="6" height="7" fill="#FFF3C9" stroke-width="2.2"/><rect x="26" y="5.5" width="9" height="5" rx="2" fill="#FFE100"/><rect x="25" y="23" width="11" height="12" rx="2" fill="#FFFDF5" stroke-width="2"/><path d="M6.5 41 C9 30 17 21 29 15.5 C27 24 20 33 11.5 42 Z" fill="#5B3A22" stroke-width="2.2"/><path d="M10.5 37 C14 29 19 23 25 19.5" fill="none" stroke="#A9744A" stroke-width="1.6"/><g fill="#FFFFFF" stroke-width="1.8"><ellipse cx="12" cy="6.2" rx="2.9" ry="3.4"/><ellipse cx="7.4" cy="10" rx="2.9" ry="3.4"/><ellipse cx="16.6" cy="10" rx="2.9" ry="3.4"/><ellipse cx="9.3" cy="14.6" rx="2.9" ry="3.4"/><ellipse cx="14.7" cy="14.6" rx="2.9" ry="3.4"/></g><circle cx="12" cy="11.2" r="2.6" fill="#FFE100" stroke-width="1.8"/></g></svg>',
   z3_caramel: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="17" width="20" height="26" rx="4" fill="#C97B2E"/><path d="M19 17 L21 10 H27 L29 17 Z" fill="#E0A24A"/><rect x="20" y="5.5" width="8" height="5" rx="2" fill="#FFE100"/><rect x="17.5" y="24" width="13" height="11" rx="2.5" fill="#FFFDF5" stroke-width="2"/><path d="M20.5 30.5 q3.5 -4 7 0 q-3.5 3 -7 0 Z" fill="#C97B2E" stroke-width="1.8"/><path d="M10 34 q-3 3 -3 6 a3 3 0 0 0 6 0 q0 -3 -3 -6 Z" fill="#E0A24A" stroke-width="2"/></g></svg>',
   z3_powder: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="17" width="21" height="25" rx="4" fill="#6B4226"/><rect x="16" y="11" width="17" height="6.5" rx="2" fill="#FFE100"/><rect x="17.5" y="23" width="14" height="12" rx="2.5" fill="#F3E3CC" stroke-width="2"/><path d="M20 31 q4.5 -5 9 0 q-4.5 3.5 -9 0 Z" fill="#6B4226" stroke-width="1.8"/><path d="M35 9 q4 1 5 5" fill="none" stroke-width="2"/><ellipse cx="36" cy="8" rx="4" ry="2.6" fill="#C98B4B" transform="rotate(-28 36 8)"/></g></svg>',
   z3_topping: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 31 H39 C37 38 31 42 24 42 C17 42 11 38 9 31 Z" fill="#EAF6FD"/><path d="M13 31 C11 25 17 23 19.5 25.5 C19 19 29 19 28.5 25.5 C31 23 37 25 35 31 Z" fill="#FFFDF5"/><path d="M18 28.5 q6 -4 12 0 M20.5 24.5 q3.5 -2.5 7 0" fill="none" stroke-width="1.9"/><circle cx="24" cy="15.5" r="3.6" fill="#E53935" stroke-width="2"/></g></svg>',
-  z3_portion: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8 H28 V17 C31 20 32 23 32 27 V38 a4 4 0 0 1 -4 4 H20 a4 4 0 0 1 -4 -4 V27 C16 23 17 20 20 17 Z" fill="#FFFDF5"/><path d="M17.5 29 H30.5 V38 a3 3 0 0 1 -3 3 H20.5 a3 3 0 0 1 -3 -3 Z" fill="#FFC81E" stroke-width="2"/><rect x="19" y="4" width="10" height="4.5" rx="2" fill="#1A1815"/><path d="M19 23 H29" fill="none" stroke-width="1.8"/></g></svg>',
-  z3_pump: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8 H28 V14 H20 Z" fill="#D8D8D8" stroke-width="2.2"/><rect x="19" y="5" width="10" height="4" rx="2" fill="#1A1815"/><path d="M20 11 H10 a2 2 0 0 0 -2 2 V16 H20 Z" fill="#BDBDBD" stroke-width="2.2"/><rect x="16" y="18" width="16" height="8" rx="2.5" fill="#FFE100"/><rect x="22.5" y="26" width="3" height="17" fill="#EAF6FD" stroke-width="2"/><path d="M8 23 q3 3 3 6 a3 3 0 0 1 -6 0 q0 -3 3 -6 Z" fill="#C97B2E" stroke-width="2"/></g></svg>',
+  z3_coldbrew: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="16" width="16" height="26" rx="4.5" fill="#4E2F1B"/><rect x="20" y="9" width="8" height="7" fill="#4E2F1B" stroke-width="2.2"/><rect x="19" y="5" width="10" height="4.5" rx="2" fill="#FFE100"/><rect x="19.5" y="22" width="9" height="12" rx="2" fill="#FFFDF5" stroke-width="2"/><path d="M22 28 q2.2 -2.2 4 0 q-2.2 2 -4 0 Z" fill="#4E2F1B" stroke-width="1.6"/><rect x="33" y="29" width="9" height="9" rx="2" fill="#D6F0FF" stroke-width="1.8"/><path d="M35.5 31.5 V33.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></g></svg>',
+  z3_boiled_pearl: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><g fill="none" stroke="#A9A9A9" stroke-width="2"><path d="M17 16 q-2.5 -2.5 0 -5 q2.5 -2.5 0 -5"/><path d="M27 16 q-2.5 -2.5 0 -5 q2.5 -2.5 0 -5"/></g><path d="M8 26 H40 C38 35 31 41 24 41 C17 41 10 35 8 26 Z" fill="#EAF6FD"/><path d="M8 26 H40" fill="none"/><g fill="#2E2320" stroke-width="1.8"><circle cx="15" cy="24" r="3.2"/><circle cx="22" cy="22" r="3.2"/><circle cx="29" cy="22" r="3.2"/><circle cx="35" cy="24" r="3.2"/><circle cx="19" cy="27.5" r="2.8"/><circle cx="26" cy="27.5" r="2.8"/><circle cx="32" cy="27.5" r="2.8"/></g></g></svg>',
+  z3_pearl: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 16 H34 L32 39 a3 3 0 0 1 -3 3 H17 a3 3 0 0 1 -3 -3 Z" fill="#FFFDF5"/><rect x="12" y="11" width="24" height="6" rx="2.5" fill="#FFE100"/><path d="M17 22.5 H31" fill="none" stroke-width="1.8" stroke-dasharray="3 2.2"/><g fill="#2E2320" stroke-width="1.8"><circle cx="19" cy="33" r="2.8"/><circle cx="24" cy="30" r="2.8"/><circle cx="29" cy="33" r="2.8"/><circle cx="21.5" cy="37" r="2.6"/><circle cx="26.5" cy="37" r="2.6"/></g></g></svg>',
   z3_espresso: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 15 H35 V36 a5 5 0 0 1 -5 5 H18 a5 5 0 0 1 -5 -5 Z" fill="#FFFDF5"/><path d="M14.5 25 H33.5 V36 a3.5 3.5 0 0 1 -3.5 3.5 H18 a3.5 3.5 0 0 1 -3.5 -3.5 Z" fill="#4E2F1B" stroke-width="2"/><rect x="14.5" y="20.5" width="19" height="4.5" fill="#C98B4B" stroke-width="2"/><path d="M35 19 q7 0 7 7 q0 7 -7 7" fill="none"/><path d="M19 13 q-3 -3 0 -6 M26 13 q-3 -3 0 -6" fill="none" stroke="#A9A9A9" stroke-width="2"/></g></svg>',
   z4_beans: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 18 H32 L35 22 V40 a2.5 2.5 0 0 1 -2.5 2.5 H14.5 A2.5 2.5 0 0 1 12 40 V18 Z" fill="#C98B4B"/><path d="M12 18 L15 12 H29 L32 18" fill="#DDA96B" stroke-width="2.2"/><g transform="rotate(-20 22 29)"><ellipse cx="22" cy="29" rx="5" ry="7" fill="#6B4226" stroke-width="2"/><path d="M22 23 C19.5 27 24.5 31 22 35" fill="none" stroke="#FFF3D6" stroke-width="1.8"/></g><g transform="rotate(24 39 33)"><ellipse cx="39" cy="33" rx="4" ry="5.6" fill="#6B4226" stroke-width="2"/><path d="M39 28.5 C37.5 32 40.5 34 39 37.5" fill="none" stroke="#FFF3D6" stroke-width="1.5"/></g><g transform="rotate(-12 39 41)"><ellipse cx="39" cy="41" rx="3.4" ry="4.8" fill="#8B5A2B" stroke-width="1.8"/><path d="M39 37 C37.8 40 40.2 42 39 45" fill="none" stroke="#FFF3D6" stroke-width="1.4"/></g></g></svg>',
   z4_sauce: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="17" width="22" height="26" rx="4.5" fill="#4E2F1B"/><path d="M19 17 L21 10 H27 L29 17 Z" fill="#6B4226"/><rect x="20" y="5.5" width="8" height="5" rx="2" fill="#FFFDF5"/><rect x="16.5" y="24" width="15" height="11" rx="2.5" fill="#C98B4B" stroke-width="2"/><path d="M19.5 30 q4.5 -4.5 9 0 q-4.5 4 -9 0 Z" fill="#4E2F1B" stroke-width="1.8"/><path d="M36 20 q4 4 4 7 a4 4 0 0 1 -8 0 q0 -3 4 -7 Z" fill="#6B4226" stroke-width="2"/></g></svg>',
-  z4_jam: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="18" width="26" height="24" rx="5" fill="#C62828"/><rect x="14" y="11" width="20" height="7" rx="2.5" fill="#FFFDF5"/><path d="M15 11 q3 3 0 7 M22 11 V18 M29 11 q-3 3 0 7" fill="none" stroke="#E53935" stroke-width="2"/><rect x="15.5" y="25" width="17" height="12" rx="2.5" fill="#FFFDF5" stroke-width="2"/><path d="M24 27.5 C27 27.5 28.7 29.5 28.2 32 C27.7 34.5 25.7 36.5 24 36.5 C22.3 36.5 20.3 34.5 19.8 32 C19.3 29.5 21 27.5 24 27.5 Z" fill="#E53935" stroke-width="1.8"/><path d="M22 28 L24 26.5 L26 28 Z" fill="#2E9E5B" stroke-width="1.4"/></g></svg>',
-  z4_syrup: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 20 C13 17 15 15 18 15 H28 C31 15 33 17 33 20 V40 a3 3 0 0 1 -3 3 H16 a3 3 0 0 1 -3 -3 Z" fill="#FFF3C9"/><path d="M19 15 V9 H27 V15" fill="#FFF3C9"/><rect x="18" y="5" width="10" height="4.5" rx="2" fill="#FFE100"/><path d="M33 22 q6 0 6 7 q0 7 -6 7" fill="none"/><rect x="17.5" y="24" width="11" height="13" rx="2" fill="#FFFDF5" stroke-width="2"/><path d="M18.5 35 C20 28 24.5 24 29.5 21.5 C28.5 27 24.5 32 20 36.5 Z" fill="#5B3A22" stroke-width="2"/><g fill="#FFFFFF" stroke-width="1.6"><ellipse cx="37" cy="8.5" rx="2.5" ry="3"/><ellipse cx="33.4" cy="11.4" rx="2.5" ry="3"/><ellipse cx="40.6" cy="11.4" rx="2.5" ry="3"/></g><circle cx="37" cy="11.6" r="2.2" fill="#FFE100" stroke-width="1.6"/></g></svg>',
-  z4_cream: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="19" width="22" height="24" rx="2.5" fill="#E4F3FD"/><path d="M13 19 L24 8 L35 19 Z" fill="#FFFFFF"/><path d="M13 19 H35 M24 8 V19" fill="none" stroke-width="2"/><path d="M24 23 C29 28.5 31.5 32 31.5 35.5 C31.5 39.5 28 42 24 42 C20 42 16.5 39.5 16.5 35.5 C16.5 32 19 28.5 24 23 Z" fill="#BFE3FA" stroke-width="2"/><path d="M21 33 q3 -2.5 6 0" fill="none" stroke="#FFFFFF" stroke-width="2"/></g></svg>',
+  z4_honey: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="18" width="26" height="24" rx="5" fill="#F2B01E"/><rect x="14" y="11" width="20" height="7" rx="2.5" fill="#FFFDF5"/><path d="M15 11 q3 3 0 7 M22 11 V18 M29 11 q-3 3 0 7" fill="none" stroke="#F2B01E" stroke-width="2"/><rect x="15.5" y="25" width="17" height="12" rx="2.5" fill="#FFFDF5" stroke-width="2"/><path d="M24 27.5 C27 27.5 28.7 29.5 28.2 32 C27.7 34.5 25.7 36.5 24 36.5 C22.3 36.5 20.3 34.5 19.8 32 C19.3 29.5 21 27.5 24 27.5 Z" fill="#B86E00" stroke-width="1.8"/><circle cx="24" cy="31.5" r="1.7" fill="#FFE100" stroke-width="1.2"/></g></svg>',
+  z4_maple: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 20 C13 17 15 15 18 15 H28 C31 15 33 17 33 20 V40 a3 3 0 0 1 -3 3 H16 a3 3 0 0 1 -3 -3 Z" fill="#F7D9A0"/><path d="M19 15 V9 H27 V15" fill="#F7D9A0"/><rect x="18" y="5" width="10" height="4.5" rx="2" fill="#8B4A1E"/><path d="M33 22 q6 0 6 7 q0 7 -6 7" fill="none"/><rect x="17.5" y="24" width="11" height="13" rx="2" fill="#FFFDF5" stroke-width="2"/><path d="M18.5 35 C20 28 24.5 24 29.5 21.5 C28.5 27 24.5 32 20 36.5 Z" fill="#C25A1E" stroke-width="2"/></g></svg>',
+  z4_granola: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 13 H34 L38 20 V40 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 V20 Z" fill="#F3E3C8"/><path d="M14 13 H34" fill="none"/><path d="M13 20 H35" fill="none" stroke-width="2" stroke-dasharray="3 2.4"/><g fill="#C97B2E" stroke-width="1.8"><circle cx="17" cy="25" r="2.6"/><circle cx="24" cy="28" r="2.6"/><circle cx="31" cy="25" r="2.6"/><circle cx="20" cy="34" r="2.6"/><circle cx="28" cy="35" r="2.6"/></g><g fill="#E53935" stroke-width="1.4"><circle cx="21" cy="26" r="1.8"/><circle cx="26.5" cy="32" r="1.8"/><circle cx="14.5" cy="33" r="1.6"/></g></g></svg>',
   z4_box: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke="#1A1815" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="24,8 42,16 24,24 6,16" fill="#F0DDBC"/><polygon points="6,16 24,24 24,42 6,34" fill="#E0C79A"/><polygon points="42,16 24,24 24,42 42,34" fill="#C9A878"/><path d="M24 8 V24" stroke="#FFE100" stroke-width="3.6"/><path d="M24 24 V42" stroke="#FFE100" stroke-width="3.6"/><polygon points="24,8 42,16 24,24 6,16" fill="none"/></g></svg>'
 };
 function itemIconHtml(it) {
@@ -1410,7 +1413,8 @@ function itemIconHtml(it) {
 const ZONE_SLOTS = {
   zone1: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
-    s4: { x: 625, y: 415 }, s5: { x: 435, y: 555 }, s6: { x: 440, y: 155 }, s7: { x: 250, y: 555 }
+    s4: { x: 625, y: 415 }, s5: { x: 435, y: 555 }, s6: { x: 440, y: 155 }, s7: { x: 250, y: 555 },
+    s8: { x: 625, y: 555 }, s9: { x: 440, y: 375 }
   },
   zone2: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
@@ -1418,7 +1422,8 @@ const ZONE_SLOTS = {
   },
   zone3: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
-    s4: { x: 625, y: 415 }, s5: { x: 250, y: 505 }, s6: { x: 625, y: 570 }, s7: { x: 440, y: 285 }
+    s4: { x: 625, y: 415 }, s5: { x: 250, y: 505 }, s6: { x: 625, y: 570 }, s7: { x: 440, y: 285 },
+    s8: { x: 435, y: 555 }
   },
   zone4: {
     s1: { x: 250, y: 175 }, s2: { x: 625, y: 240 }, s3: { x: 250, y: 350 },
@@ -1470,10 +1475,10 @@ const REASONS = {
     guide: '벽·바닥에서 15cm 이상 이격된 보관 선반으로 이동합니다.'
   },
   wrong_storage: {
-    label: '잘못된 보관 상태', icon: '🌡️', action: 'storage_fix',
-    actionName: '❄️ 냉장 보관대(0~5°C)로 이동',
-    feedback: '제품에 맞는 보관 온도·장소를 지켜야 변질과 식중독을 예방할 수 있습니다. 냉장 보관이 필요한 제품은 바로 냉장 보관대에, 원두 같은 건식 자재는 건조한 지정 보관 위치에 보관해야 합니다.',
-    guide: '제품 특성에 맞는 보관 장소(냉장 보관대 0~5°C)로 즉시 이동합니다.'
+    label: '보관 기준 위반 (온도·장소)', icon: '🌡️', action: 'storage_fix',
+    actionName: '❄️ 제품에 맞는 보관 위치로 이동',
+    feedback: '식자재는 식품안전보관일 내규의 보관 방법을 지켜야 합니다. 냉장 0~10℃ / 냉동 -18℃ 이하 / 실온 1~35℃ / 상온 15~25℃ 기준에 맞는 곳에 보관하고, 해동은 반드시 냉장고에서 합니다. 제품 재냉동과 쇼케이스 해동은 금지입니다(단, 타피오카 펄은 상온 해동).',
+    guide: '제품에 맞는 보관 위치(냉장·냉동·실온·상온)로 즉시 이동합니다.'
   },
   utensil_contamination: {
     label: '물기 묻은 수저 보관·사용 (곰팡이 우려)', icon: '🥄', action: 'utensil_fix',
@@ -1490,23 +1495,34 @@ const ACTION_MECHANICS = {
   reseal: { name: '제품 상태 확인 후 밀봉 재보관', target: 'choice', prompt: '밀폐 상태가 불량합니다. 올바른 조치를 선택하세요.' },
   clean_replace: { name: '분리·세척 또는 교체', target: 'choice', prompt: '시럽 펌프가 오염되었습니다. 올바른 조치를 선택하세요.' },
   move_shelf: { name: '이격 보관 선반으로 이동', target: 'shelf', targetIcon: '🗄️', targetLabel: '이격 보관 선반', targetSub: '드래그 또는 탭해서 이동', prompt: '바닥에 직접 적재된 식자재입니다. 🗄️ 이격 보관 선반으로 옮기세요.' },
-  storage_fix: { name: '제품에 맞는 보관 위치로 이동', target: 'fridge', targetIcon: '❄️', targetLabel: '냉장 보관대', targetSub: '드래그 또는 탭해서 이동', prompt: '냉장 보관이 필요한 제품입니다. ❄️ 냉장 보관대(0~5°C)로 옮기세요.' },
+  storage_fix: { name: '제품에 맞는 보관 위치로 이동', target: 'fridge', targetIcon: '❄️', targetLabel: '냉장 보관대', targetSub: '드래그 또는 탭해서 이동', prompt: '냉장 보관(0~10℃)이 필요한 제품입니다. ❄️ 냉장 보관대(0~10℃)로 옮기세요.' },
   utensil_fix: { name: '수저 분리·교체 및 상태 확인', target: 'choice', prompt: '유자청 통에 물기 묻은 수저가 보관되어 있습니다. 올바른 조치를 선택하세요.' }
 };
 
-// 상온·건조 보관이 필요한 품목(원두 등)이 잘못 놓였을 때의 이동 목적지
+// 내규 보관 유형별 이동 목적지 — 잘못 놓인 제품을 '제품에 맞는 보관 위치'로 옮긴다
 const DRY_STORAGE_MECH = {
   name: '제품에 맞는 보관 위치로 이동', target: 'dry_shelf', targetIcon: '🗄️', targetLabel: '건조 보관 선반',
   targetSub: '드래그 또는 탭해서 이동',
-  prompt: '상온·건조 보관이 필요한 제품입니다. 🗄️ 건조한 지정 보관 위치(선반)로 옮기세요.'
+  prompt: '건조 보관이 필요한 제품입니다. 🗄️ 건조한 지정 보관 위치(선반)로 옮기세요.'
 };
+const STORAGE_MECHS = {
+  '냉장': { name: '제품에 맞는 보관 위치로 이동', target: 'fridge', targetIcon: '❄️', targetLabel: '냉장 보관대', targetSub: '드래그 또는 탭해서 이동', prompt: '냉장 보관(0~10℃)이 필요한 제품입니다. ❄️ 냉장 보관대(0~10℃)로 옮기세요.' },
+  '냉동': { name: '제품에 맞는 보관 위치로 이동', target: 'freezer', targetIcon: '🧊', targetLabel: '냉동 보관대', targetSub: '드래그 또는 탭해서 이동', prompt: '냉동 보관(-18℃ 이하)이 필요한 제품입니다. 🧊 냉동 보관대(-18℃ 이하)로 옮기세요.' },
+  '실온': { name: '제품에 맞는 보관 위치로 이동', target: 'room_shelf', targetIcon: '🗄️', targetLabel: '실온 보관 선반', targetSub: '드래그 또는 탭해서 이동', prompt: '실온 보관(1~35℃)이 필요한 제품입니다. 🗄️ 실온 보관 선반(1~35℃)으로 옮기세요.' },
+  '상온': { name: '제품에 맞는 보관 위치로 이동', target: 'ambient_shelf', targetIcon: '🗄️', targetLabel: '상온 보관 선반', targetSub: '드래그 또는 탭해서 이동', prompt: '상온 보관(15~25℃)이 필요한 제품입니다. 🗄️ 상온 보관 선반(15~25℃)으로 옮기세요.' }
+};
+const DRAG_TARGETS = ['bin', 'shelf', 'fridge', 'dry_shelf', 'freezer', 'room_shelf', 'ambient_shelf'];
 function mechanicFor(item, reasonId) {
   const reasonObj = REASONS[reasonId] || REASONS.expired_consumption;
   const mech = ACTION_MECHANICS[reasonObj.action];
   if (!mech) return mech;
   if (reasonObj.action === 'storage_fix' && item) {
+    const type = item.reg && item.reg.type ? item.reg.type : '';
+    if (type && STORAGE_MECHS[type]) return STORAGE_MECHS[type];
     const st = String(item.storage || '');
-    if (st.indexOf('냉장') < 0) return DRY_STORAGE_MECH;
+    if (st.indexOf('냉동') >= 0) return STORAGE_MECHS['냉동'];
+    if (st.indexOf('냉장') >= 0) return STORAGE_MECHS['냉장'];
+    return DRY_STORAGE_MECH;
   }
   return mech;
 }
@@ -1542,141 +1558,659 @@ const ACTION_CHOICES = {
   ]
 };
 
-function makeBaseItem(id, zone, slot, name, short, emoji, storage, rd, ed, od, pd, olderLabel, olderLotIn, note) {
+function dateShift(days) {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function dateAddDays(ymd, days) {
+  const p = String(ymd).split('-');
+  const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
+  d.setDate(d.getDate() + days);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function dateAddMonths(ymd, months) {
+  const p = String(ymd).split('-');
+  const y = Number(p[0]), m = Number(p[1]) - 1 + months, day = Number(p[2]);
+  const last = new Date(y, m + 1, 0).getDate();
+  const d = new Date(y, m, Math.min(day, last), 12, 0, 0);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function mdOf(ymd) {
+  if (!isYMD(ymd)) return fmtDate(ymd);
+  return Number(ymd.slice(5, 7)) + '.' + ymd.slice(8, 10);
+}
+
+function makeBaseItem(id, zone, slot, name, short, emoji, storage, rd, ed, od, pd, olderLabel, olderLotIn, note, reg) {
   return {
     id: id, zone: zone, slot: slot, name: name, short: short, emoji: emoji,
     storage: storage, receivedDate: rd, expiryDate: ed, openedDate: od,
     portionDate: pd,
+    safeDays: reg ? reg.safe : '내규표 외',
+    storageType: reg ? reg.type : '',
     labelStatus: 'ok', seal: 'ok', placement: 'normal',
     note: note || '라벨 선명 · 보관 상태 양호',
+    reg: reg || null,
     olderLot: { label: olderLabel, emoji: emoji, lotIn: olderLotIn }
   };
 }
 
+// 2026.01 ver 메가MGC커피 식품안전보관일 내규표 한 줄을 그대로 옮긴 기준 정보
+function regInfo(sheet, name, klass, safe, type, temp, note, safeShort) {
+  return {
+    sheet: sheet, name: name, klass: klass, safe: safe, type: type, temp: temp || '',
+    note: note || '', safeShort: safeShort || (klass + ' ' + safe)
+  };
+}
+
 function buildDefaultModule() {
-  const items = [
-    // ZONE 01 냉장고
-    makeBaseItem('z1_milk', 'zone1', 's1', '우유 1L', '우유 1L', '🥛', '냉장 보관 (0~5°C)', '2026-12-15', '2026-12-24', '2026-12-17', '해당 없음', '우유 1L (이전 입고분)', '2026-12-08'),
-    makeBaseItem('z1_cream', 'zone1', 's2', '휘핑크림 1L', '휘핑크림', '🍦', '냉장 보관 (0~5°C)', '2026-12-14', '2026-12-23', '2026-12-16', '해당 없음', '휘핑크림 1L (이전 입고분)', '2026-12-07'),
-    makeBaseItem('z1_fruit', 'zone1', 's3', '딸기 과일 베이스', '딸기 베이스', '🍓', '냉장 보관 (0~5°C)', '2026-12-14', '2026-12-25', '2026-12-15', '2026-12-16', '딸기 베이스 (이전 소분분)', '2026-12-09'),
-    makeBaseItem('z1_condensed', 'zone1', 's4', '개봉 가당연유 1kg', '가당연유', '🍮', '냉장 보관 (0~5°C)', '2026-12-12', '2026-12-26', '2026-12-16', '해당 없음', '가당연유 (이전 개봉분)', '2026-12-05'),
-    makeBaseItem('z1_citron', 'zone1', 's5', '소분 유자청 1kg', '유자청', '🍋', '냉장 보관 (0~5°C)', '2026-12-15', '2026-12-24', '2026-12-16', '2026-12-17', '유자청 (이전 소분분)', '2026-12-10'),
-    makeBaseItem('z1_fruitslice', 'zone1', 's6', '생과일 슬라이스 (자몽·레몬)', '생과일 슬라이스', '🍊', '냉장 보관 (0~5°C) · 내부 안전보관일 3일', '2026-12-16', '2026-12-19', '2026-12-16', '해당 없음', '생과일 슬라이스 (이전 준비분)', '2026-12-13', '12.16 준비 · 내부 안전보관일 3일(→ 12.19까지) · 냉장 보관 양호'),
-    makeBaseItem('z1_thawed_bakery', 'zone1', 's7', '해동 베이커리', '해동 베이커리', '🥐', '냉장 보관 (0~5°C) · 해동 후 1일 이내', '2026-12-17', '2026-12-18', '해당 없음', '해당 없음', '해동 베이커리 (이전 해동분)', '2026-12-16', '2026.12.18 해동 · 해동 후 1일(하루) 이내 사용'),
-    // ZONE 02 냉동고
-    makeBaseItem('z2_strawberry', 'zone2', 's1', '냉동 딸기', '냉동 딸기', '🍓', '냉동 보관 (-18°C 이하)', '2026-12-13', '2026-12-30', '2026-12-14', '2026-12-15', '냉동 딸기 (이전 입고분)', '2026-12-02'),
-    makeBaseItem('z2_mango', 'zone2', 's2', '냉동 망고', '냉동 망고', '🥭', '냉동 보관 (-18°C 이하)', '2026-12-10', '2026-12-29', '2026-12-11', '2026-12-12', '냉동 망고 (이전 입고분)', '2026-12-04'),
-    makeBaseItem('z2_cake', 'zone2', 's3', '냉동 케이크', '케이크', '🎂', '냉동 보관 (-18°C 이하)', '2026-12-13', '2026-12-28', '미개봉', '해당 없음', '냉동 케이크 (이전 입고분)', '2026-12-01'),
-    makeBaseItem('z2_bakery', 'zone2', 's4', '냉동 크루아상', '크루아상', '🥐', '냉동 보관 (-18°C 이하)', '2026-12-09', '2026-12-27', '2026-12-10', '2026-12-11', '냉동 크루아상 (이전 입고분)', '2026-12-03'),
-    makeBaseItem('z2_topping', 'zone2', 's5', '소분 냉동 토핑', '냉동 토핑', '🍫', '냉동 보관 (-18°C 이하)', '2026-12-14', '2026-12-29', '2026-12-15', '2026-12-16', '소분 냉동 토핑 (이전 소분분)', '2026-12-08'),
-    makeBaseItem('z2_ice', 'zone2', 's6', '식용 얼음', '식용 얼음', '🧊', '냉동 보관 (-18°C 이하)', '2026-12-17', '2026-12-24', '해당 없음', '해당 없음', '식용 얼음 (이전 입고분)', '2026-12-10', '뚜껑 닫힘 · 전용 보관함 양호'),
-    // ZONE 03 음료 제조 공간
-    makeBaseItem('z3_vanilla', 'zone3', 's1', '바닐라 시럽', '바닐라 시럽', '🍯', '상온 보관 (직사광선 피함)', '2026-12-01', '2026-12-30', '2026-12-05', '해당 없음', '바닐라 시럽 (이전 개봉분)', '2026-11-20'),
-    makeBaseItem('z3_caramel', 'zone3', 's2', '카라멜 시럽', '카라멜 시럽', '🍮', '상온 보관 (직사광선 피함)', '2026-12-02', '2026-12-30', '2026-12-06', '해당 없음', '카라멜 시럽 (이전 개봉분)', '2026-11-22'),
-    makeBaseItem('z3_powder', 'zone3', 's3', '초코 파우더', '초코 파우더', '🫙', '상온 보관 (건조·밀폐)', '2026-12-03', '2026-12-31', '2026-12-08', '해당 없음', '초코 파우더 (이전 개봉분)', '2026-11-25'),
-    makeBaseItem('z3_topping', 'zone3', 's4', '휘핑크림 토핑', '휘핑크림 토핑', '🍦', '냉장 보관 (0~5°C)', '2026-12-14', '2026-12-28', '2026-12-15', '해당 없음', '휘핑크림 토핑 (이전 개봉분)', '2026-12-05'),
-    makeBaseItem('z3_portion', 'zone3', 's5', '소분 시럽 용기', '소분 용기', '🥛', '상온 보관 (직사광선 피함)', '2026-12-14', '2026-12-29', '2026-12-15', '2026-12-16', '소분 시럽 용기 (이전 소분분)', '2026-12-08'),
-    makeBaseItem('z3_pump', 'zone3', 's6', '시럽 펌프 (카라멜 전용)', '시럽 펌프', '🔧', '상온 보관 · 전용 거치대', '2026-12-16', '해당 없음', '해당 없음', '해당 없음', '시럽 펌프 (이전 교체품)', '2026-12-02', '세척·건조 완료 · 전용 거치대 보관'),
-    makeBaseItem('z3_espresso', 'zone3', 's7', '에스프레소 추출액', '에스프레소', '☕', '냉장 보관 (0~5°C) · 당일 폐기', '', '2026-12-18', '해당 없음', '해당 없음', '에스프레소 추출액 (전일 추출분)', '2026-12-17', '오늘(12.18) 추출 · 에스프레소는 당일 폐기 원칙'),
-    // ZONE 04 식자재 창고
-    makeBaseItem('z4_beans', 'zone4', 's1', '원두 1kg', '원두 1kg', '☕', '상온 건조 보관 (직사광선·습기 피함) · 지정 선반', '2026-12-05', '2027-01-15', '미개봉', '해당 없음', '원두 1kg (이전 입고분)', '2026-12-02'),
-    makeBaseItem('z4_sauce', 'zone4', 's2', '초코 소스 2kg', '초코 소스', '🍫', '상온 보관 (직사광선 피함) · 선반', '2026-12-01', '2026-12-28', '미개봉', '해당 없음', '초코 소스 2kg (이전 입고분)', '2026-11-28'),
-    makeBaseItem('z4_jam', 'zone4', 's3', '딸기 잼 2kg', '딸기 잼', '🍓', '상온 보관 (직사광선 피함) · 선반', '2026-12-03', '2027-01-20', '미개봉', '해당 없음', '딸기 잼 2kg (이전 입고분)', '2026-11-25'),
-    makeBaseItem('z4_syrup', 'zone4', 's4', '바닐라 시럽 2L', '바닐라 시럽', '🍯', '상온 보관 (직사광선 피함) · 선반', '2026-12-02', '2027-01-10', '미개봉', '해당 없음', '바닐라 시럽 2L (이전 입고분)', '2026-12-01'),
-    makeBaseItem('z4_cream', 'zone4', 's5', '액상 휘핑 베이스 1L', '휘핑 베이스', '🧴', '상온 보관 (미개봉)', '2026-12-16', '2026-12-25', '미개봉', '해당 없음', '액상 휘핑 베이스 (이전 입고분)', '2026-12-05'),
-    makeBaseItem('z4_box', 'zone4', 's6', '미개봉 식자재 박스', '식자재 박스', '📦', '상온 보관 · 이격 선반', '2026-12-10', '2027-01-30', '미개봉', '해당 없음', '식자재 박스 (이전 입고분)', '2026-12-01')
-  ];
-  // 해동·추출 품목 전용 날짜 필드
-  items.forEach(function (it) {
-    if (it.id === 'z1_thawed_bakery') it.thawedDate = '2026-12-18';
-    if (it.id === 'z3_espresso') it.extractedDate = '2026-12-18';
-  });
+  const items = [];
+  const cases = [];
+  const add = function (it) { items.push(it); return it; };
+  const TODAY = todayYMD();
+  const SHEET_D = '음료/디저트 자재';
+  const SHEET_B = '베이커리 자재';
 
   const mk = function (id, itemId, reason, overrides, extraFeedback, customGuide, actionText) {
     const r = REASONS[reason];
-    return {
+    const c = {
       id: id, itemId: itemId, reason: reason, overrides: overrides || {},
       actionText: actionText || r.actionName,
       feedback: r.feedback + (extraFeedback ? ' ' + extraFeedback : ''),
       guide: customGuide || r.guide
     };
+    cases.push(c); return c;
   };
 
-  const cases = [
-    // ZONE 01 냉장고
-    mk('c_milk_expiry', 'z1_milk', 'expired_consumption', { receivedDate: '2026-12-10', openedDate: '미개봉', expiryDate: '2026-12-17', note: '라벨 유통기한 2026.12.17 · 오늘 2026.12.18 기준 경과' }, '유통기한이 지난 우유 제품은 냄새·색 변화가 없어도 폐기합니다.', '유통기한 경과 우유는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.'),
-    mk('c_milk_open_expiry', 'z1_milk', 'expired_consumption', { receivedDate: '2026-12-08', openedDate: '2026-12-10', expiryDate: '2026-12-15', note: '개봉 후 유통기한 2026.12.15 경과' }, '개봉한 우유는 냉장 보관해도 유통기한을 꼭 확인합니다.', '유통기한이 지난 우유는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.'),
-    mk('c_cream_open_expiry', 'z1_cream', 'expired_consumption', { receivedDate: '2026-12-09', openedDate: '2026-12-11', expiryDate: '2026-12-17', note: '개봉 후 소비기한 2026.12.17 경과' }, '휘핑크림은 개봉 후 빠르게 변질되므로 소비기한을 꼭 확인합니다.'),
-    mk('c_cream_seal', 'z1_cream', 'seal_bad', { seal: 'loose', note: '뚜껑 나사산이 비뚜러져 완전히 닫히지 않음' }),
-    mk('c_fruit_portion_expiry', 'z1_fruit', 'expired_consumption', { receivedDate: '2026-12-09', openedDate: '2026-12-10', portionDate: '2026-12-11', expiryDate: '2026-12-14', note: '소분 후 소비기한 2026.12.14 경과' }, '과일 베이스는 소분 후 새 소비기한을 라벨에 적어 관리합니다.'),
-    mk('c_fruit_label', 'z1_fruit', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분 용기에 소분일·소비기한 라벨 없음' }),
-    mk('c_condensed_label', 'z1_condensed', 'missing_label', { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미표기' }),
-    mk('c_condensed_seal', 'z1_condensed', 'seal_bad', { seal: 'loose', note: '연유 용기 뚜껑이 완전히 닫히지 않음' }),
-    mk('c_citron_label', 'z1_citron', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분일·소비기한 라벨 미표기' }),
-    mk('c_citron_portion_expiry', 'z1_citron', 'expired_consumption', { receivedDate: '2026-12-10', openedDate: '2026-12-11', portionDate: '2026-12-12', expiryDate: '2026-12-15', note: '소분 후 소비기한 2026.12.15 경과' }),
-    mk('c_citron_spoon_jar', 'z1_citron', 'utensil_contamination', { seal: 'utensil', note: '유자청 통 안에 물기 묻은 수저가 꽂힌 채 보관됨 · 곰팡이 우려' }, '유자청은 수분이 적어 곰팡이가 생기기 쉬우므로 수저를 통 안에 넣어 보관하지 않습니다.'),
-    mk('c_citron_wet_spoon', 'z1_citron', 'utensil_contamination', { seal: 'utensil', note: '물기 묻은 수저로 유자청을 덜어 사용함 · 남은 물기로 곰팡이 우려' }, '유자청을 덜 때는 항상 깨끗하고 마른 수저를 사용합니다.'),
-    mk('c_fruitslice_expiry', 'z1_fruitslice', 'expired_consumption', { receivedDate: '2026-12-14', openedDate: '2026-12-14', expiryDate: '2026-12-17', note: '12.14 준비 · 내부 안전보관일 3일(→ 12.17까지) 경과 · 폐기 대상' }, '생과일 슬라이스(자몽·레몬)는 내부 안전보관일 3일이 지나면 즉시 폐기합니다.', '내부 안전보관일 3일이 지난 생과일 슬라이스는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.'),
-    mk('c_fruitslice_label', 'z1_fruitslice', 'missing_label', { openedDate: '', labelStatus: 'missing', note: '생과일 슬라이스 용기 라벨 미부착 (준비일·소비기한 확인 불가)' }),
-    mk('c_fruitslice_seal', 'z1_fruitslice', 'seal_bad', { seal: 'loose', note: '랩이 벗겨져 단면이 마르고 냄새·이물에 노출됨' }),
-    mk('c_thawed_expiry', 'z1_thawed_bakery', 'expired_consumption', { thawedDate: '2026-12-17', expiryDate: '2026-12-17', note: '2026.12.17 해동 · 해동 후 1일(하루) 경과 · 오늘 폐기 대상' }, '해동한 베이커리는 해동 후 1일(하루)까지만 사용하고, 하루가 지나면 즉시 폐기합니다.', '해동 후 1일이 지난 베이커리는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.'),
-    mk('c_thawed_label', 'z1_thawed_bakery', 'missing_label', { thawedDate: '', openedDate: '', labelStatus: 'missing', note: '해동일·소비기한 라벨 미부착 (언제 해동했는지 확인 불가)' }),
-    mk('c_thawed_seal', 'z1_thawed_bakery', 'seal_bad', { seal: 'loose', note: '포장 봉지가 열려 있어 베이커리가 마르고 이물에 노출됨' }),
-    // ZONE 02 냉동고
-    mk('c_straw_label', 'z2_strawberry', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' }),
-    mk('c_straw_portion_expiry', 'z2_strawberry', 'expired_consumption', { receivedDate: '2026-12-05', openedDate: '2026-12-06', portionDate: '2026-12-07', expiryDate: '2026-12-14', note: '소분 후 소비기한 2026.12.14 경과' }),
-    mk('c_straw_fifo', 'z2_strawberry', 'fifo', { receivedDate: '2026-12-15', openedDate: '미개봉', portionDate: '해당 없음', placement: 'fifo_violation', lotIn: '2026-12-15', swapLabel: '냉동 딸기 (이전 입고분)', swapEmoji: '🍓', swapLotIn: '2026-12-02', note: '신규 입고분(12.15)이 앞쪽 우선 사용 위치에 배치됨' }),
-    mk('c_mango_seal', 'z2_mango', 'seal_bad', { seal: 'loose', note: '지퍼백 밀봉면에 결로가 차고 입구가 벌어짐' }),
-    mk('c_mango_fifo', 'z2_mango', 'fifo', { receivedDate: '2026-12-17', openedDate: '미개봉', portionDate: '해당 없음', placement: 'fifo_violation', lotIn: '2026-12-17', swapLabel: '냉동 망고 (이전 입고분)', swapEmoji: '🥭', swapLotIn: '2026-12-04', note: '신규 입고분(12.17)이 앞쪽 우선 사용 위치에 배치됨' }, '냉동 과일도 입고 순서대로 앞쪽에서부터 꺼내 써야 합니다.'),
-    mk('c_cake_expiry', 'z2_cake', 'expired_consumption', { receivedDate: '2026-12-01', expiryDate: '2026-12-16', note: '소비기한 2026.12.16 경과' }),
-    mk('c_bakery_fifo', 'z2_bakery', 'fifo', { receivedDate: '2026-12-16', openedDate: '미개봉', portionDate: '해당 없음', placement: 'fifo_violation', lotIn: '2026-12-16', swapLabel: '냉동 크루아상 (이전 입고분)', swapEmoji: '🥐', swapLotIn: '2026-12-03', note: '신규 입고분(12.16)이 앞쪽에, 이전 입고분(12.03)이 뒤쪽에 배치됨' }),
-    mk('c_bakery_seal', 'z2_bakery', 'seal_bad', { seal: 'loose', note: '포장 봉지가 찢어져 밀봉되지 않음' }),
-    mk('c_topping_label', 'z2_topping', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분 용기 라벨 미부착' }),
-    mk('c_topping_portion_expiry', 'z2_topping', 'expired_consumption', { receivedDate: '2026-12-06', openedDate: '2026-12-07', portionDate: '2026-12-08', expiryDate: '2026-12-15', note: '소분 후 소비기한 2026.12.15 경과' }),
-    mk('c_ice_seal', 'z2_ice', 'seal_bad', { seal: 'loose', note: '얼음 보관함 뚜껑이 열린 채 방치되어 이물·냄새 노출 위험' }, '식용 얼음은 밀폐 보관해야 이물과 냄새가 배지 않습니다.'),
-    // ZONE 03 음료 제조 공간
-    mk('c_vanilla_open_expiry', 'z3_vanilla', 'expired_consumption', { receivedDate: '2026-11-12', openedDate: '2026-11-15', expiryDate: '2026-12-16', note: '개봉 후 소비기한 2026.12.16 경과' }, '시럽류도 개봉 후에는 소비기한을 꼭 확인합니다.'),
-    mk('c_vanilla_label', 'z3_vanilla', 'missing_label', { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 관리 라벨 미부착' }),
-    mk('c_caramel_open_expiry', 'z3_caramel', 'expired_consumption', { receivedDate: '2026-11-18', openedDate: '2026-11-20', expiryDate: '2026-12-17', note: '개봉 후 소비기한 2026.12.17 경과' }),
-    mk('c_caramel_label', 'z3_caramel', 'missing_label', { openedDate: '', labelStatus: 'missing', note: '관리 라벨 미부착 (개봉일·소비기한 확인 불가)' }),
-    mk('c_powder_seal', 'z3_powder', 'seal_bad', { seal: 'loose', note: '용기 뚜껑 잠금쇠가 채워지지 않아 공기가 유입됨' }),
-    mk('c_powder_open_expiry', 'z3_powder', 'expired_consumption', { receivedDate: '2026-11-08', openedDate: '2026-11-10', expiryDate: '2026-12-14', note: '개봉 후 소비기한 2026.12.14 경과' }),
-    mk('c_ztop_open_expiry', 'z3_topping', 'expired_consumption', { receivedDate: '2026-12-08', openedDate: '2026-12-10', expiryDate: '2026-12-17', note: '개봉 후 소비기한 2026.12.17 경과' }),
-    mk('c_ztop_seal', 'z3_topping', 'seal_bad', { seal: 'loose', note: '용기 뚜껑이 완전히 닫히지 않음' }),
-    mk('c_portion_label', 'z3_portion', 'missing_label', { portionDate: '', labelStatus: 'missing', note: '소분 용기 관리 라벨 미부착' }),
-    mk('c_portion_expiry', 'z3_portion', 'expired_consumption', { receivedDate: '2026-12-09', openedDate: '2026-12-10', portionDate: '2026-12-11', expiryDate: '2026-12-15', note: '소분 후 소비기한 2026.12.15 경과' }),
-    mk('c_pump_dirty', 'z3_pump', 'contaminated_pump', { seal: 'dirty', note: '펌프 입구와 노즐에 시럽 잔여물·먼지가 엉겨 붙음' }, '시럽 펌프는 매일 분해 세척하거나 오염 시 즉시 교체합니다.'),
-    mk('c_espresso_dayold', 'z3_espresso', 'expired_consumption', { extractedDate: '2026-12-17', expiryDate: '2026-12-17', note: '전일(12.17) 추출분 보관 · 에스프레소 당일 폐기 원칙 위반' }, '에스프레소는 추출 당일까지만 사용하고, 전일 추출분은 맛·향미 저하와 변질 우려가 있어 즉시 폐기합니다.', '전일 추출분 에스프레소는 🗑️ 폐기함으로 이동해 즉시 폐기하고, 오늘 추출분으로 교체합니다.'),
-    mk('c_espresso_label', 'z3_espresso', 'missing_label', { extractedDate: '', openedDate: '', labelStatus: 'missing', note: '추출일·소비기한 라벨 미부착 (언제 추출했는지 확인 불가)' }),
-    mk('c_espresso_seal', 'z3_espresso', 'seal_bad', { seal: 'loose', note: '추출액 용기 뚜껑이 닫히지 않아 공기·이물에 노출됨' }),
-    // ZONE 04 식자재 창고
-    mk('c_beans_fifo', 'z4_beans', 'fifo', { receivedDate: '2026-12-17', placement: 'fifo_violation', lotIn: '2026-12-17', swapLabel: '원두 1kg (이전 입고분)', swapEmoji: '☕', swapLotIn: '2026-12-02', note: '신규 입고분(12.17)이 앞쪽에, 이전 입고분(12.02)이 뒤쪽에 배치됨' }),
-    mk('c_beans_expiry', 'z4_beans', 'expired_consumption', { receivedDate: '2026-11-20', expiryDate: '2026-12-16', note: '소비기한 2026.12.16 경과' }),
-    mk('c_beans_sink', 'z4_beans', 'wrong_storage', { storage: '물기 묻은 싱크대 위 (상온 방치 · 습기 주의)', placement: 'normal', note: '원두가 물기 묻은 싱크대 위에 보관됨 · 습기로 변질·곰팡이 우려' }, '원두는 습기와 직사광선, 냄새를 피해 건조한 지정 보관 위치에 밀폐 보관해야 합니다.', '물기 묻은 싱크대에서 원두를 꺼내 건조한 지정 보관 위치(이격 선반)로 이동합니다.', '🗄️ 건조한 지정 보관 위치로 이동'),
-    mk('c_sauce_fifo', 'z4_sauce', 'fifo', { receivedDate: '2026-12-16', placement: 'fifo_violation', lotIn: '2026-12-16', swapLabel: '초코 소스 2kg (이전 입고분)', swapEmoji: '🍫', swapLotIn: '2026-11-28', note: '신규 입고분(12.16)이 앞쪽 우선 사용 위치에 배치됨' }),
-    mk('c_sauce_floor', 'z4_sauce', 'floor_storage', { placement: 'floor', note: '소스 통이 바닥에 직접 적재됨' }),
-    mk('c_jam_expiry', 'z4_jam', 'expired_consumption', { receivedDate: '2026-11-25', expiryDate: '2026-12-14', note: '소비기한 2026.12.14 경과' }),
-    mk('c_jam_floor', 'z4_jam', 'floor_storage', { placement: 'floor', note: '선반이 아닌 바닥에 직접 적재됨' }),
-    mk('c_syrup_fifo', 'z4_syrup', 'fifo', { receivedDate: '2026-12-15', placement: 'fifo_violation', lotIn: '2026-12-15', swapLabel: '바닐라 시럽 2L (이전 입고분)', swapEmoji: '🍯', swapLotIn: '2026-12-01', note: '신규 입고분(12.15)이 앞쪽에, 이전 입고분(12.01)이 뒤쪽에 배치됨' }),
-    mk('c_syrup_floor', 'z4_syrup', 'floor_storage', { placement: 'floor', note: '바닥 팔레트 없이 바닥에 직접 적재됨' }),
-    mk('c_cream_wrong', 'z4_cream', 'wrong_storage', { openedDate: '2026-12-16', expiryDate: '2026-12-25', storage: '창고 상온 선반 (개봉 후 냉장 보관 필요)', placement: 'normal', note: '개봉 후 냉장 보관(0~5°C)해야 하는 액상 휘핑 베이스가 창고 상온에 방치됨' }),
-    mk('c_cream_expiry', 'z4_cream', 'expired_consumption', { receivedDate: '2026-12-01', expiryDate: '2026-12-15', note: '소비기한 2026.12.15 경과' }),
-    mk('c_box_floor', 'z4_box', 'floor_storage', { placement: 'floor', note: '미개봉 식자재 박스가 바닥에 직접 적재됨' }),
-    mk('c_box_expiry', 'z4_box', 'expired_consumption', { receivedDate: '2026-11-20', expiryDate: '2026-12-17', note: '소비기한 2026.12.17 경과' })
-  ];
+  /* ===================== ZONE 01 · 냉장고 (냉장 0~10℃) ===================== */
+  // 우유 1L — 우유 | 개봉 | 3일 | 냉장 · 유통기한 병기 유지
+  (function () {
+    const od = dateShift(-2), until = dateAddDays(od, 3), exp = dateShift(4), rd = dateShift(-6);
+    add(makeBaseItem('z1_milk', 'zone1', 's1', '우유 1L', '우유 1L', '🥛',
+      '냉장 보관 (0~10℃) · 개봉 후 3일', rd, exp, od, '해당 없음',
+      '우유 1L (이전 입고분)', dateShift(-10),
+      '개봉 ' + mdOf(od) + ' · 냉장 0~10℃ 개봉 후 3일(→ ' + mdOf(until) + '까지) · 유통기한 ' + mdOf(exp),
+      regInfo(SHEET_D, '우유', '개봉', '3일', '냉장', '0~10℃', '', '개봉 3일')));
+    const expE = dateShift(-2), odE = dateShift(-5), untilE = dateAddDays(odE, 3), expLabel = dateShift(2), rdE = dateShift(-9);
+    mk('c_milk_expiry', 'z1_milk', 'expired_consumption',
+      { receivedDate: dateShift(-8), openedDate: '미개봉', expiryDate: expE, note: '라벨 유통기한 ' + mdOf(expE) + ' · 오늘 ' + mdOf(TODAY) + ' 기준 경과' },
+      '유통기한이 지난 우유는 냄새·색 변화가 없어도 폐기합니다.',
+      '유통기한 경과 우유는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
+    mk('c_milk_open_expiry', 'z1_milk', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: expLabel, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 3일(→ ' + mdOf(untilE) + '까지) 경과 · 유통기한 ' + mdOf(expLabel) },
+      '우유는 유통기한과 별개로 개봉 후 냉장(0~10℃) 보관 3일까지만 사용합니다.',
+      '개봉 후 3일이 지난 우유는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
+    mk('c_milk_room', 'z1_milk', 'wrong_storage',
+      { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '개봉한 우유가 실온(1~35℃) 배달 선반에 방치됨 · 냉장 0~10℃ 보관 필요' },
+      '우유는 개봉 후 반드시 냉장(0~10℃)에 보관하고, 개봉 후 3일 안에 사용합니다.',
+      '실온에 있던 우유를 냉장 보관대(0~10℃)로 옮기고 개봉일 기준 3일 이내인지 확인합니다.',
+      '❄️ 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  // 비앙코플러스휘핑크림 1L — 비앙코플러스휘핑크림 | 개봉 | 3일 | 냉장
+  (function () {
+    const od = dateShift(-2), ed = dateAddDays(od, 3), rd = dateShift(-8);
+    add(makeBaseItem('z1_cream', 'zone1', 's2', '비앙코플러스휘핑크림 1L', '비앙코 휘핑크림', '🍦',
+      '냉장 보관 (0~10℃) · 개봉 후 3일', rd, ed, od, '해당 없음',
+      '비앙코플러스휘핑크림 1L (이전 입고분)', dateShift(-12),
+      '개봉 ' + mdOf(od) + ' · 냉장 0~10℃ 개봉 후 3일(→ ' + mdOf(ed) + '까지) · 보관 양호',
+      regInfo(SHEET_D, '비앙코플러스휘핑크림', '개봉', '3일', '냉장', '0~10℃', '', '개봉 3일')));
+    const odE = dateShift(-5), edE = dateAddDays(odE, 3), rdE = dateShift(-11);
+    mk('c_cream_open_expiry', 'z1_cream', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 3일(→ ' + mdOf(edE) + '까지) 경과' },
+      '비앙코플러스휘핑크림은 개봉 후 냉장(0~10℃)에서 3일 안에 사용합니다.');
+    mk('c_cream_seal', 'z1_cream', 'seal_bad',
+      { seal: 'loose', note: '뚜껑 나사산이 비뚜러져 완전히 닫히지 않음' });
+  })();
+
+  // 블루베리베이스 — 블루베리베이스 | 개봉 | 1개월 | 냉장 · (소분) 14일
+  (function () {
+    const rd = dateShift(-6), od = dateShift(-4), pd = dateShift(-2), ed = dateAddDays(pd, 14);
+    add(makeBaseItem('z1_fruit', 'zone1', 's3', '블루베리베이스', '블루베리 베이스', '🫐',
+      '냉장 보관 (0~10℃) · 개봉 후 1개월 (소분 14일)', rd, ed, od, pd,
+      '블루베리베이스 (이전 소분분)', dateShift(-12),
+      '개봉 ' + mdOf(od) + ' · 소분 ' + mdOf(pd) + ' · 냉장 0~10℃ 개봉 후 1개월 / 소분 후 14일(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '블루베리베이스', '개봉', '1개월', '냉장', '0~10℃', '(소분) 14일', '개봉 1개월 · 소분 14일')));
+    const rdP = dateShift(-22), odP = dateShift(-20), pdP = dateShift(-16), edP = dateAddDays(pdP, 14);
+    mk('c_fruit_portion_expiry', 'z1_fruit', 'expired_consumption',
+      { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '개봉 ' + mdOf(odP) + ' · 소분 ' + mdOf(pdP) + ' · 냉장 0~10℃ 소분 후 14일(→ ' + mdOf(edP) + '까지) 경과' },
+      '블루베리베이스는 소분 후 냉장(0~10℃)에서 14일까지만 사용합니다.');
+    mk('c_fruit_label', 'z1_fruit', 'missing_label',
+      { portionDate: '', labelStatus: 'missing', note: '소분 용기에 소분일·소비기한 라벨 없음' });
+    const rdO = dateShift(-34), odO = dateShift(-32), edO = dateAddMonths(odO, 1);
+    mk('c_fruit_open_expiry', 'z1_fruit', 'expired_consumption',
+      { receivedDate: rdO, openedDate: odO, portionDate: '해당 없음', expiryDate: edO, note: '개봉 ' + mdOf(odO) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(edO) + '까지) 경과' },
+      '블루베리베이스는 개봉 후 냉장(0~10℃)에서 1개월까지만 사용합니다.');
+  })();
+
+  // 연유 1kg — 연유 | 개봉 | 1개월 | 냉장 · (개봉전) 실온
+  (function () {
+    const rd = dateShift(-9), od = dateShift(-4), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z1_condensed', 'zone1', 's4', '연유 1kg', '연유', '🍮',
+      '냉장 보관 (0~10℃) · 개봉 후 1개월', rd, ed, od, '해당 없음',
+      '연유 1kg (이전 개봉분)', dateShift(-14),
+      '개봉 ' + mdOf(od) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · 개봉 전 실온 보관',
+      regInfo(SHEET_D, '연유', '개봉', '1개월', '냉장', '0~10℃', '(개봉전) 실온', '개봉 1개월')));
+    mk('c_condensed_label', 'z1_condensed', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미표기' });
+    mk('c_condensed_seal', 'z1_condensed', 'seal_bad',
+      { seal: 'loose', note: '연유 용기 뚜껑이 완전히 닫히지 않음' });
+    const odE = dateShift(-35), edE = dateAddMonths(odE, 1), rdE = dateShift(-38);
+    mk('c_condensed_expiry', 'z1_condensed', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '연유는 개봉 후 냉장(0~10℃)에서 1개월까지만 사용합니다. (개봉 전에는 실온 보관)');
+  })();
+
+  // 소분 유자청 1kg — 과일청 | 개봉 | 1개월 | 냉장 · (개봉전) 실온
+  (function () {
+    const rd = dateShift(-7), od = dateShift(-4), pd = dateShift(-2), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z1_citron', 'zone1', 's6', '소분 유자청 1kg', '유자청', '🍋',
+      '냉장 보관 (0~10℃) · 개봉 후 1개월', rd, ed, od, pd,
+      '유자청 (이전 소분분)', dateShift(-12),
+      '과일청 · 개봉 ' + mdOf(od) + ' · 소분 ' + mdOf(pd) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · 개봉 전 실온',
+      regInfo(SHEET_D, '과일청', '개봉', '1개월', '냉장', '0~10℃', '(개봉전) 실온', '개봉 1개월')));
+    mk('c_citron_label', 'z1_citron', 'missing_label',
+      { portionDate: '', labelStatus: 'missing', note: '소분일·소비기한 라벨 미표기' });
+    const rdE = dateShift(-37), odE = dateShift(-35), pdE = dateShift(-30), edE = dateAddMonths(odE, 1);
+    mk('c_citron_expiry', 'z1_citron', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, portionDate: pdE, expiryDate: edE, note: '과일청 · 개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '과일청은 개봉 후 냉장(0~10℃)에서 1개월까지만 사용합니다. (개봉 전에는 실온 보관)');
+    mk('c_citron_spoon_jar', 'z1_citron', 'utensil_contamination',
+      { seal: 'utensil', note: '유자청 통 안에 물기 묻은 수저가 꽂힌 채 보관됨 · 곰팡이 우려' },
+      '유자청은 수분이 적어 곰팡이가 생기기 쉬우므로 수저를 통 안에 넣어 보관하지 않습니다.');
+    mk('c_citron_wet_spoon', 'z1_citron', 'utensil_contamination',
+      { seal: 'utensil', note: '물기 묻은 수저로 유자청을 덜어 사용함 · 남은 물기로 곰팡이 우려' },
+      '유자청을 덜 때는 항상 깨끗하고 마른 수저를 사용합니다.');
+  })();
+
+  // 레몬, 자몽 슬라이스 — 레몬, 자몽 | 슬라이스 | 3일 | 냉장 · 변질 시 즉시 폐기
+  (function () {
+    const made = dateShift(-2), ed = dateAddDays(made, 3), rd = dateShift(-4);
+    const it = add(makeBaseItem('z1_fruitslice', 'zone1', 's5', '레몬, 자몽 슬라이스', '레몬·자몽 슬라이스', '🍊',
+      '냉장 보관 (0~10℃) · 슬라이스 후 3일 · 변질 시 즉시 폐기', rd, ed, '해당 없음', '해당 없음',
+      '레몬, 자몽 슬라이스 (이전 준비분)', dateShift(-6),
+      '슬라이스 ' + mdOf(made) + ' · 냉장 0~10℃ 3일(→ ' + mdOf(ed) + '까지) · 변질 시 즉시 폐기',
+      regInfo(SHEET_D, '레몬, 자몽', '슬라이스', '3일', '냉장', '0~10℃', '변질 시 즉시 폐기', '슬라이스 3일')));
+    it.madeDate = made;
+    const madeE = dateShift(-4), edE = dateAddDays(madeE, 3), rdE = dateShift(-6);
+    mk('c_fruitslice_expiry', 'z1_fruitslice', 'expired_consumption',
+      { receivedDate: rdE, madeDate: madeE, expiryDate: edE, note: '슬라이스 ' + mdOf(madeE) + ' · 냉장 0~10℃ 3일(→ ' + mdOf(edE) + '까지) 경과 · 변질 시 즉시 폐기' },
+      '레몬·자몽 슬라이스는 냉장(0~10℃) 3일 안에 사용하고, 변질 징후가 보이면 즉시 폐기합니다.',
+      '슬라이스 후 3일이 지난 레몬·자몽은 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
+    mk('c_fruitslice_label', 'z1_fruitslice', 'missing_label',
+      { madeDate: '', labelStatus: 'missing', note: '슬라이스 준비일·소비기한 라벨 미부착 (준비일 확인 불가)' });
+    mk('c_fruitslice_seal', 'z1_fruitslice', 'seal_bad',
+      { seal: 'loose', note: '랩이 벗겨져 단면이 마르고 냄새·이물에 노출됨' });
+  })();
+
+  // 해동 베이커리 (크로플) — 크로플 | 해동 | 24H | 냉장 (해동 미포함 기준)
+  (function () {
+    const th = dateShift(0), ed = dateAddDays(th, 1), rd = dateShift(-5);
+    const it = add(makeBaseItem('z1_thawed_bakery', 'zone1', 's7', '해동 베이커리 (크로플)', '해동 베이커리', '🥐',
+      '냉장 보관 (0~10℃) · 해동 후 24H (해동 미포함)', rd, ed, '해당 없음', '해당 없음',
+      '해동 베이커리 (이전 해동분)', dateShift(-6),
+      '해동 ' + mdOf(th) + ' · 냉동고 해동 3H · 해동 후 냉장 24H(→ ' + mdOf(ed) + '까지) · 해동 시간 미포함',
+      regInfo(SHEET_B, '크로플', '해동', '24H', '냉장', '0~10℃', '해동 3H · 해동 미포함 기준 · 개봉/소분 후 1개월(냉동) · 재냉동 금지 · 쇼케이스 해동 금지', '해동 후 24H')));
+    it.thawedDate = th;
+    const thE = dateShift(-2), edE = dateAddDays(thE, 1), rdE = dateShift(-6);
+    mk('c_thawed_expiry', 'z1_thawed_bakery', 'expired_consumption',
+      { receivedDate: rdE, thawedDate: thE, expiryDate: edE, note: '해동 ' + mdOf(thE) + ' · 해동 후 냉장 24H(→ ' + mdOf(edE) + '까지) 경과 · 폐기 대상' },
+      '해동한 베이커리는 해동 후 냉장(0~10℃) 24H 안에 사용하고, 넘기면 즉시 폐기합니다. 해동 시간(3H)은 24H에 포함되지 않습니다.',
+      '해동 후 24H가 지난 베이커리는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
+    mk('c_thawed_label', 'z1_thawed_bakery', 'missing_label',
+      { thawedDate: '', labelStatus: 'missing', note: '해동일·소비기한 라벨 미부착 (언제 해동했는지 확인 불가)' });
+    mk('c_thawed_seal', 'z1_thawed_bakery', 'seal_bad',
+      { seal: 'loose', note: '포장 봉지가 열려 있어 베이커리가 마르고 이물에 노출됨' });
+    mk('c_thawed_refreeze', 'z1_thawed_bakery', 'wrong_storage',
+      { storage: '해동 후 재냉동 (재냉동 금지)', placement: 'normal', note: '해동한 크로플을 다시 냉동실에 넣어 재냉동함 · 제품 재냉동 금지' },
+      '해동한 제품은 다시 얼리지 않습니다. 제품 재냉동은 금지입니다.',
+      '재냉동한 제품은 냉동실에서 꺼내 냉장 보관대(0~10℃)로 옮기고, 해동 후 24H 안에 사용합니다.',
+      '❄️ 재냉동 금지 · 냉장 보관대(0~10℃)로 이동');
+    mk('c_thawed_showcase', 'z1_thawed_bakery', 'wrong_storage',
+      { storage: '쇼케이스 해동 (냉장 해동 필요)', placement: 'normal', note: '쇼케이스에서 해동 중인 베이커리 · 해동은 반드시 냉장고에서 해야 함' },
+      '얼린 베이커리는 반드시 냉장고(0~10℃)에서 해동합니다. 쇼케이스 해동은 금지입니다. (단, 타피오카 펄은 상온 해동)',
+      '쇼케이스의 베이커리를 꺼내 냉장 보관대(0~10℃)에서 해동합니다.',
+      '❄️ 쇼케이스 해동 금지 · 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  // 해동 케익 (치즈 케익) — 치즈 케익 | 해동 | 48H | 냉장 (해동 미포함 기준)
+  (function () {
+    const th = dateShift(-1), ed = dateAddDays(th, 2), rd = dateShift(-4);
+    const it = add(makeBaseItem('z1_thawed_cake', 'zone1', 's8', '해동 케익 (치즈 케익)', '해동 케익', '🍰',
+      '냉장 보관 (0~10℃) · 해동 후 48H (해동 미포함)', rd, ed, '해당 없음', '해당 없음',
+      '해동 케익 (이전 해동분)', dateShift(-5),
+      '해동 ' + mdOf(th) + ' · 냉동고 해동 3H · 해동 후 냉장 48H(→ ' + mdOf(ed) + '까지) · 해동 시간 미포함',
+      regInfo(SHEET_B, '치즈 케익', '해동', '48H', '냉장', '0~10℃', '해동 3H · 해동 미포함 기준 · 벌크포장의 경우 개봉 후 안전보관일 있음 · 개봉/소분 후 1개월(냉동)', '해동 후 48H')));
+    it.thawedDate = th;
+    const thE = dateShift(-3), edE = dateAddDays(thE, 2), rdE = dateShift(-6);
+    mk('c_cake48_expiry', 'z1_thawed_cake', 'expired_consumption',
+      { receivedDate: rdE, thawedDate: thE, expiryDate: edE, note: '해동 ' + mdOf(thE) + ' · 해동 후 냉장 48H(→ ' + mdOf(edE) + '까지) 경과 · 폐기 대상' },
+      '케익류(치즈 케익·초코무스 케익·티라미수 케익)는 해동 후 냉장(0~10℃) 48H 안에 사용합니다. 베이커리(24H)보다 하루 더 깁니다.',
+      '해동 후 48H가 지난 케익은 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
+    mk('c_cake48_label', 'z1_thawed_cake', 'missing_label',
+      { thawedDate: '', labelStatus: 'missing', note: '해동일·소비기한 라벨 미부착 (언제 해동했는지 확인 불가)' });
+    mk('c_cake48_seal', 'z1_thawed_cake', 'seal_bad',
+      { seal: 'loose', note: '케이스 포장이 벌어져 케익 표면이 마르고 이물에 노출됨' });
+  })();
+
+  // 아몬드밀크, 오트밀크 1L — 아몬드밀크, 오트밀크 | 개봉 | 5일 | 냉장
+  (function () {
+    const od = dateShift(-1), ed = dateAddDays(od, 5), rd = dateShift(-5);
+    add(makeBaseItem('z1_almond', 'zone1', 's9', '아몬드밀크, 오트밀크 1L', '아몬드밀크', '🥛',
+      '냉장 보관 (0~10℃) · 개봉 후 5일', rd, ed, od, '해당 없음',
+      '아몬드밀크, 오트밀크 1L (이전 입고분)', dateShift(-8),
+      '개봉 ' + mdOf(od) + ' · 냉장 0~10℃ 개봉 후 5일(→ ' + mdOf(ed) + '까지) · 보관 양호',
+      regInfo(SHEET_D, '아몬드밀크, 오트밀크', '개봉', '5일', '냉장', '0~10℃', '', '개봉 5일')));
+    const odE = dateShift(-7), edE = dateAddDays(odE, 5), rdE = dateShift(-10);
+    mk('c_almond_expiry', 'z1_almond', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 5일(→ ' + mdOf(edE) + '까지) 경과' },
+      '아몬드밀크·오트밀크는 개봉 후 냉장(0~10℃)에서 5일까지만 사용합니다.');
+    mk('c_almond_label', 'z1_almond', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미부착' });
+    mk('c_almond_room', 'z1_almond', 'wrong_storage',
+      { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '개봉한 아몬드밀크가 실온(1~35℃) 선반에 방치됨 · 냉장 0~10℃ 보관 필요' },
+      '개봉한 아몬드밀크·오트밀크는 냉장(0~10℃)에 보관하고 5일 안에 사용합니다.',
+      '실온에 있던 아몬드밀크를 냉장 보관대(0~10℃)로 옮깁니다.',
+      '❄️ 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  /* ===================== ZONE 02 · 냉동고 (냉동 -18℃ 이하) ===================== */
+  // (해동전) 타피오카 펄 — (해동전) 펄 | 기존 | 표기일까지 | 냉동 · 최소 해동 12H (상온 해동)
+  (function () {
+    const rd = dateShift(-3), ed = dateShift(40);
+    add(makeBaseItem('z2_pearl_raw', 'zone2', 's1', '(해동전) 타피오카 펄', '해동전 펄', '🧋',
+      '냉동 보관 (-18℃ 이하) · 표기일까지', rd, ed, '미개봉', '해당 없음',
+      '타피오카 펄 (이전 입고분)', dateShift(-10),
+      '미개봉 냉동 · 표기일 ' + mdOf(ed) + '까지 · 최소 해동 12H (상온 해동)',
+      regInfo(SHEET_D, '(해동전) 펄', '기존', '표기일까지', '냉동', '-18℃ 이하', '최소 해동 시간: 12H (상온 해동)', '표기일까지')));
+    mk('c_pearl_raw_label', 'z2_pearl_raw', 'missing_label',
+      { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (표기일 확인 불가)' });
+    const expE = dateShift(-1);
+    mk('c_pearl_raw_expiry', 'z2_pearl_raw', 'expired_consumption',
+      { receivedDate: dateShift(-30), expiryDate: expE, note: '표기일 ' + mdOf(expE) + '까지 경과 · 해동 전 냉동 펄 폐기 대상' },
+      '해동 전 타피오카 펄은 제품 표기일까지 냉동 보관하고, 표기일이 지나면 폐기합니다.');
+    mk('c_pearl_raw_seal', 'z2_pearl_raw', 'seal_bad',
+      { seal: 'loose', note: '지퍼백 밀봉면이 벌어져 펄이 마르고 이물에 노출됨' });
+  })();
+
+  // 레드커런트 딸기 트리플 믹스베리 — 소분 | 14일 | 냉동 · 개봉 후 1개월
+  (function () {
+    const rd = dateShift(-6), od = dateShift(-5), pd = dateShift(-3), ed = dateAddDays(pd, 14);
+    add(makeBaseItem('z2_berrymix', 'zone2', 's2', '레드커런트 딸기 트리플 믹스베리', '트리플 믹스베리', '🍓',
+      '냉동 보관 (-18℃ 이하) · 소분 후 14일', rd, ed, od, pd,
+      '트리플 믹스베리 (이전 소분분)', dateShift(-12),
+      '개봉 ' + mdOf(od) + ' · 소분 ' + mdOf(pd) + ' · 냉동 개봉 후 1개월 / 소분 후 14일(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '레드커런트 딸기 트리플 믹스베리', '소분', '14일', '냉동', '-18℃ 이하', '개봉 후 1개월', '소분 14일')));
+    const rdP = dateShift(-22), odP = dateShift(-20), pdP = dateShift(-16), edP = dateAddDays(pdP, 14);
+    mk('c_berry_portion_expiry', 'z2_berrymix', 'expired_consumption',
+      { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '소분 ' + mdOf(pdP) + ' · 냉동 소분 후 14일(→ ' + mdOf(edP) + '까지) 경과' },
+      '냉동 베리류는 소분 후 냉동(-18℃ 이하)에서 14일 안에 사용합니다. (개봉 후에는 1개월)');
+    mk('c_berry_label', 'z2_berrymix', 'missing_label',
+      { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' });
+    mk('c_berry_seal', 'z2_berrymix', 'seal_bad',
+      { seal: 'loose', note: '지퍼백 입구가 벌어져 결로가 차고 이물에 노출됨' });
+  })();
+
+  // 냉동 크로플 — 크로플 | 개봉/소분 | 1개월(냉동) | 냉동 (해동 시 냉장고 해동·재냉동 금지·쇼케이스 해동 금지)
+  (function () {
+    const rd = dateShift(-7), od = dateShift(-5), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z2_bakery', 'zone2', 's3', '냉동 크로플', '냉동 크로플', '🥐',
+      '냉동 보관 (-18℃ 이하) · 개봉/소분 후 1개월', rd, ed, od, '해당 없음',
+      '냉동 크로플 (이전 입고분)', dateShift(-15),
+      '개봉 ' + mdOf(od) + ' · 냉동 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · 해동 후 냉장 24H · 재냉동 금지 · 쇼케이스 해동 금지',
+      regInfo(SHEET_B, '크로플', '개봉/소분', '1개월', '냉동', '-18℃ 이하', '개봉/소분 후 1개월(냉동) · 해동 3H · 해동 후 냉장 24H', '개봉/소분 후 1개월')));
+    mk('c_bakery_fifo', 'z2_bakery', 'fifo',
+      { receivedDate: dateShift(-2), openedDate: '미개봉', portionDate: '해당 없음', placement: 'fifo_violation', lotIn: dateShift(-2), swapLabel: '냉동 크로플 (이전 입고분)', swapEmoji: '🥐', swapLotIn: dateShift(-15), note: '신규 입고분(' + mdOf(dateShift(-2)) + ')이 앞쪽에, 이전 입고분(' + mdOf(dateShift(-15)) + ')이 뒤쪽에 배치됨' });
+    mk('c_bakery_seal', 'z2_bakery', 'seal_bad',
+      { seal: 'loose', note: '포장 봉지가 찢어져 밀봉되지 않음' });
+    const odE = dateShift(-40), edE = dateAddMonths(odE, 1), rdE = dateShift(-43);
+    mk('c_bakery_expiry', 'z2_bakery', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉동 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '개봉·소분한 크로플은 냉동(-18℃ 이하)에서 1개월 안에 사용합니다.');
+  })();
+
+  // 냉동 케익 (초코무스 케익) — 초코무스 케익 | 개봉/소분 | 1개월(냉동) | 냉동
+  (function () {
+    const rd = dateShift(-5), od = dateShift(-4), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z2_cake', 'zone2', 's4', '냉동 케익 (초코무스 케익)', '냉동 케익', '🎂',
+      '냉동 보관 (-18℃ 이하) · 개봉/소분 후 1개월', rd, ed, od, '해당 없음',
+      '냉동 케익 (이전 입고분)', dateShift(-10),
+      '개봉 ' + mdOf(od) + ' · 냉동 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · 해동 후 냉장 48H',
+      regInfo(SHEET_B, '초코무스 케익', '개봉/소분', '1개월', '냉동', '-18℃ 이하', '개봉/소분 후 1개월(냉동) · 해동 3H · 해동 후 냉장 48H', '개봉/소분 후 1개월')));
+    const odE = dateShift(-31), edE = dateAddMonths(odE, 1), rdE = dateShift(-33);
+    mk('c_cake_expiry', 'z2_cake', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉동 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '개봉·소분한 케익류는 냉동(-18℃ 이하)에서 1개월 안에 사용합니다.');
+    mk('c_cake_label', 'z2_cake', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미부착' });
+    mk('c_cake_seal', 'z2_cake', 'seal_bad',
+      { seal: 'loose', note: '케이스 포장 테두리가 벌어져 냉기가 새고 이물에 노출됨' });
+  })();
+
+  // 에스프레소 큐브 — 에스프레소 큐브 | 제조 | 7일 | 냉동 · 최소 냉동 7H
+  (function () {
+    const rd = dateShift(-4), md = dateShift(-2), ed = dateAddDays(md, 7);
+    const it = add(makeBaseItem('z2_espresso_cube', 'zone2', 's5', '에스프레소 큐브', '에스프레소 큐브', '🧊',
+      '냉동 보관 (-18℃ 이하) · 제조 후 7일', rd, ed, '해당 없음', '해당 없음',
+      '에스프레소 큐브 (이전 제조분)', dateShift(-8),
+      '제조 ' + mdOf(md) + ' · 냉동 7일(→ ' + mdOf(ed) + '까지) · 최소 냉동 7H',
+      regInfo(SHEET_D, '에스프레소 큐브', '제조', '7일', '냉동', '-18℃ 이하', '최소 냉동 시간: 7H', '제조 7일')));
+    it.madeDate = md;
+    const mdE = dateShift(-9), edE = dateAddDays(mdE, 7), rdE = dateShift(-11);
+    mk('c_cube_expiry', 'z2_espresso_cube', 'expired_consumption',
+      { receivedDate: rdE, madeDate: mdE, expiryDate: edE, note: '제조 ' + mdOf(mdE) + ' · 냉동 7일(→ ' + mdOf(edE) + '까지) 경과' },
+      '에스프레소 큐브는 제조 후 냉동(-18℃ 이하) 7일 안에 사용합니다. (최소 냉동 7H)');
+    mk('c_cube_label', 'z2_espresso_cube', 'missing_label',
+      { madeDate: '', labelStatus: 'missing', note: '제조일·소비기한 라벨 미부착' });
+    mk('c_cube_fridge', 'z2_espresso_cube', 'wrong_storage',
+      { storage: '냉장 보관 (냉동 보관 필요)', placement: 'normal', note: '에스프레소 큐브가 냉장 보관대에 꺼내져 방치됨 · 냉동 -18℃ 이하 보관 필요' },
+      '에스프레소 큐브는 제조 후 7일까지 냉동(-18℃ 이하)으로 보관해야 합니다.',
+      '냉장 보관대의 에스프레소 큐브를 냉동 보관대(-18℃ 이하)로 옮깁니다.',
+      '🧊 냉동 보관대(-18℃ 이하)로 이동');
+    mk('c_cube_seal', 'z2_espresso_cube', 'seal_bad',
+      { seal: 'loose', note: '큐브 지퍼백 입구가 열려 있어 냉동 변색·이물 노출 위험' });
+  })();
+
+  // 식용 얼음 — 내규표(음료/디저트·베이커리 자재) 외 품목, 냉동 보관
+  (function () {
+    add(makeBaseItem('z2_ice', 'zone2', 's6', '식용 얼음', '식용 얼음', '🧊',
+      '냉동 보관 (-18℃ 이하)', dateShift(-2), dateShift(5), '해당 없음', '해당 없음',
+      '식용 얼음 (이전 입고분)', dateShift(-9),
+      '뚜껑 닫힘 · 전용 보관함 양호 · 내규표(음료/디저트·베이커리 자재) 외 품목', null));
+    mk('c_ice_seal', 'z2_ice', 'seal_bad',
+      { seal: 'loose', note: '얼음 보관함 뚜껑이 열린 채 방치되어 이물·냄새 노출 위험' },
+      '식용 얼음은 밀폐 보관해야 이물과 냄새가 배지 않습니다.');
+  })();
+
+  /* ===================== ZONE 03 · 음료 제조 공간 ===================== */
+  // 바닐라 시럽 — 이외 시럽 및 소스 (제조용) | 개봉 | 1개월 | 실온 (1~35℃)
+  (function () {
+    const rd = dateShift(-14), od = dateShift(-6), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z3_vanilla', 'zone3', 's1', '바닐라 시럽', '바닐라 시럽', '🍯',
+      '실온 보관 (1~35℃) · 개봉 후 1개월', rd, ed, od, '해당 없음',
+      '바닐라 시럽 (이전 개봉분)', dateShift(-20),
+      '이외 시럽 및 소스(제조용) · 개봉 ' + mdOf(od) + ' · 실온 1~35℃ 개봉 후 1개월(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '이외 시럽 및 소스 (제조용)', '개봉', '1개월', '실온', '1~35℃', '', '개봉 1개월')));
+    const odE = dateShift(-40), edE = dateAddMonths(odE, 1), rdE = dateShift(-43);
+    mk('c_vanilla_open_expiry', 'z3_vanilla', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 실온 1~35℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '시럽류도 개봉 후에는 실온(1~35℃) 1개월 안에 사용합니다.');
+    mk('c_vanilla_label', 'z3_vanilla', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 관리 라벨 미부착' });
+  })();
+
+  // 카라멜소스 (토핑용) — 초코소스, 카라멜소스 (토핑용) | 개봉 | 1개월 | 실온 · (소분) 4일 / 마감 시 냉장고보관 (1~10℃)
+  (function () {
+    const rd = dateShift(-13), od = dateShift(-5), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z3_caramel', 'zone3', 's2', '카라멜소스 (토핑용)', '카라멜소스', '🍮',
+      '실온 보관 (1~35℃) · 개봉 후 1개월 · 마감 시 냉장고보관 (1~10℃)', rd, ed, od, '해당 없음',
+      '카라멜소스 (이전 개봉분)', dateShift(-20),
+      '초코소스, 카라멜소스(토핑용) · 개봉 ' + mdOf(od) + ' · 실온 1~35℃ 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · (소분) 4일 / 마감 시 냉장고보관(1~10℃)',
+      regInfo(SHEET_D, '초코소스, 카라멜소스 (토핑용)', '개봉', '1개월', '실온', '1~35℃', '(소분) 4일 / 마감 시 냉장고보관 (1~10℃)', '개봉 1개월')));
+    const odE = dateShift(-40), edE = dateAddMonths(odE, 1), rdE = dateShift(-43);
+    mk('c_caramel_open_expiry', 'z3_caramel', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 실온 1~35℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '토핑용 초코소스·카라멜소스는 개봉 후 실온(1~35℃) 1개월 안에 사용합니다.');
+    mk('c_caramel_label', 'z3_caramel', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '관리 라벨 미부착 (개봉일·소비기한 확인 불가)' });
+    const rdP = dateShift(-35), odP = dateShift(-33), pdP = dateShift(-6), edP = dateAddDays(pdP, 4);
+    mk('c_caramel_portion_expiry', 'z3_caramel', 'expired_consumption',
+      { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '소분 ' + mdOf(pdP) + ' · 실온 1~35℃ (소분) 4일(→ ' + mdOf(edP) + '까지) 경과 · 마감 시 냉장고보관(1~10℃)' },
+      '토핑용 소스는 소분하면 실온(1~35℃)에서 4일 안에 사용하고, 마감 시에는 냉장고(1~10℃)에 보관합니다.');
+    mk('c_caramel_pump', 'z3_caramel', 'contaminated_pump',
+      { seal: 'dirty', note: '카라멜소스 펌프 입구와 노즐에 시럽 잔여물·먼지가 엉겨 붙음' },
+      '시럽 펌프는 매일 분해 세척하거나 오염 시 즉시 교체합니다.');
+  })();
+
+  // 초코 파우더 (소분) — 모든 파우더류 | 소분 | 1개월 | 실온
+  (function () {
+    const rd = dateShift(-10), od = dateShift(-8), pd = dateShift(-4), ed = dateAddMonths(pd, 1);
+    add(makeBaseItem('z3_powder', 'zone3', 's3', '초코 파우더 (소분)', '초코 파우더', '🫙',
+      '실온 보관 (1~35℃) · 소분 후 1개월', rd, ed, od, pd,
+      '초코 파우더 (이전 소분분)', dateShift(-15),
+      '모든 파우더류 · 소분 ' + mdOf(pd) + ' · 실온 1~35℃ 소분 후 1개월(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '모든 파우더류', '소분', '1개월', '실온', '1~35℃', '', '소분 1개월')));
+    mk('c_powder_seal', 'z3_powder', 'seal_bad',
+      { seal: 'loose', note: '용기 뚜껑 잠금쇠가 채워지지 않아 공기가 유입됨' });
+    const rdE = dateShift(-40), odE = dateShift(-38), pdE = dateShift(-35), edE = dateAddMonths(pdE, 1);
+    mk('c_powder_expiry', 'z3_powder', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, portionDate: pdE, expiryDate: edE, note: '소분 ' + mdOf(pdE) + ' · 실온 1~35℃ 소분 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '모든 파우더류는 소분 후 실온(1~35℃)에서 1개월 안에 사용합니다.');
+  })();
+
+  // 휘핑크림 토핑 (일반휘핑) — 일반휘핑 | 제조 | 3일 | 냉장
+  (function () {
+    const rd = dateShift(-6), md = dateShift(-1), ed = dateAddDays(md, 3);
+    const it = add(makeBaseItem('z3_topping', 'zone3', 's4', '휘핑크림 토핑 (일반휘핑)', '휘핑크림 토핑', '🍦',
+      '냉장 보관 (0~10℃) · 제조 후 3일', rd, ed, '해당 없음', '해당 없음',
+      '휘핑크림 토핑 (이전 제조분)', dateShift(-10),
+      '일반휘핑 · 제조 ' + mdOf(md) + ' · 냉장 0~10℃ 제조 후 3일(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '일반휘핑', '제조', '3일', '냉장', '0~10℃', '', '제조 3일')));
+    it.madeDate = md;
+    const mdE = dateShift(-5), edE = dateAddDays(mdE, 3), rdE = dateShift(-8);
+    mk('c_ztop_expiry', 'z3_topping', 'expired_consumption',
+      { receivedDate: rdE, madeDate: mdE, expiryDate: edE, note: '제조 ' + mdOf(mdE) + ' · 냉장 0~10℃ 제조 후 3일(→ ' + mdOf(edE) + '까지) 경과' },
+      '일반휘핑은 제조 후 냉장(0~10℃)에서 3일 안에 사용합니다.');
+    mk('c_ztop_seal', 'z3_topping', 'seal_bad',
+      { seal: 'loose', note: '용기 뚜껑이 완전히 닫히지 않음' });
+    mk('c_ztop_label', 'z3_topping', 'missing_label',
+      { madeDate: '', labelStatus: 'missing', note: '제조일·소비기한 라벨 미부착' });
+    mk('c_ztop_room', 'z3_topping', 'wrong_storage',
+      { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '제조한 일반휘핑이 실온(1~35℃)에 방치됨 · 냉장 0~10℃ 보관 필요' },
+      '제조한 일반휘핑은 냉장(0~10℃)에 보관하고 3일 안에 사용합니다.',
+      '실온에 있던 휘핑크림 토핑을 냉장 보관대(0~10℃)로 옮깁니다.',
+      '❄️ 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  // 콜드브루 원액 — 콜드브루 원액 | 개봉 | 14일 | 냉장
+  (function () {
+    const rd = dateShift(-12), od = dateShift(-5), ed = dateAddDays(od, 14);
+    add(makeBaseItem('z3_coldbrew', 'zone3', 's5', '콜드브루 원액', '콜드브루 원액', '☕',
+      '냉장 보관 (0~10℃) · 개봉 후 14일', rd, ed, od, '해당 없음',
+      '콜드브루 원액 (이전 개봉분)', dateShift(-18),
+      '개봉 ' + mdOf(od) + ' · 냉장 0~10℃ 개봉 후 14일(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '콜드브루 원액', '개봉', '14일', '냉장', '0~10℃', '', '개봉 14일')));
+    const odE = dateShift(-16), edE = dateAddDays(odE, 14), rdE = dateShift(-20);
+    mk('c_coldbrew_expiry', 'z3_coldbrew', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 14일(→ ' + mdOf(edE) + '까지) 경과' },
+      '콜드브루 원액은 개봉 후 냉장(0~10℃)에서 14일 안에 사용합니다.');
+    mk('c_coldbrew_label', 'z3_coldbrew', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미부착' });
+    mk('c_coldbrew_seal', 'z3_coldbrew', 'seal_bad',
+      { seal: 'loose', note: '원액 용기 뚜껑이 닫히지 않아 산소·이물에 노출됨' });
+    mk('c_coldbrew_room', 'z3_coldbrew', 'wrong_storage',
+      { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '개봉한 콜드브루 원액이 실온(1~35℃)에 방치됨 · 냉장 0~10℃ 보관 필요' },
+      '개봉한 콜드브루 원액은 냉장(0~10℃)에 보관하고 14일 안에 사용합니다.',
+      '실온에 있던 콜드브루 원액을 냉장 보관대(0~10℃)로 옮깁니다.',
+      '❄️ 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  // 삶은 펄 — 삶은 펄 | 제조 | 24H | 냉장
+  (function () {
+    const rd = dateShift(-4), md = dateShift(0), ed = dateAddDays(md, 1);
+    const it = add(makeBaseItem('z3_boiled_pearl', 'zone3', 's6', '삶은 펄', '삶은 펄', '🧋',
+      '냉장 보관 (0~10℃) · 제조 후 24H', rd, ed, '해당 없음', '해당 없음',
+      '삶은 펄 (이전 제조분)', dateShift(-8),
+      '삶은 펄 · 제조 ' + mdOf(md) + ' · 냉장 0~10℃ 24H(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '삶은 펄', '제조', '24H', '냉장', '0~10℃', '', '제조 24H')));
+    it.madeDate = md;
+    const mdE = dateShift(-2), edE = dateAddDays(mdE, 1), rdE = dateShift(-3);
+    mk('c_boiled_expiry', 'z3_boiled_pearl', 'expired_consumption',
+      { receivedDate: rdE, madeDate: mdE, expiryDate: edE, note: '제조 ' + mdOf(mdE) + ' · 냉장 0~10℃ 24H(→ ' + mdOf(edE) + '까지) 경과' },
+      '삶은 펄은 제조 후 냉장(0~10℃)에서 24시간 안에 사용합니다.');
+    mk('c_boiled_label', 'z3_boiled_pearl', 'missing_label',
+      { madeDate: '', labelStatus: 'missing', note: '제조일·소비기한 라벨 미부착' });
+    mk('c_boiled_seal', 'z3_boiled_pearl', 'seal_bad',
+      { seal: 'loose', note: '펄 용기 뚜껑이 완전히 닫히지 않아 마르고 이물에 노출됨' });
+  })();
+
+  // 소분한 펄 (해동후) — (해동후) 소분한 펄 | 소분 | 5일 | 냉장
+  (function () {
+    const rd = dateShift(-6), od = dateShift(-5), pd = dateShift(-1), ed = dateAddDays(pd, 5);
+    add(makeBaseItem('z3_pearl', 'zone3', 's8', '소분한 펄 (해동후)', '소분한 펄', '🧋',
+      '냉장 보관 (0~10℃) · 소분 후 5일', rd, ed, od, pd,
+      '소분한 펄 (이전 소분분)', dateShift(-12),
+      '상온 해동 12H 후 소분 ' + mdOf(pd) + ' · 냉장 0~10℃ 소분 후 5일(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '(해동후) 소분한 펄', '소분', '5일', '냉장', '0~10℃', '', '소분 5일')));
+    const rdE = dateShift(-18), odE = dateShift(-16), pdE = dateShift(-7), edE = dateAddDays(pdE, 5);
+    mk('c_pearl_portion_expiry', 'z3_pearl', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, portionDate: pdE, expiryDate: edE, note: '소분 ' + mdOf(pdE) + ' · 냉장 0~10℃ 소분 후 5일(→ ' + mdOf(edE) + '까지) 경과' },
+      '해동 후 소분한 펄은 냉장(0~10℃)에서 5일 안에 사용합니다.');
+    mk('c_pearl_label', 'z3_pearl', 'missing_label',
+      { portionDate: '', labelStatus: 'missing', note: '소분 용기 관리 라벨 미부착' });
+    mk('c_pearl_room', 'z3_pearl', 'wrong_storage',
+      { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '소분한 펄이 실온(1~35℃)에 방치됨 · 냉장 0~10℃ 보관 필요' },
+      '해동 후 소분한 펄은 냉장(0~10℃)에 보관하고 5일 안에 사용합니다. (상온 해동은 해동 전 펄만)',
+      '실온에 있던 소분한 펄을 냉장 보관대(0~10℃)로 옮깁니다.',
+      '❄️ 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  // 식힌 에스프레소 샷 — 식힌 에스프레소 샷 | 제조 | 당일폐기 | 냉장
+  (function () {
+    const md = dateShift(0);
+    const it = add(makeBaseItem('z3_espresso', 'zone3', 's7', '식힌 에스프레소 샷', '에스프레소 샷', '☕',
+      '냉장 보관 (0~10℃) · 제조 당일 폐기', '', md, '해당 없음', '해당 없음',
+      '에스프레소 샷 (전일 추출분)', dateShift(-1),
+      '오늘(' + mdOf(md) + ') 추출 · 냉장 0~10℃ · 제조 당일 폐기',
+      regInfo(SHEET_D, '식힌 에스프레소 샷', '제조', '당일폐기', '냉장', '0~10℃', '', '제조 당일폐기')));
+    it.madeDate = md;
+    const mdE = dateShift(-1);
+    mk('c_espresso_dayold', 'z3_espresso', 'expired_consumption',
+      { madeDate: mdE, expiryDate: mdE, note: '전일(' + mdOf(mdE) + ') 추출분 보관 · 식힌 에스프레소 샷은 제조 당일 폐기' },
+      '식힌 에스프레소 샷은 제조(추출) 당일에만 사용하고, 전일 추출분은 맛·향미 저하와 변질 우려가 있어 즉시 폐기합니다.',
+      '전일 추출분 에스프레소 샷은 🗑️ 폐기함으로 이동해 즉시 폐기하고, 오늘 추출분으로 교체합니다.');
+    mk('c_espresso_label', 'z3_espresso', 'missing_label',
+      { madeDate: '', labelStatus: 'missing', note: '제조(추출)일·소비기한 라벨 미부착 (언제 추출했는지 확인 불가)' });
+    mk('c_espresso_seal', 'z3_espresso', 'seal_bad',
+      { seal: 'loose', note: '추출액 용기 뚜껑이 닫히지 않아 공기·이물에 노출됨' });
+  })();
+
+  /* ===================== ZONE 04 · 식자재 창고 ===================== */
+  // 원두 1kg — 내규표 외 품목(건조 보관)
+  (function () {
+    add(makeBaseItem('z4_beans', 'zone4', 's1', '원두 1kg', '원두 1kg', '☕',
+      '상온·건조 보관 (직사광선·습기 피함) · 지정 선반', dateShift(-7), dateShift(25), '미개봉', '해당 없음',
+      '원두 1kg (이전 입고분)', dateShift(-10),
+      '미개봉 · 건조한 지정 선반 보관 · 내규표(음료/디저트·베이커리 자재) 외 원두', null));
+    mk('c_beans_fifo', 'z4_beans', 'fifo',
+      { receivedDate: dateShift(-2), placement: 'fifo_violation', lotIn: dateShift(-2), swapLabel: '원두 1kg (이전 입고분)', swapEmoji: '☕', swapLotIn: dateShift(-10), note: '신규 입고분(' + mdOf(dateShift(-2)) + ')이 앞쪽에, 이전 입고분(' + mdOf(dateShift(-10)) + ')이 뒤쪽에 배치됨' });
+    const expE = dateShift(-2);
+    mk('c_beans_expiry', 'z4_beans', 'expired_consumption',
+      { receivedDate: dateShift(-30), expiryDate: expE, note: '소비기한 ' + mdOf(expE) + ' 경과' });
+    mk('c_beans_sink', 'z4_beans', 'wrong_storage',
+      { storage: '물기 묻은 싱크대 위 (상온 방치 · 습기 주의)', placement: 'normal', note: '원두가 물기 묻은 싱크대 위에 보관됨 · 습기로 변질·곰팡이 우려' },
+      '원두는 습기와 직사광선, 냄새를 피해 건조한 지정 보관 위치에 밀폐 보관해야 합니다.',
+      '물기 묻은 싱크대에서 원두를 꺼내 건조한 지정 보관 위치(이격 선반)로 이동합니다.',
+      '🗄️ 건조한 지정 보관 위치로 이동');
+  })();
+
+  // 초코소스 (토핑용) 2kg — 초코소스, 카라멜소스 (토핑용) | 개봉 | 1개월 | 실온 · (소분) 4일 / 마감 시 냉장고보관
+  (function () {
+    const rd = dateShift(-10), ed = dateShift(12);
+    add(makeBaseItem('z4_sauce', 'zone4', 's2', '초코소스 (토핑용) 2kg', '초코소스 2kg', '🍫',
+      '실온 보관 (1~35℃) · 개봉 후 1개월', rd, ed, '미개봉', '해당 없음',
+      '초코소스 2kg (이전 입고분)', dateShift(-15),
+      '미개봉 · 실온 1~35℃ 보관 · 개봉 후 1개월(소분 4일, 마감 시 냉장고보관 1~10℃)',
+      regInfo(SHEET_D, '초코소스, 카라멜소스 (토핑용)', '개봉', '1개월', '실온', '1~35℃', '(소분) 4일 / 마감 시 냉장고보관 (1~10℃)', '개봉 1개월')));
+    mk('c_sauce_fifo', 'z4_sauce', 'fifo',
+      { receivedDate: dateShift(-2), placement: 'fifo_violation', lotIn: dateShift(-2), swapLabel: '초코소스 2kg (이전 입고분)', swapEmoji: '🍫', swapLotIn: dateShift(-15), note: '신규 입고분(' + mdOf(dateShift(-2)) + ')이 앞쪽 우선 사용 위치에 배치됨' });
+    mk('c_sauce_floor', 'z4_sauce', 'floor_storage',
+      { placement: 'floor', note: '소스 통이 바닥에 직접 적재됨' });
+    const odE = dateShift(-35), edE = dateAddMonths(odE, 1), rdE = dateShift(-37);
+    mk('c_sauce_open_expiry', 'z4_sauce', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 실온 1~35℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '토핑용 초코소스는 개봉 후 실온(1~35℃) 1개월 안에 사용합니다. (소분 4일 / 마감 시 냉장고보관 1~10℃)');
+  })();
+
+  // 꿀 2kg — 꿀 | 개봉 | 1개월 | 상온 (15~25℃)
+  (function () {
+    const rd = dateShift(-14), od = dateShift(-6), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z4_honey', 'zone4', 's3', '꿀 2kg', '꿀', '🍯',
+      '상온 보관 (15~25℃) · 개봉 후 1개월', rd, ed, od, '해당 없음',
+      '꿀 2kg (이전 개봉분)', dateShift(-20),
+      '개봉 ' + mdOf(od) + ' · 상온 15~25℃ 개봉 후 1개월(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '꿀', '개봉', '1개월', '상온', '15~25℃', '상온 보관 (15~25℃)', '개봉 1개월')));
+    const odE = dateShift(-40), edE = dateAddMonths(odE, 1), rdE = dateShift(-43);
+    mk('c_honey_expiry', 'z4_honey', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 상온 15~25℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '꿀은 상온(15~25℃)에서 개봉 후 1개월 안에 사용합니다.');
+    mk('c_honey_label', 'z4_honey', 'missing_label',
+      { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미부착' });
+    mk('c_honey_wrong', 'z4_honey', 'wrong_storage',
+      { storage: '냉장 보관 (상온 보관 필요)', placement: 'normal', note: '꿀이 냉장 보관대에 들어가 있음 · 상온 15~25℃ 보관 필요' },
+      '꿀은 상온(15~25℃)에서 보관합니다. 냉장 보관 시 결정이 생겨 품질이 떨어집니다.',
+      '냉장 보관대의 꿀을 상온 보관 선반(15~25℃)으로 옮깁니다.',
+      '🗄️ 상온 보관 선반(15~25℃)으로 이동');
+    mk('c_honey_floor', 'z4_honey', 'floor_storage',
+      { placement: 'floor', note: '꿀 통이 바닥에 직접 적재됨' });
+  })();
+
+  // 메이플시럽 2L — 메이플시럽 | 개봉 | 1개월 | 냉장 · (개봉전) 실온 / (소분) 당일폐기
+  (function () {
+    const rd = dateShift(-8), od = dateShift(-3), ed = dateAddMonths(od, 1);
+    add(makeBaseItem('z4_maple', 'zone4', 's4', '메이플시럽 2L', '메이플시럽', '🍁',
+      '냉장 보관 (0~10℃) · 개봉 후 1개월', rd, ed, od, '해당 없음',
+      '메이플시럽 2L (이전 입고분)', dateShift(-15),
+      '개봉 ' + mdOf(od) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · 개봉 전 실온 / (소분) 당일폐기',
+      regInfo(SHEET_D, '메이플시럽', '개봉', '1개월', '냉장', '0~10℃', '(개봉전) 실온 / (소분) 당일폐기', '개봉 1개월')));
+    mk('c_maple_fifo', 'z4_maple', 'fifo',
+      { receivedDate: dateShift(-2), openedDate: '미개봉', placement: 'fifo_violation', lotIn: dateShift(-2), swapLabel: '메이플시럽 2L (이전 입고분)', swapEmoji: '🍁', swapLotIn: dateShift(-15), note: '신규 입고분(' + mdOf(dateShift(-2)) + ')이 앞쪽에, 이전 입고분(' + mdOf(dateShift(-15)) + ')이 뒤쪽에 배치됨' });
+    mk('c_maple_floor', 'z4_maple', 'floor_storage',
+      { placement: 'floor', note: '시럽 통이 바닥 팔레트 없이 직접 적재됨' });
+    const odE = dateShift(-40), edE = dateAddMonths(odE, 1), rdE = dateShift(-43);
+    mk('c_maple_expiry', 'z4_maple', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
+      '개봉한 메이플시럽은 냉장(0~10℃)에서 1개월 안에 사용합니다. (개봉 전에는 실온, 소분 시 당일 폐기)');
+    mk('c_maple_room', 'z4_maple', 'wrong_storage',
+      { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '개봉한 메이플시럽이 창고 실온(1~35℃) 선반에 방치됨 · 냉장 0~10℃ 보관 필요' },
+      '개봉한 메이플시럽은 냉장(0~10℃)에 보관하고 1개월 안에 사용합니다. (개봉 전만 실온 보관)',
+      '실온에 있던 메이플시럽을 냉장 보관대(0~10℃)로 옮깁니다.',
+      '❄️ 냉장 보관대(0~10℃)로 이동');
+  })();
+
+  // 딸기 그래놀라 (소분) — 딸기 그래놀라 | 소분 | 14일 | 실온 · 개봉 후 1개월
+  (function () {
+    const rd = dateShift(-12), od = dateShift(-10), pd = dateShift(-4), ed = dateAddDays(pd, 14);
+    add(makeBaseItem('z4_granola', 'zone4', 's5', '딸기 그래놀라 (소분)', '딸기 그래놀라', '🥣',
+      '실온 보관 (1~35℃) · 소분 후 14일', rd, ed, od, pd,
+      '딸기 그래놀라 (이전 소분분)', dateShift(-18),
+      '개봉 ' + mdOf(od) + ' · 소분 ' + mdOf(pd) + ' · 실온 1~35℃ 개봉 후 1개월 / 소분 후 14일(→ ' + mdOf(ed) + '까지)',
+      regInfo(SHEET_D, '딸기 그래놀라', '소분', '14일', '실온', '1~35℃', '개봉 후 1개월', '소분 14일')));
+    const rdE = dateShift(-22), odE = dateShift(-20), pdE = dateShift(-16), edE = dateAddDays(pdE, 14);
+    mk('c_granola_expiry', 'z4_granola', 'expired_consumption',
+      { receivedDate: rdE, openedDate: odE, portionDate: pdE, expiryDate: edE, note: '소분 ' + mdOf(pdE) + ' · 실온 1~35℃ 소분 후 14일(→ ' + mdOf(edE) + '까지) 경과' },
+      '딸기 그래놀라 토핑은 소분 후 실온(1~35℃)에서 14일 안에 사용합니다. (개봉 후에는 1개월)');
+    mk('c_granola_label', 'z4_granola', 'missing_label',
+      { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' });
+    mk('c_granola_seal', 'z4_granola', 'seal_bad',
+      { seal: 'loose', note: '지퍼백이 완전히 닫히지 않아 눅눅해지고 이물에 노출됨' });
+  })();
+
+  // 미개봉 식자재 박스 — 내규표 외 품목(실온 보관)
+  (function () {
+    add(makeBaseItem('z4_box', 'zone4', 's6', '미개봉 식자재 박스', '식자재 박스', '📦',
+      '실온 보관 (1~35℃) · 이격 선반', dateShift(-11), dateShift(40), '미개봉', '해당 없음',
+      '식자재 박스 (이전 입고분)', dateShift(-12),
+      '미개봉 박스 · 이격 선반(바닥 15cm 이상) 보관', null));
+    mk('c_box_floor', 'z4_box', 'floor_storage',
+      { placement: 'floor', note: '미개봉 식자재 박스가 바닥에 직접 적재됨' });
+    const expE = dateShift(-4);
+    mk('c_box_expiry', 'z4_box', 'expired_consumption',
+      { receivedDate: dateShift(-40), expiryDate: expE, note: '소비기한 ' + mdOf(expE) + ' 경과' });
+  })();
 
   return {
     id: 'hygiene_v1',
     title: '위생수사대 : 매장에 숨은 10가지 문제를 찾아라!',
     subtitle: '오늘은 내가 위생점검관!',
     isExampleData: true,
-    exampleNotice: '본 데이터는 메가MGC커피 교육용 예시 데이터입니다.',
+    exampleNotice: '본 데이터는 메가MGC커피 교육용 예시 데이터이며, 식품안전보관일은 2026.01 ver 내규표를 기준으로 합니다.',
     settings: Object.assign({}, DEFAULT_SETTINGS),
     zones: ZONES.map(function (z) { return Object.assign({}, z); }),
     items: items,
     cases: cases
   };
 }
+
 
 const FUTURE_MODULES = [
   { id: 'equipment_v2', title: '장비 청결 관리 편', desc: '제빙기·커피머신·블렌더 세척·살균 상태 점검', status: '예정' },
@@ -2743,21 +3277,39 @@ function shortDate(s) {
 function storageShort(storage) {
   const s = String(storage || '').trim();
   if (!s) return '';
-  if (s.indexOf('상온') >= 0 && s.indexOf('냉장') >= 0) return '상온 방치 (냉장 보관 필요)';
+  // 위반 표기(예: '실온 방치 (냉장 보관 필요)', '해동 후 재냉동 (재냉동 금지)')는 짧은 문구 그대로 보여 준다
+  if (isViolationStorageText(s)) return s;
   const head = s.split('(')[0].split('·')[0].trim();
   return head || s;
+}
+function isViolationStorageText(s) {
+  const t = String(s || '');
+  return t.indexOf('보관 필요') >= 0 || t.indexOf('해동 필요') >= 0 || t.indexOf('금지') >= 0;
+}
+// 보관 유형 배지 — 내규 기준(냉장 0~10℃ / 냉동 -18℃ 이하 / 실온 1~35℃ / 상온 15~25℃)
+function storageBadgeText(item) {
+  const s = String(item.storage || '').trim();
+  if (isViolationStorageText(s)) return storageShort(s);
+  const reg = item.reg;
+  if (reg && reg.type) return reg.type + (reg.temp ? ' ' + reg.temp : '');
+  return storageShort(s);
+}
+function safeBadgeText(item) {
+  const reg = item.reg;
+  if (!reg) return '';
+  return reg.safeShort || '';
 }
 function labelScheduleText(item) {
   const bits = [];
   const od = String(item.openedDate === undefined || item.openedDate === null ? '' : item.openedDate).trim();
   const pd = String(item.portionDate === undefined || item.portionDate === null ? '' : item.portionDate).trim();
   const hasThaw = item.thawedDate !== undefined;
-  const hasExtract = item.extractedDate !== undefined;
-  // 해동·추출 품목은 입고일 대신 해동일·추출일을 적는다
+  const hasMade = item.madeDate !== undefined;
+  // 해동·제조 품목은 입고일 대신 해동일·제조일을 적는다
   if (hasThaw) bits.push(isYMD(item.thawedDate) ? '해동 ' + shortDate(item.thawedDate) : '해동 미표기');
-  else if (hasExtract) bits.push(isYMD(item.extractedDate) ? '추출 ' + shortDate(item.extractedDate) : '추출 미표기');
+  else if (hasMade) bits.push(isYMD(item.madeDate) ? '제조 ' + shortDate(item.madeDate) : '제조 미표기');
   else bits.push('입고 ' + shortDate(item.receivedDate));
-  if (hasThaw || hasExtract) return bits.join(' · ');
+  if (hasThaw || hasMade) return bits.join(' · ');
   // 소분은 개봉한 제품을 덜어 담는 일이라, 소분일이 있으면 '미개봉'일 수 없다
   if (isYMD(pd)) {
     bits.push(isYMD(od) ? '개봉 ' + shortDate(od) : '개봉 미표기');
@@ -2767,20 +3319,23 @@ function labelScheduleText(item) {
   if (od === '미개봉') bits.push('미개봉');
   else if (!od) { if (item.labelStatus === 'missing') bits.push('개봉 미표기'); }
   else if (od !== '해당 없음') bits.push('개봉 ' + shortDate(od));
-  if (!pd && item.labelStatus === 'missing' && od !== '미개봉') bits.push('소분 미표기');
+  if (item.labelStatus === 'missing' && bits.indexOf('개봉 미표기') < 0 && bits.indexOf('소분 미표기') < 0) bits.push('라벨 미표기');
   return bits.join(' · ');
 }
 function labelConditionText(item) {
   const bits = [];
-  const st = storageShort(item.storage);
+  const st = storageBadgeText(item);
   if (st) bits.push(st);
+  const violated = isViolationStorageText(item.storage);
+  if (!violated) {
+    const safe = safeBadgeText(item);
+    if (safe) bits.push(safe);
+  }
   if (item.placement === 'fifo_violation') {
     const old = item.olderLot && item.olderLot.lotIn ? shortDate(item.olderLot.lotIn) : '';
     bits.push('앞쪽 신규 입고' + (old ? ' / 뒤쪽 ' + old : ''));
   } else if (item.placement === 'floor') {
     bits.push('바닥 직접 적재');
-  } else {
-    bits.push(item.zone === 'zone4' ? '선반 정위치' : '정위치');
   }
   if (item.seal === 'loose') bits.push('밀폐 불량');
   else if (item.seal === 'dirty') bits.push('펌프 오염');
@@ -2873,7 +3428,7 @@ function renderInspectModal() {
     const reasonObj = REASONS[inspectState.chosenReason] || REASONS.expired_consumption;
     const mech = mechanicFor(item, inspectState.chosenReason);
     let actionHtml = '';
-    if (mech.target === 'bin' || mech.target === 'shelf' || mech.target === 'fridge' || mech.target === 'dry_shelf') {
+    if (DRAG_TARGETS.indexOf(mech.target) >= 0) {
       actionHtml = '<div class="drag-play">' +
         '<div class="drag-item" id="drag-item" role="button" tabindex="0" aria-label="' + escapeHtml(item.short || item.name) + '">' +
           '<span class="di-emoji" aria-hidden="true">' + itemIconHtml(item) + '</span><span class="di-name">' + escapeHtml(item.short || item.name) + '</span></div>' +
@@ -3405,6 +3960,8 @@ function showResultScreen() {
       '<div class="principle"><b>FEFO</b><span>선기한선출 — 소비기한이 짧게 남은 제품을 우선 사용합니다.</span></div>' +
       '<div class="principle"><b>개봉·소분</b><span>개봉·소분한 식자재는 새 용기에 소분일·소비기한 라벨을 붙여 관리합니다.</span></div>' +
       '<div class="principle"><b>경과 금지</b><span>소비기한이 지난 제품은 아까워도 즉시 폐기합니다.</span></div>' +
+      '<div class="principle"><b>안전보관일</b><span>냉장 0~10℃ · 냉동 -18℃ 이하 · 실온 1~35℃ · 상온 15~25℃ — 개봉·소분·제조·해동 후 기준 일수(3일·5일·14일·1개월·24H·48H·당일폐기)를 지킵니다. (음료/디저트 자재는 해동 포함, 베이커리 자재는 해동 미포함 기준)</span></div>' +
+      '<div class="principle"><b>해동 원칙</b><span>해동은 반드시 냉장고에서! 재냉동·쇼케이스 해동은 금지입니다. (단, 타피오카 펄은 상온 해동)</span></div>' +
       '<div class="principle"><b>미확인 보류</b><span>라벨·날짜가 확인되지 않으면 임의로 적지 말고, 기록 확인 전까지 사용을 보류합니다.</span></div>' +
     '</div></div>' +
     '<div class="result-btns">' +
@@ -3465,7 +4022,7 @@ function buildSummaryText(score, grade, zones, defects, missed) {
   lines.push('구역별: ' + zones.map(function (zr) { return zr.zone.name + ' ' + (zr.maxPts > 0 ? zr.pts + '/' + zr.maxPts + '점' : '부적합 없음'); }).join(' / '));
   if (missed.length) lines.push('놓친 부적합: ' + missed.map(function (m) { return m.item.name + '(' + REASONS[m.item.defectReason].label + ')'; }).join(', '));
   else lines.push('놓친 부적합: 없음');
-  lines.push('핵심 원칙: FIFO 선입선출 / FEFO 선기한선출 / 개봉·소분 라벨 관리 / 소비기한 경과 즉시 폐기 / 미확인 제품 사용 보류');
+  lines.push('핵심 원칙: FIFO 선입선출 / FEFO 선기한선출 / 개봉·소분 라벨 관리 / 소비기한 경과 즉시 폐기 / 미확인 제품 사용 보류 / 안전보관일(냉장 0~10℃·냉동 -18℃ 이하·실온 1~35℃·상온 15~25℃, 개봉·소분·제조·해동 후 기준) / 해동은 냉장고에서, 재냉동·쇼케이스 해동 금지(타피오카 펄만 상온 해동)');
   return lines.join('\n');
 }
 
@@ -3712,7 +4269,7 @@ function describeOverrides(c, item) {
   const bits = [];
   const expWord = item && item.id === 'z1_milk' ? '유통기한' : '소비기한';
   if (ov.receivedDate) bits.push('입고일 ' + fmtDate(ov.receivedDate));
-  if (ov.extractedDate) bits.push('추출일 ' + fmtDate(ov.extractedDate));
+  if (ov.madeDate) bits.push('제조일 ' + fmtDate(ov.madeDate));
   if (ov.thawedDate) bits.push('해동일 ' + fmtDate(ov.thawedDate));
   if (ov.expiryDate) bits.push(expWord + ' ' + fmtDate(ov.expiryDate));
   if (ov.openedDate !== undefined) bits.push('개봉일 ' + (ov.openedDate ? fmtDate(ov.openedDate) : '미표기'));
@@ -3826,7 +4383,7 @@ function renderAdminItemsPanel(cfg) {
           '<div class="field"><label>소비기한 변경</label><input type="text" data-case-ov="expiryDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.expiryDate || '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
           '<div class="field"><label>개봉일 변경</label><input type="text" data-case-ov="openedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.openedDate !== undefined ? ov.openedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
           '<div class="field"><label>소분일 변경</label><input type="text" data-case-ov="portionDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.portionDate !== undefined ? ov.portionDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
-          (it.extractedDate !== undefined ? '<div class="field"><label>추출일 변경</label><input type="text" data-case-ov="extractedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.extractedDate !== undefined ? ov.extractedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' : '') +
+          (it.madeDate !== undefined ? '<div class="field"><label>제조일 변경</label><input type="text" data-case-ov="madeDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.madeDate !== undefined ? ov.madeDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' : '') +
           (it.thawedDate !== undefined ? '<div class="field"><label>해동일 변경</label><input type="text" data-case-ov="thawedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.thawedDate !== undefined ? ov.thawedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' : '') +
           '<div class="field full"><label>교육 피드백 문구</label><textarea data-case-field="feedback" data-case-id="' + escapeHtml(c.id) + '">' + escapeHtml(c.feedback || '') + '</textarea></div>' +
           '<div class="field full"><label>올바른 시정조치 안내 문구</label><textarea data-case-field="guide" data-case-id="' + escapeHtml(c.id) + '">' + escapeHtml(c.guide || '') + '</textarea></div>' +
@@ -3840,7 +4397,7 @@ function renderAdminItemsPanel(cfg) {
         '<span class="item-edit-meta">' + it.zone + ' · slot ' + it.slot + '</span></div>' +
       '<div class="form-grid">' +
         '<div class="field"><label>입고일</label><input type="text" data-item-field="receivedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.receivedDate || '') + '" /></div>' +
-        (it.extractedDate !== undefined ? '<div class="field"><label>추출일</label><input type="text" data-item-field="extractedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.extractedDate || '') + '" /></div>' : '') +
+        (it.madeDate !== undefined ? '<div class="field"><label>제조일</label><input type="text" data-item-field="madeDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.madeDate || '') + '" /></div>' : '') +
         (it.thawedDate !== undefined ? '<div class="field"><label>해동일</label><input type="text" data-item-field="thawedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.thawedDate || '') + '" /></div>' : '') +
         '<div class="field"><label>' + (it.id === 'z1_milk' ? '유통기한' : '소비기한') + '</label><input type="text" data-item-field="expiryDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.expiryDate || '') + '" /></div>' +
         '<div class="field"><label>개봉일</label><input type="text" data-item-field="openedDate" data-item-id="' + escapeHtml(it.id) + '" value="' + escapeHtml(it.openedDate || '') + '" /></div>' +
@@ -3917,7 +4474,7 @@ function renderAdminSelfTestPanel(cfg) {
 function runAdminSelfTest(cfg) {
   const results = [];
   const today = todayYMD();
-  const allowedOverrideKeys = ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'extractedDate', 'thawedDate', 'labelStatus', 'seal', 'placement', 'storage', 'note', 'lotIn', 'swapLabel', 'swapEmoji', 'swapLotIn'];
+  const allowedOverrideKeys = ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'madeDate', 'thawedDate', 'labelStatus', 'seal', 'placement', 'storage', 'note', 'lotIn', 'swapLabel', 'swapEmoji', 'swapLotIn'];
   const validLooseDates = ['미개봉', '해당 없음', '미표기', ''];
 
   // 1) schema & settings
@@ -3949,7 +4506,7 @@ function runAdminSelfTest(cfg) {
       const z = ZONES.some(function (x) { return x.id === it.zone; });
       if (!z) issues.push(it.id + ': 알 수 없는 구역 ' + it.zone);
       else if (!ZONE_SLOTS[it.zone] || !ZONE_SLOTS[it.zone][it.slot]) issues.push(it.id + ': 구역 슬롯(' + it.slot + ')이 없습니다.');
-      ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'extractedDate', 'thawedDate'].forEach(function (f) {
+      ['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'madeDate', 'thawedDate'].forEach(function (f) {
         const v = it[f];
         if (v !== undefined && v !== null && String(v).trim() !== '' && !isYMD(v) && validLooseDates.indexOf(String(v).trim()) < 0) issues.push(it.id + ': ' + f + ' 형식 오류 (' + v + ')');
       });
@@ -3976,7 +4533,7 @@ function runAdminSelfTest(cfg) {
       Object.keys(c.overrides || {}).forEach(function (k) {
         if (allowedOverrideKeys.indexOf(k) < 0) issues.push(c.id + ': 알 수 없는 변경 필드 ' + k);
         const v = c.overrides[k];
-        if (['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'extractedDate', 'thawedDate'].indexOf(k) >= 0 && String(v).trim() !== '' && !isYMD(v) && validLooseDates.indexOf(String(v).trim()) < 0) issues.push(c.id + ': ' + k + ' 형식 오류 (' + v + ')');
+        if (['receivedDate', 'expiryDate', 'openedDate', 'portionDate', 'madeDate', 'thawedDate'].indexOf(k) >= 0 && String(v).trim() !== '' && !isYMD(v) && validLooseDates.indexOf(String(v).trim()) < 0) issues.push(c.id + ': ' + k + ' 형식 오류 (' + v + ')');
       });
     });
     results.push({ ok: issues.length === 0, title: '부적합 사례 참조 · 정답 · 시정조치 · 피드백', details: issues.length ? issues.join('\n') : (cfg.cases.length + '개 사례 모두 존재하는 식자재·사유·시정조치·교육 문구를 갖고 있습니다.') });
@@ -3990,10 +4547,12 @@ function runAdminSelfTest(cfg) {
       if (!base || !REASONS[c.reason]) return;
       const rt = applyOverridesToItem(base, c.overrides || {});
       if (c.reason === 'expired_consumption') {
+        const openRuleOver = rt.id === 'z1_milk' && isYMD(rt.openedDate) && rt.openedDate < today && String(rt.note || '').indexOf('경과') >= 0;
         if (!isYMD(rt.expiryDate)) issues.push(c.id + ': 소비기한 날짜가 없습니다.');
-        else if (rt.expiryDate >= today) issues.push(c.id + ': 소비기한(' + rt.expiryDate + ')이 오늘(' + today + ') 기준 아직 경과하지 않았습니다.');
+        else if (rt.expiryDate >= today && !openRuleOver) issues.push(c.id + ': 소비기한(' + rt.expiryDate + ')이 오늘(' + today + ') 기준 아직 경과하지 않았습니다.');
       } else if (c.reason === 'missing_label') {
-        const hasBlank = rt.labelStatus === 'missing' && (!rt.openedDate || !String(rt.openedDate).trim() || !rt.portionDate || !String(rt.portionDate).trim());
+        const blank = function (v) { return !v || !String(v).trim() || String(v).trim() === '미표기'; };
+        const hasBlank = rt.labelStatus === 'missing' && (blank(rt.openedDate) || blank(rt.portionDate) || (rt.madeDate !== undefined && blank(rt.madeDate)) || (rt.thawedDate !== undefined && blank(rt.thawedDate)));
         if (!hasBlank) issues.push(c.id + ': 라벨 미부착 단서(labelStatus=missing 및 비어 있는 날짜)가 부족합니다.');
       } else if (c.reason === 'fifo') {
         if (rt.placement !== 'fifo_violation' || !rt.olderLot || !rt.olderLot.lotIn || !isYMD(rt.receivedDate) || rt.receivedDate <= rt.olderLot.lotIn) issues.push(c.id + ': 선입선출 단서(신규 입고일 > 이전 입고일, placement=fifo_violation)가 올바르지 않습니다.');
@@ -4095,6 +4654,39 @@ function runAdminSelfTest(cfg) {
       }
     });
     results.push({ ok: issues.length === 0, title: '시정조치 동작 연결 (드래그·재배치·선택지·폐기함)', details: issues.length ? issues.slice(0, 12).join('\n') : REASON_ORDER.length + '개 부적합 사유 모두 시정조치 동작과 연결되어 있고, 선택형 조치에는 정답 1개와 오답·함정 안내가 정상 설정되어 있습니다.' });
+  })();
+
+  // 8) 식품안전보관일 내규(2026.01 ver) 정합성
+  (function () {
+    const issues = [];
+    const OK_TYPES = ['냉장', '냉동', '실온', '상온'];
+    const OK_TEMP = { '냉장': '0~10℃', '실온': '1~35℃', '상온': '15~25℃' };
+    (cfg.items || []).forEach(function (it) {
+      const st = String(it.storage || '');
+      if (!it.reg) {
+        if (it.safeDays && it.safeDays !== '내규표 외') issues.push(it.id + ': 내규표 외 품목인데 safeDays가 있습니다 (' + it.safeDays + ')');
+        return;
+      }
+      if (OK_TYPES.indexOf(it.reg.type) < 0) issues.push(it.id + ': 보관 유형이 냉장/냉동/실온/상온이 아닙니다 (' + it.reg.type + ')');
+      if (OK_TEMP[it.reg.type] && it.reg.temp !== OK_TEMP[it.reg.type]) issues.push(it.id + ': 온도 기준 불일치 (' + it.reg.type + ' ' + it.reg.temp + ')');
+      if (st.indexOf(it.reg.type) < 0) issues.push(it.id + ': 보관 상태 문구에 「' + it.reg.type + '」이 없습니다 (' + st + ')');
+      if (it.reg.temp && st.indexOf(it.reg.temp) < 0) issues.push(it.id + ': 보관 상태 문구에 온도(' + it.reg.temp + ')가 없습니다 (' + st + ')');
+      if (!it.reg.safe || !it.reg.safeShort) issues.push(it.id + ': 안전보관일 기준이 없습니다');
+      if (it.safeDays !== it.reg.safe) issues.push(it.id + ': safeDays 불일치 (' + it.safeDays + ' ≠ ' + it.reg.safe + ')');
+      if (it.storageType !== it.reg.type) issues.push(it.id + ': storageType 불일치');
+      if (st.indexOf('0' + '~5') >= 0) issues.push(it.id + ': 옛 냉장 온도 기준이 남아 있습니다');
+    });
+    (cfg.cases || []).forEach(function (c) {
+      const base = itemById(cfg, c.itemId);
+      if (!base || !base.reg) return;
+      if (c.reason === 'wrong_storage') {
+        const ov = c.overrides || {};
+        if (!ov.storage || ov.storage === base.storage) issues.push(c.id + ': 보관 기준 위반 단서(보관 문구 변경)가 없습니다.');
+        else if (!isViolationStorageText(ov.storage)) issues.push(c.id + ': 보관 기준 위반 문구가 「보관 필요/해동 필요/금지」 꼴이 아닙니다 (' + ov.storage + ')');
+      }
+    });
+    const regCount = (cfg.items || []).filter(function (it) { return !!it.reg; }).length;
+    results.push({ ok: issues.length === 0, title: '식품안전보관일 내규 정합성 (2026.01 ver)', details: issues.length ? issues.slice(0, 15).join('\n') : ('내규표 품목 ' + regCount + '개 모두 보관 유형(냉장 0~10℃ / 냉동 -18℃ 이하 / 실온 1~35℃ / 상온 15~25℃)과 안전보관일 기준(safeDays)이 표와 일치합니다. 내규표 외 품목은 safeDays=내규표 외로 표시됩니다.') });
   })();
 
   const passed = results.filter(function (r) { return r.ok; }).length;
