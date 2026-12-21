@@ -425,22 +425,17 @@
   .map-pin {
     position: absolute; transform: translate(-50%, -50%);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    min-width: 78px; min-height: 48px; padding: 5px 9px 6px;
-    border: 2.5px solid var(--ink); border-radius: 14px; background: var(--white);
+    min-width: 64px; min-height: 44px; padding: 4px 8px 5px;
+    border: 2.5px solid var(--ink); border-radius: 13px; background: var(--white);
     box-shadow: 0 3px 0 var(--ink); cursor: pointer; z-index: 4;
     font-family: 'Jua', 'Pretendard', sans-serif; line-height: 1.05;
     transition: transform .14s cubic-bezier(.34,1.56,.64,1), background .15s;
   }
-  .map-pin::after {
-    content: ""; position: absolute; bottom: -8px; left: 50%; width: 13px; height: 13px;
-    background: inherit; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
-    transform: translateX(-50%) rotate(45deg); border-radius: 0 0 3px 0;
-  }
   .map-pin:hover, .map-pin:active { background: var(--yellow); }
   .map-pin:active { transform: translate(-50%, -48%) scale(.97); }
-  .map-pin .pin-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; color: var(--muted); }
-  .map-pin .pin-name { font-size: 14px; white-space: nowrap; }
-  .map-pin .pin-prog { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); }
+  .map-pin .pin-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800; color: var(--muted); }
+  .map-pin .pin-name { font-size: 13px; white-space: nowrap; }
+  .map-pin .pin-prog { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--muted); }
   .map-pin.done { background: var(--green-soft); }
   .map-pin.done .pin-prog { color: var(--green); font-weight: 800; }
   .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
@@ -469,7 +464,8 @@
   }
   @media (min-width: 720px) {
     .zone-grid { grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 16px; }
-    .map-pin { min-width: 104px; min-height: 54px; padding: 6px 12px; }
+    .map-pin { min-width: 104px; min-height: 54px; padding: 6px 12px; border-radius: 14px; }
+    .map-pin .pin-num { font-size: 10px; }
     .map-pin .pin-name { font-size: 16px; }
     .map-pin .pin-prog { font-size: 10px; }
     .zc-name { font-size: 17px; }
@@ -2745,6 +2741,37 @@ function xFaceRect(y0, y1, x, z0, z1, fill, stroke, sw) {
   return '<polygon points="' + P(y0, z1) + ' ' + P(y1, z1) + ' ' + P(y1, z0) + ' ' + P(y0, z0) + '" fill="' + fill + '" stroke="' + (stroke || '#1A1815') + '" stroke-width="' + (sw || 2) + '" stroke-linejoin="round"/>';
 }
 
+/* Overview zone callout layout: l/t = pin bubble centre (% of the 900x620 map),
+   tx/ty = exact target point (map units) the dashed pointer + ring lands on. */
+const OV_LAYOUT = {
+  zone1: { l: 23.89, t: 19.03, tx: 356, ty: 172 },
+  zone2: { l: 69.78, t: 22.26, tx: 668, ty: 278 },
+  zone3: { l: 21.11, t: 70.97, tx: 312, ty: 306 },
+  zone4: { l: 78.33, t: 87.10, tx: 615, ty: 430 }
+};
+function ovLeaderSVG(zone) {
+  const p = OV_LAYOUT[zone];
+  const x1 = p.l / 100 * 900, y1 = p.t / 100 * 620;
+  const x2 = p.tx, y2 = p.ty;
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.sqrt(dx * dx + dy * dy) || 1;
+  const ux = dx / len, uy = dy / len;
+  const nx = -uy, ny = ux;
+  const ring = 8.5;
+  const tipX = x2 - ux * ring, tipY = y2 - uy * ring;
+  const baseX = tipX - ux * 15, baseY = tipY - uy * 15;
+  const a1x = baseX + nx * 6.5, a1y = baseY + ny * 6.5;
+  const a2x = baseX - nx * 6.5, a2y = baseY - ny * 6.5;
+  const f = function (n) { return n.toFixed(1); };
+  return '<g class="ov-leader" pointer-events="none">' +
+    '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(baseX) + '" y2="' + f(baseY) + '" stroke="#FFFDF5" stroke-width="7" stroke-linecap="round" opacity=".75"/>' +
+    '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(baseX) + '" y2="' + f(baseY) + '" stroke="#1A1815" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.5 8.5"/>' +
+    '<polygon points="' + f(tipX) + ',' + f(tipY) + ' ' + f(a1x) + ',' + f(a1y) + ' ' + f(a2x) + ',' + f(a2y) + '" fill="#1A1815" stroke="#1A1815" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="' + f(x2) + '" cy="' + f(y2) + '" r="' + ring + '" fill="#FFE100" stroke="#1A1815" stroke-width="2.6"/>' +
+    '<circle cx="' + f(x2) + '" cy="' + f(y2) + '" r="2.4" fill="#1A1815"/>' +
+  '</g>';
+}
+
 function buildOverviewSVG() {
   const W = 540, D = 380, H = 190;
   let tileLines = '';
@@ -2771,9 +2798,7 @@ function buildOverviewSVG() {
     '<ellipse cx="510" cy="566" rx="310" ry="46" fill="rgba(26,24,21,.1)"/>' +
     // floor
     '<polygon points="' + isoFloorPoly(0, 0, 0, W, D) + '" fill="#FBF5E4" stroke="#1A1815" stroke-width="3.5" stroke-linejoin="round"/>' +
-    '<g clip-path="url(#ov-floor-clip)">' + tileLines +
-      '<polygon points="' + isoFloorPoly(150, 95, 0.5, 230, 230) + '" fill="#FFF1A6" opacity=".62" stroke="#E3C600" stroke-width="2" stroke-dasharray="7 6"/>' +
-    '</g>' +
+    '<g clip-path="url(#ov-floor-clip)">' + tileLines + '</g>' +
     // walls
     '<polygon points="' + isoPts([isoMap(0, 0, 0), isoMap(W, 0, 0), isoMap(W, 0, H), isoMap(0, 0, H)]) + '" fill="url(#ov-wallR)" stroke="#1A1815" stroke-width="3.5" stroke-linejoin="round"/>' +
     '<polygon points="' + isoPts([isoMap(0, 0, 0), isoMap(0, D, 0), isoMap(0, D, H), isoMap(0, 0, H)]) + '" fill="url(#ov-wallL)" stroke="#1A1815" stroke-width="3.5" stroke-linejoin="round"/>' +
@@ -2781,14 +2806,18 @@ function buildOverviewSVG() {
     xFaceRect(0, D, 0, 0, 20, '#F5D400', '#1A1815', 2.2) +
     yFaceRect(0, W, 0, H - 10, H, '#FFE100', '#1A1815', 2.2) +
     xFaceRect(0, D, 0, H - 10, H, '#F5D400', '#1A1815', 2.2) +
-    // wall sign (right wall)
-    yFaceRect(302, 470, 0, 112, 164, '#1A1815', '#1A1815', 2.5) +
-    '<text x="636" y="128" text-anchor="middle" font-family="Jua, sans-serif" font-size="21" fill="#FFE100">MEGA MGC</text>' +
-    '<text x="636" y="148" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FFFDF5">HYGIENE CHECK</text>' +
-    // wall poster (left wall)
-    xFaceRect(105, 235, 0, 98, 158, '#FFFFFF', '#1A1815', 2.5) +
-    '<text x="332" y="128" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#1A1815" transform="rotate(-30 332 128)">위생점검</text>' +
-    '<path d="M318 150 l8 8 14 -16" fill="none" stroke="#0E7A46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    // wall sign (right wall) — board with lettering rotated to follow the wall, clear of the freezer and pins
+    yFaceRect(372, 528, 0, 98, 170, '#1A1815', '#1A1815', 2.5) +
+    '<g transform="rotate(30 761.8 262.8)">' +
+      '<text x="761.8" y="260" text-anchor="middle" font-family="Jua, sans-serif" font-size="18" fill="#FFE100">MEGA MGC</text>' +
+      '<text x="761.8" y="278" text-anchor="middle" font-family="Jua, sans-serif" font-size="10" fill="#FFFDF5">HYGIENE CHECK</text>' +
+    '</g>' +
+    // wall poster (left wall, lower corner — fully visible beside the fridge)
+    xFaceRect(250, 372, 0, 74, 136, '#FFFFFF', '#1A1815', 2.5) +
+    '<g transform="rotate(-30 234.5 230.4)">' +
+      '<text x="234.5" y="228" text-anchor="middle" font-family="Jua, sans-serif" font-size="15" fill="#1A1815">위생점검</text>' +
+      '<path d="M226 240 l5.5 5.5 11 -13" fill="none" stroke="#0E7A46" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g>' +
     // pendant lamps
     '<g stroke="#1A1815" stroke-width="3"><line x1="290" y1="0" x2="290" y2="46"/><line x1="470" y1="0" x2="470" y2="62"/><line x1="650" y1="0" x2="650" y2="46"/></g>' +
     '<circle cx="290" cy="54" r="34" fill="url(#ov-glow)"/><ellipse cx="290" cy="48" rx="24" ry="11" fill="#FFE100" stroke="#1A1815" stroke-width="2.6"/>' +
@@ -2802,18 +2831,18 @@ function buildOverviewSVG() {
     '<line x1="115" y1="200" x2="140" y2="178" stroke="#FFFFFF" stroke-width="4" opacity=".7"/>' +
     yFaceRect(88, 94, 267, 62, 104, '#FFE100', '#1A1815', 1.8) +
     yFaceRect(96, 102, 267, 62, 104, '#FFE100', '#1A1815', 1.8) +
-    '<text x="300" y="118" font-size="17" opacity=".85">❄</text>' +
+    '<text x="404" y="190" font-size="15" fill="#8FBEDD">❄</text>' +
     // ZONE 2 freezer
     isoBoxMap(310, 45, 0, 175, 105, 118, '#FFFFFF', '#D9F0FD', '#BDE3F7') +
     yFaceRect(322, 398, 151, 22, 96, '#CBEAFB', '#1A1815', 2.4) +
     yFaceRect(404, 472, 151, 22, 96, '#CBEAFB', '#1A1815', 2.4) +
     '<line x1="334" y1="92" x2="362" y2="62" stroke="#FFFFFF" stroke-width="4" opacity=".75"/>' +
     '<line x1="420" y1="128" x2="452" y2="96" stroke="#FFFFFF" stroke-width="4" opacity=".75"/>' +
-    '<text x="700" y="300" font-size="16" opacity=".9">❄</text>' +
+    '<text x="716" y="320" font-size="15" fill="#8FBEDD">❄</text>' +
     // ZONE 3 beverage counter
     isoBoxMap(48, 255, 0, 195, 88, 84, '#FFFFFF', '#FFF1A6', '#E6CE7C') +
-    yFaceRect(48, 243, 344, 10, 30, '#1A1815', '#1A1815', 1.8) +
-    '<text x="278" y="358" text-anchor="middle" font-family="Jua, sans-serif" font-size="13" fill="#FFE100">MEGA</text>' +
+    yFaceRect(48, 243, 344, 8, 32, '#1A1815', '#1A1815', 1.8) +
+    '<g transform="rotate(30 312.7 369.8)"><text x="312.7" y="374.5" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#FFE100" letter-spacing="1">MEGA</text></g>' +
     // blender + syrup bottles on counter
     isoBoxMap(66, 270, 84, 32, 30, 34, '#FFFFFF', '#EAF4FA', '#D2E5F1') +
     isoBoxMap(122, 292, 84, 18, 18, 26, '#FFE100', '#E7C800', '#C9AD00') +
@@ -2832,13 +2861,8 @@ function buildOverviewSVG() {
     isoBoxMap(420, 250, 45, 52, 44, 34, '#F3E2C2', '#D4B98A', '#B99E70') +
     isoBoxMap(356, 240, 91, 50, 44, 30, '#E9CDA0', '#C9A878', '#B08F60') +
     isoBoxMap(428, 236, 133, 54, 46, 30, '#FFFFFF', '#E3D8BA', '#C8BC9B') +
-    // center rug + pickup table
-    '<ellipse cx="474" cy="418" rx="92" ry="44" fill="#FFF1A6" opacity=".75" stroke="#E3C600" stroke-width="2.5" stroke-dasharray="7 6"/>' +
-    isoBoxMap(430, 210, 0, 48, 48, 42, '#FFFFFF', '#F1E9D2', '#D9CFB4') +
-    isoBoxMap(446, 226, 42, 16, 16, 12, '#FFE100', '#E7C800', '#C9AD00') +
-    // mop bucket near warehouse
-    isoBoxMap(280, 315, 0, 30, 30, 30, '#BFE4FA', '#8ECBEF', '#6FB3DA') +
-    '<line x1="0" y1="0" x2="0" y2="0" stroke="none"/>' +
+    // zone callout pointers: dashed leader + arrow + target ring, drawn above furniture and under the pin bubbles
+    ['zone1', 'zone2', 'zone3', 'zone4'].map(ovLeaderSVG).join('') +
   '</svg>';
 }
 
@@ -3105,7 +3129,7 @@ function renderOverview() {
   if (!mapSvg.dataset.built) { mapSvg.innerHTML = buildOverviewSVG(); mapSvg.dataset.built = '1'; }
   const pins = document.getElementById('map-pins');
   const cards = document.getElementById('zone-cards');
-  const pinPos = { zone1: { l: 21, t: 22 }, zone2: { l: 79, t: 22 }, zone3: { l: 21, t: 75 }, zone4: { l: 79, t: 75 } };
+  const pinPos = OV_LAYOUT;
   let pinHtml = '', cardHtml = '';
   let total = 0, checked = 0;
   ZONES.forEach(function (z) {
