@@ -1041,7 +1041,7 @@
         <div class="brand-badge" aria-hidden="true">🕵️</div>
         <div class="brand-text">
           <div class="brand-title">위생수사대</div>
-          <div class="hud-date" id="hud-date">2026.12.18</div>
+          <div class="hud-date" id="hud-date"></div>
         </div>
       </div>
       <div class="hud-stats">
@@ -1562,6 +1562,16 @@ function dateShift(days) {
   const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days);
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 }
+// 오늘(로컬/KST) 기준 offsetDays 만큼 떨어진 날짜를 지정 형식으로 반환 — 페이지를 열 때마다 자동 갱신
+function relDate(offsetDays, fmt) {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+  if (fmt === 'M.D') return m + '.' + pad2(day);
+  if (fmt === 'M/D') return m + '/' + day;
+  if (fmt === 'MM/DD') return pad2(m) + '/' + pad2(day);
+  if (fmt === 'YYYY.MM.DD') return y + '.' + pad2(m) + '.' + pad2(day);
+  return y + '-' + pad2(m) + '-' + pad2(day);
+}
 function dateAddDays(ymd, days) {
   const p = String(ymd).split('-');
   const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
@@ -1569,7 +1579,7 @@ function dateAddDays(ymd, days) {
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 }
 // 안전보관일은 시작일(제조·개봉·소분·슬라이스 당일)을 1일째로 세는 「당일 포함」 기준이다.
-// 소비기한 = 시작일 + (안전보관일 - 1)일   (예: 12.24 제조 · 3일 → 12.26까지)
+// 소비기한 = 시작일 + (안전보관일 - 1)일   (예: 오늘 제조 · 3일 → 오늘+2일까지)
 function safeUntil(ymd, days) { return dateAddDays(ymd, days - 1); }
 function dateAddMonths(ymd, months) {
   const p = String(ymd).split('-');
@@ -1640,7 +1650,7 @@ function buildDefaultModule() {
       '유통기한 경과 우유는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
     mk('c_milk_open_expiry', 'z1_milk', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, expiryDate: expLabel, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 3일(당일 포함 → ' + mdOf(untilE) + '까지) 경과 · 유통기한 ' + mdOf(expLabel) },
-      '우유는 유통기한과 별개로 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: 12.24 개봉 → 12.26까지)',
+      '우유는 유통기한과 별개로 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 개봉 → ' + relDate(2, 'M.D') + '까지)',
       '개봉 후 3일(당일 포함)이 지난 우유는 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
     mk('c_milk_room', 'z1_milk', 'wrong_storage',
       { storage: '실온 방치 (냉장 보관 필요)', placement: 'normal', note: '개봉한 우유가 실온(1~35℃) 배달 선반에 방치됨 · 냉장 0~10℃ 보관 필요' },
@@ -1660,7 +1670,7 @@ function buildDefaultModule() {
     const odE = dateShift(-4), edE = safeUntil(odE, 3), rdE = dateShift(-9);
     mk('c_cream_open_expiry', 'z1_cream', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 3일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '비앙코플러스휘핑크림은 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: 12.24 개봉 → 12.26까지)');
+      '비앙코플러스휘핑크림은 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 개봉 → ' + relDate(2, 'M.D') + '까지)');
     mk('c_cream_seal', 'z1_cream', 'seal_bad',
       { seal: 'loose', note: '뚜껑 나사산이 비뚤어져 완전히 닫히지 않음' });
   })();
@@ -1676,7 +1686,7 @@ function buildDefaultModule() {
     const rdP = dateShift(-20), odP = dateShift(-18), pdP = dateShift(-16), edP = safeUntil(pdP, 14);
     mk('c_fruit_portion_expiry', 'z1_fruit', 'expired_consumption',
       { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '개봉 ' + mdOf(odP) + ' · 소분 ' + mdOf(pdP) + ' · 냉장 0~10℃ 소분 후 14일(당일 포함 → ' + mdOf(edP) + '까지) 경과' },
-      '블루베리베이스는 소분한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 14일째 되는 날까지 사용합니다. (예: 12.8 소분 → 12.21까지)');
+      '블루베리베이스는 소분한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 14일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(13, 'M.D') + '까지)');
     mk('c_fruit_label', 'z1_fruit', 'missing_label',
       { portionDate: '', labelStatus: 'missing', note: '소분 용기에 소분일·소비기한 라벨 없음' });
     const rdO = dateShift(-35), odO = dateShift(-33), edO = dateAddMonths(odO, 1);
@@ -1740,7 +1750,7 @@ function buildDefaultModule() {
     const madeE = dateShift(-3), edE = safeUntil(madeE, 3), rdE = dateShift(-4);
     mk('c_fruitslice_expiry', 'z1_fruitslice', 'expired_consumption',
       { receivedDate: rdE, madeDate: madeE, expiryDate: edE, note: '슬라이스 ' + mdOf(madeE) + ' · 냉장 0~10℃ 3일(당일 포함 → ' + mdOf(edE) + '까지) 경과 · 변질 시 즉시 폐기' },
-      '레몬·자몽 슬라이스는 슬라이스한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: 12.24 슬라이스 → 12.26까지) 변질 징후가 보이면 즉시 폐기합니다.',
+      '레몬·자몽 슬라이스는 슬라이스한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 슬라이스 → ' + relDate(2, 'M.D') + '까지) 변질 징후가 보이면 즉시 폐기합니다.',
       '슬라이스 후 3일(당일 포함)이 지난 레몬·자몽은 🗑️ 폐기함으로 이동해 즉시 폐기합니다.');
     mk('c_fruitslice_label', 'z1_fruitslice', 'missing_label',
       { madeDate: '', labelStatus: 'missing', note: '슬라이스 준비일·소비기한 라벨 미부착 (준비일 확인 불가)' });
@@ -1809,7 +1819,7 @@ function buildDefaultModule() {
     const odE = dateShift(-6), edE = safeUntil(odE, 5), rdE = dateShift(-9);
     mk('c_almond_expiry', 'z1_almond', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 5일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '아몬드밀크·오트밀크는 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 5일째 되는 날까지 사용합니다. (예: 12.20 개봉 → 12.24까지)');
+      '아몬드밀크·오트밀크는 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 5일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 개봉 → ' + relDate(4, 'M.D') + '까지)');
     mk('c_almond_label', 'z1_almond', 'missing_label',
       { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미부착' });
     mk('c_almond_room', 'z1_almond', 'wrong_storage',
@@ -1903,7 +1913,7 @@ function buildDefaultModule() {
     const rdP = dateShift(-20), odP = dateShift(-18), pdP = dateShift(-16), edP = safeUntil(pdP, 14);
     mk('c_strawberry_portion_expiry', 'z2_strawberry', 'expired_consumption',
       { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '소분 ' + mdOf(pdP) + ' · 냉동 소분 후 14일(당일 포함 → ' + mdOf(edP) + '까지) 경과' },
-      '딸기는 소분한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 14일째 되는 날까지 사용합니다. (예: 12.8 소분 → 12.21까지 · 개봉 후에는 1개월, 변질 시 즉시 폐기)');
+      '딸기는 소분한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 14일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(13, 'M.D') + '까지 · 개봉 후에는 1개월, 변질 시 즉시 폐기)');
     mk('c_strawberry_label', 'z2_strawberry', 'missing_label',
       { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' });
     mk('c_strawberry_seal', 'z2_strawberry', 'seal_bad',
@@ -1921,7 +1931,7 @@ function buildDefaultModule() {
     const rdP = dateShift(-19), odP = dateShift(-17), pdP = dateShift(-15), edP = safeUntil(pdP, 14);
     mk('c_mixberry_portion_expiry', 'z2_mixberry', 'expired_consumption',
       { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '소분 ' + mdOf(pdP) + ' · 냉동 소분 후 14일(당일 포함 → ' + mdOf(edP) + '까지) 경과' },
-      '트리플 믹스베리는 소분한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 14일째 되는 날까지 사용합니다. (예: 12.9 소분 → 12.22까지 · 개봉 후에는 1개월, 변질 시 즉시 폐기)');
+      '트리플 믹스베리는 소분한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 14일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(13, 'M.D') + '까지 · 개봉 후에는 1개월, 변질 시 즉시 폐기)');
     mk('c_mixberry_label', 'z2_mixberry', 'missing_label',
       { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' });
     mk('c_mixberry_seal', 'z2_mixberry', 'seal_bad',
@@ -1939,7 +1949,7 @@ function buildDefaultModule() {
     const rdP = dateShift(-18), odP = dateShift(-16), pdP = dateShift(-14), edP = safeUntil(pdP, 14);
     mk('c_redcurrant_portion_expiry', 'z2_redcurrant', 'expired_consumption',
       { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '소분 ' + mdOf(pdP) + ' · 냉동 소분 후 14일(당일 포함 → ' + mdOf(edP) + '까지) 경과' },
-      '레드커런트는 소분한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 14일째 되는 날까지 사용합니다. (예: 12.10 소분 → 12.23까지 · 개봉 후에는 1개월, 변질 시 즉시 폐기)');
+      '레드커런트는 소분한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 14일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(13, 'M.D') + '까지 · 개봉 후에는 1개월, 변질 시 즉시 폐기)');
     mk('c_redcurrant_seal', 'z2_redcurrant', 'seal_bad',
       { seal: 'loose', note: '소분 포장이 찢어져 결로가 차고 이물에 노출됨' });
   })();
@@ -1970,7 +1980,7 @@ function buildDefaultModule() {
       '냉동 케익 (이전 입고분)', dateShift(-10),
       '개봉 ' + mdOf(od) + ' · 냉동 개봉 후 1개월(→ ' + mdOf(ed) + '까지) · 해동 후 냉장 48H',
       regInfo(SHEET_B, '초코무스 케익', '개봉/소분', '1개월', '냉동', '-18℃ 이하', '개봉/소분 후 1개월(냉동) · 해동 3H · 해동 후 냉장 48H', '개봉/소분 후 1개월')));
-    const odE = dateShift(-31), edE = dateAddMonths(odE, 1), rdE = dateShift(-33);
+    const odE = dateShift(-33), edE = dateAddMonths(odE, 1), rdE = dateShift(-35);
     mk('c_cake_expiry', 'z2_cake', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉동 개봉 후 1개월(→ ' + mdOf(edE) + '까지) 경과' },
       '개봉·소분한 케익류는 냉동(-18℃ 이하)에서 1개월 안에 사용합니다.');
@@ -1992,7 +2002,7 @@ function buildDefaultModule() {
     const mdE = dateShift(-8), edE = safeUntil(mdE, 7), rdE = dateShift(-10);
     mk('c_cube_expiry', 'z2_espresso_cube', 'expired_consumption',
       { receivedDate: rdE, madeDate: mdE, expiryDate: edE, note: '제조 ' + mdOf(mdE) + ' · 냉동 7일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '에스프레소 큐브는 제조한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 7일째 되는 날까지 사용합니다. (예: 12.24 제조 → 12.30까지 · 최소 냉동 7H)');
+      '에스프레소 큐브는 제조한 날(당일 포함)을 1일째로 세어 냉동(-18℃ 이하) 7일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 제조 → ' + relDate(6, 'M.D') + '까지 · 최소 냉동 7H)');
     mk('c_cube_label', 'z2_espresso_cube', 'missing_label',
       { madeDate: '', labelStatus: 'missing', note: '제조일·소비기한 라벨 미부착' });
     mk('c_cube_fridge', 'z2_espresso_cube', 'wrong_storage',
@@ -2038,7 +2048,7 @@ function buildDefaultModule() {
     const rdP = dateShift(-8), odP = dateShift(-6), pdP = dateShift(-4), edP = safeUntil(pdP, 4);
     mk('c_caramel_portion_expiry', 'z3_caramel', 'expired_consumption',
       { receivedDate: rdP, openedDate: odP, portionDate: pdP, expiryDate: edP, note: '소분 ' + mdOf(pdP) + ' · 실온 1~35℃ (소분) 4일(당일 포함 → ' + mdOf(edP) + '까지) 경과 · 마감 시 냉장고보관(1~10℃)' },
-      '토핑용 소스는 소분한 날(당일 포함)을 1일째로 세어 실온(1~35℃)에서 4일째 되는 날까지 사용하고(예: 12.20 소분 → 12.23까지), 마감 시에는 냉장고(1~10℃)에 보관합니다.');
+      '토핑용 소스는 소분한 날(당일 포함)을 1일째로 세어 실온(1~35℃)에서 4일째 되는 날까지 사용하고(예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(3, 'M.D') + '까지), 마감 시에는 냉장고(1~10℃)에 보관합니다.');
     mk('c_caramel_pump', 'z3_caramel', 'contaminated_pump',
       { seal: 'dirty', note: '카라멜소스 펌프 입구와 노즐에 시럽 잔여물·먼지가 엉겨 붙음' },
       '시럽 펌프는 매일 분해 세척하거나 오염 시 즉시 교체합니다.');
@@ -2072,7 +2082,7 @@ function buildDefaultModule() {
     const mdE = dateShift(-4), edE = safeUntil(mdE, 3), rdE = dateShift(-8);
     mk('c_ztop_expiry', 'z3_topping', 'expired_consumption',
       { receivedDate: rdE, madeDate: mdE, expiryDate: edE, note: '제조 ' + mdOf(mdE) + ' · 냉장 0~10℃ 제조 후 3일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '일반휘핑은 제조한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: 12.24 제조 → 12.26까지)');
+      '일반휘핑은 제조한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 3일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 제조 → ' + relDate(2, 'M.D') + '까지)');
     mk('c_ztop_seal', 'z3_topping', 'seal_bad',
       { seal: 'loose', note: '용기 뚜껑이 완전히 닫히지 않음' });
     mk('c_ztop_label', 'z3_topping', 'missing_label',
@@ -2095,7 +2105,7 @@ function buildDefaultModule() {
     const odE = dateShift(-15), edE = safeUntil(odE, 14), rdE = dateShift(-19);
     mk('c_coldbrew_expiry', 'z3_coldbrew', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, expiryDate: edE, note: '개봉 ' + mdOf(odE) + ' · 냉장 0~10℃ 개봉 후 14일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '콜드브루 원액은 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 14일째 되는 날까지 사용합니다. (예: 12.16 개봉 → 12.29까지)');
+      '콜드브루 원액은 개봉한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 14일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 개봉 → ' + relDate(13, 'M.D') + '까지)');
     mk('c_coldbrew_label', 'z3_coldbrew', 'missing_label',
       { openedDate: '', labelStatus: 'missing', note: '개봉일·소비기한 라벨 미부착' });
     mk('c_coldbrew_seal', 'z3_coldbrew', 'seal_bad',
@@ -2137,7 +2147,7 @@ function buildDefaultModule() {
     const rdE = dateShift(-10), odE = dateShift(-8), pdE = dateShift(-6), edE = safeUntil(pdE, 5);
     mk('c_pearl_portion_expiry', 'z3_pearl', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, portionDate: pdE, expiryDate: edE, note: '소분 ' + mdOf(pdE) + ' · 냉장 0~10℃ 소분 후 5일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '해동 후 소분한 펄은 소분한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 5일째 되는 날까지 사용합니다. (예: 12.20 소분 → 12.24까지)');
+      '해동 후 소분한 펄은 소분한 날(당일 포함)을 1일째로 세어 냉장(0~10℃) 5일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(4, 'M.D') + '까지)');
     mk('c_pearl_label', 'z3_pearl', 'missing_label',
       { portionDate: '', labelStatus: 'missing', note: '소분 용기 관리 라벨 미부착' });
     mk('c_pearl_room', 'z3_pearl', 'wrong_storage',
@@ -2261,7 +2271,7 @@ function buildDefaultModule() {
     const rdE = dateShift(-22), odE = dateShift(-20), pdE = dateShift(-16), edE = safeUntil(pdE, 14);
     mk('c_granola_expiry', 'z4_granola', 'expired_consumption',
       { receivedDate: rdE, openedDate: odE, portionDate: pdE, expiryDate: edE, note: '소분 ' + mdOf(pdE) + ' · 실온 1~35℃ 소분 후 14일(당일 포함 → ' + mdOf(edE) + '까지) 경과' },
-      '딸기 그래놀라 토핑은 소분한 날(당일 포함)을 1일째로 세어 실온(1~35℃) 14일째 되는 날까지 사용합니다. (예: 12.8 소분 → 12.21까지 · 개봉 후에는 1개월)');
+      '딸기 그래놀라 토핑은 소분한 날(당일 포함)을 1일째로 세어 실온(1~35℃) 14일째 되는 날까지 사용합니다. (예: ' + relDate(0, 'M.D') + ' 소분 → ' + relDate(13, 'M.D') + '까지 · 개봉 후에는 1개월)');
     mk('c_granola_label', 'z4_granola', 'missing_label',
       { portionDate: '', labelStatus: 'missing', note: '소분 라벨 미부착 (소분일·소비기한 확인 불가)' });
     mk('c_granola_seal', 'z4_granola', 'seal_bad',
@@ -4490,7 +4500,7 @@ function renderAdminItemsPanel(cfg) {
         '<div class="case-form">' +
           '<div class="field"><label>부적합 사유 (정답)</label><select data-case-field="reason" data-case-id="' + escapeHtml(c.id) + '">' + reasonOpts + '</select></div>' +
           '<div class="field full half"><label>시정조치 표시 문구</label><input type="text" data-case-field="actionText" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.actionText || r.actionName) + '" /></div>' +
-          '<div class="field full half"><label>날짜·상태 변경 메모 (관찰 메모 덮어쓰기)</label><input type="text" data-case-ov="note" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.note || '') + '" placeholder="예: 소비기한 2026.12.15 경과" /></div>' +
+          '<div class="field full half"><label>날짜·상태 변경 메모 (관찰 메모 덮어쓰기)</label><input type="text" data-case-ov="note" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.note || '') + '" placeholder="예: 소비기한 ' + relDate(-1, 'YYYY.MM.DD') + ' 경과" /></div>' +
           '<div class="field"><label>소비기한 변경</label><input type="text" data-case-ov="expiryDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.expiryDate || '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
           '<div class="field"><label>개봉일 변경</label><input type="text" data-case-ov="openedDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.openedDate !== undefined ? ov.openedDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
           '<div class="field"><label>소분일 변경</label><input type="text" data-case-ov="portionDate" data-case-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(ov.portionDate !== undefined ? ov.portionDate : '') + '" placeholder="YYYY-MM-DD / - 비우기" /></div>' +
@@ -4836,7 +4846,7 @@ function runAdminSelfTest(cfg) {
       rt.defectReason = c.reason;
       checkOne('사례 ' + c.id, rt, true);
     });
-    results.push({ ok: issues.length === 0, title: '안전보관일 「당일 포함」 계산 (시작일 + N-1일)', details: issues.length ? issues.slice(0, 12).join('\n') : ('일 단위 안전보관일 ' + checked + '건 모두 소비기한 = 시작일 + (N-1)일 규칙과 일치합니다. (예: 12.24 제조 · 3일 → 12.26까지)') });
+    results.push({ ok: issues.length === 0, title: '안전보관일 「당일 포함」 계산 (시작일 + N-1일)', details: issues.length ? issues.slice(0, 12).join('\n') : ('일 단위 안전보관일 ' + checked + '건 모두 소비기한 = 시작일 + (N-1)일 규칙과 일치합니다. (예: ' + relDate(0, 'M.D') + ' 제조 · 3일 → ' + relDate(2, 'M.D') + '까지)') });
   })();
 
   const passed = results.filter(function (r) { return r.ok; }).length;
